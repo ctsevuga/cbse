@@ -154,7 +154,7 @@ const HomeScreen = () => {
 
               <button
                 type="button"
-                onClick={() => navigate("/topics/create")}
+                onClick={() => navigate("/admin/topics/create")}
                 className="rounded-2xl bg-white p-6 text-left shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl"
               >
                 <h3 className="text-xl font-bold text-amber-600">

@@ -1051,7 +1051,7 @@ const RouterWrapper = () => {
         />
         // Create Topic // POST /api/topics // Access: SUPER_ADMIN only
         <Route
-          path="/topics/create"
+          path="admin/topics/create"
           element={
             <SuperAdminRoute user={userInfo}>
               <CreateTopicScreen />
