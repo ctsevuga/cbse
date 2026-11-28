@@ -16,7 +16,7 @@ import AssessmentQuestion from "../models/assessmentQuestionModel.js";
 const STUDENT_ROLE = "STUDENT";
 
 const ACTIVE_ATTEMPT_STATUSES = [
-  "IN_PROGRESS",
+  
   "EVALUATING",
 ];
 
@@ -796,41 +796,48 @@ const getNextAttemptNumber =
   };
 
 
-const validateMaxAttempts =
-  async (
-    assessment,
+const validateMaxAttempts = async (
+  assessment,
+  studentId,
+) => {
+  console.log("===== MAX ATTEMPTS VALIDATION =====");
+
+  console.log({
+    assessmentId: assessment._id,
     studentId,
-  ) => {
-    if (
-      !assessment.maxAttempts
-    ) {
-      return;
-    }
+    maxAttempts: assessment.maxAttempts,
+    finalStatuses: FINAL_ATTEMPT_STATUSES,
+  });
 
-    const attemptCount =
-      await StudentAttempt.countDocuments(
-        {
-          assessment:
-            assessment._id,
-          student:
-            studentId,
-          status: {
-            $in:
-              FINAL_ATTEMPT_STATUSES,
-          },
-        },
-      );
+  const allAttempts = await StudentAttempt.find({
+    assessment: assessment._id,
+    student: studentId,
+  }).select("_id attemptNumber status createdAt");
 
-    if (
-      attemptCount >=
-      assessment.maxAttempts
-    ) {
-      throw createError(
-        `Maximum attempt limit of ${assessment.maxAttempts} has been reached`,
-        400,
-      );
-    }
-  };
+  console.log("ALL ATTEMPTS:", allAttempts);
+
+  const attemptCount =
+    await StudentAttempt.countDocuments({
+      assessment: assessment._id,
+      student: studentId,
+      status: {
+        $in: FINAL_ATTEMPT_STATUSES,
+      },
+    });
+
+  console.log("FINAL ATTEMPT COUNT:", attemptCount);
+
+  if (!assessment.maxAttempts) {
+    return;
+  }
+
+  if (attemptCount >= assessment.maxAttempts) {
+    throw createError(
+      `Maximum attempt limit of ${assessment.maxAttempts} has been reached`,
+      400,
+    );
+  }
+};
 
 
 const findActiveAttempt =

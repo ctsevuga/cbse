@@ -183,7 +183,7 @@ router
   )
   .delete(
     protect,
-    hmOrAdmin,
+    teacherOrHmOrAdmin,
     deleteStudentAttempt,
   );
 
