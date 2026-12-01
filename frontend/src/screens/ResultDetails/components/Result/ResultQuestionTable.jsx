@@ -3,6 +3,7 @@
 import React from "react";
 
 import ResultDetailRow from "./../../ResultDetail/ResultDetailRow";
+import TeacherQuestionPreview from "./../../../../components/questions/TeacherQuestionPreview";
 
 const ResultQuestionTable = ({
   resultDetails = [],
@@ -359,52 +360,39 @@ const MobileActions = ({
 /* Question Info                                                              */
 /* -------------------------------------------------------------------------- */
 
-const QuestionInfo = ({
-  question,
-}) => {
+
+const QuestionInfo = ({ question }) => {
   if (!question) {
     return (
-      <div>
-        <p className="text-sm font-medium text-gray-900">
-          Question unavailable
-        </p>
-      </div>
+      <p className="text-sm text-gray-400">
+        Question unavailable
+      </p>
     );
   }
 
   if (typeof question === "string") {
     return (
-      <p className="break-all text-sm font-medium text-gray-900">
-        {question}
+      <p className="break-words text-sm text-gray-700">
+        Question details unavailable.
       </p>
     );
   }
 
-  const text =
-    question.questionText ||
-    question.text ||
-    question.title ||
-    question.name ||
-    "Question unavailable";
-
-  const questionNumber =
-    question.questionNumber ||
-    question.number;
-
   return (
-    <div className="min-w-0">
-      {questionNumber && (
-        <p className="mb-0.5 text-xs font-medium text-gray-400">
-          Question {questionNumber}
+    <div className="min-w-0 space-y-2">
+      {question.questionNumber && (
+        <p className="text-xs font-semibold text-gray-500">
+          Question {question.questionNumber}
         </p>
       )}
 
-      <p className="line-clamp-2 text-sm font-medium leading-5 text-gray-900">
-        {text}
-      </p>
+      <div className="min-w-0 overflow-x-auto rounded-lg border border-gray-100 bg-white p-3">
+        <TeacherQuestionPreview question={question} />
+      </div>
     </div>
   );
 };
+
 
 /* -------------------------------------------------------------------------- */
 /* Question Type Badge                                                        */

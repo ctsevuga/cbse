@@ -1,20 +1,18 @@
-// ResultDetailRow.jsx
 
 import React from "react";
+
+import TeacherQuestionPreview from "../../../components/questions/TeacherQuestionPreview";
 
 import QuestionTypeBadge from "../Common/QuestionTypeBadge";
 import EvaluationStatusBadge from "../Common/EvaluationStatusBadge";
 import MarksDisplay from "../Common/MarksDisplay";
-import ResultDetailActions from "../ResultDetail/ResultDetailActions";
 
 const ResultDetailRow = ({
   resultDetail,
   onView,
   onDelete,
 }) => {
-  if (!resultDetail) {
-    return null;
-  }
+  if (!resultDetail) return null;
 
   const {
     _id,
@@ -31,44 +29,42 @@ const ResultDetailRow = ({
 
   return (
     <tr
-      className="border-b transition-colors hover:bg-gray-50"
+      className="border-b align-top transition-colors hover:bg-gray-50"
       data-result-detail-id={_id}
     >
-      {/* Question */}
-      <td className="max-w-[280px] px-4 py-4">
+      {/* Question Preview */}
+      <td className="min-w-[320px] max-w-[480px] px-4 py-4">
         <QuestionInfo question={question} />
+
+        {questionType && (
+          <div className="mt-2">
+            <QuestionTypeBadge type={questionType} />
+          </div>
+        )}
       </td>
 
       {/* Student */}
-      <td className="px-4 py-4">
+      <td className="min-w-[150px] px-4 py-4">
         <StudentInfo result={result} />
       </td>
 
       {/* Subject */}
-      <td className="px-4 py-4">
+      <td className="min-w-[120px] px-4 py-4">
         <SubjectInfo subject={subject} />
       </td>
 
       {/* Chapter */}
-      <td className="px-4 py-4">
-        <AcademicName
-          value={chapter}
-          fallback="—"
-        />
+      <td className="min-w-[150px] px-4 py-4">
+        <AcademicName value={chapter} fallback="—" />
       </td>
 
       {/* Topic */}
-      <td className="px-4 py-4">
-        <AcademicName
-          value={topic}
-          fallback="—"
-        />
+      <td className="min-w-[150px] px-4 py-4">
+        <AcademicName value={topic} fallback="—" />
       </td>
 
-      
-
-      {/* Obtained Marks */}
-      <td className="px-4 py-4 text-center">
+      {/* Marks */}
+      <td className="whitespace-nowrap px-4 py-4 text-center">
         <MarksDisplay
           maximumMarks={maximumMarks}
           obtainedMarks={obtainedMarks}
@@ -76,34 +72,50 @@ const ResultDetailRow = ({
       </td>
 
       {/* Evaluation Status */}
-      <td className="px-4 py-4 text-center">
-        <EvaluationStatusBadge status={evaluationStatus} />
+      <td className="whitespace-nowrap px-4 py-4 text-center">
+        <EvaluationStatusBadge
+          status={evaluationStatus}
+        />
       </td>
 
       {/* Actions */}
-      <td className="px-4 py-4 text-right">
-        <ResultDetailActions
-          resultDetail={resultDetail}
-          onView={onView}
-          onDelete={onDelete}
-        />
+      <td className="whitespace-nowrap px-4 py-4 text-right">
+        <div className="flex items-center justify-end gap-2">
+
+          {onView && (
+            <button
+              type="button"
+              onClick={() => onView(resultDetail)}
+              className="rounded-md border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-100"
+            >
+              View
+            </button>
+          )}
+
+          {onDelete && (
+            <button
+              type="button"
+              onClick={() => onDelete(resultDetail)}
+              className="rounded-md border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50"
+            >
+              Delete
+            </button>
+          )}
+
+        </div>
       </td>
     </tr>
   );
 };
 
-/**
- * Question information
- *
- * `question` may be either:
- *
- * 1. An ObjectId string
- * 2. A populated Question object
- */
+/* --------------------------------------------------
+   Question Preview
+-------------------------------------------------- */
+
 const QuestionInfo = ({ question }) => {
   if (!question) {
     return (
-      <span className="text-gray-400">
+      <span className="text-sm text-gray-400">
         Question unavailable
       </span>
     );
@@ -111,53 +123,37 @@ const QuestionInfo = ({ question }) => {
 
   if (typeof question === "string") {
     return (
-      <span
-        className="block truncate font-medium text-gray-900"
-        title={question}
-      >
-        {question}
+      <span className="break-words text-sm text-gray-700">
+        Question details unavailable. ID: {question}
       </span>
     );
   }
 
-  const questionText =
-    question.questionText ||
-    question.text ||
-    question.title ||
-    question.name;
-
   return (
-    <div className="min-w-0">
+    <div className="min-w-0 space-y-2">
+
       {question.questionNumber && (
-        <span className="mr-2 text-xs font-medium text-gray-500">
-          Q{question.questionNumber}
-        </span>
+        <p className="text-xs font-semibold text-gray-500">
+          Question {question.questionNumber}
+        </p>
       )}
 
-      <span
-        className="font-medium text-gray-900"
-        title={questionText || "Question"}
-      >
-        {questionText || "Question"}
-      </span>
+      <div className="min-w-0 overflow-x-auto rounded-lg border border-gray-100 bg-white p-3">
+        <TeacherQuestionPreview question={question} />
+      </div>
+
     </div>
   );
 };
 
-/**
- * Student information
- *
- * The Result reference may be populated with a student.
- *
- * Depending on your Result model, adjust the student field
- * names if necessary.
- */
+/* --------------------------------------------------
+   Student Information
+-------------------------------------------------- */
+
 const StudentInfo = ({ result }) => {
   if (!result || typeof result === "string") {
     return (
-      <span className="text-gray-400">
-        —
-      </span>
+      <span className="text-gray-400">—</span>
     );
   }
 
@@ -165,13 +161,10 @@ const StudentInfo = ({ result }) => {
 
   if (!student || typeof student === "string") {
     return (
-      <span className="text-gray-400">
-        —
-      </span>
+      <span className="text-gray-400">—</span>
     );
   }
 
-  // Student.user may be a populated User document.
   const user =
     student.user && typeof student.user === "object"
       ? student.user
@@ -190,13 +183,13 @@ const StudentInfo = ({ result }) => {
   const email = user.email || student.email;
 
   return (
-    <div>
-      <p className="font-medium text-gray-900">
+    <div className="min-w-0">
+      <p className="break-words text-sm font-medium text-gray-900">
         {studentName || "Unknown student"}
       </p>
 
       {email && (
-        <p className="mt-0.5 text-xs text-gray-500">
+        <p className="mt-0.5 break-all text-xs text-gray-500">
           {email}
         </p>
       )}
@@ -204,38 +197,36 @@ const StudentInfo = ({ result }) => {
   );
 };
 
-/**
- * Subject information
- */
+/* --------------------------------------------------
+   Subject Information
+-------------------------------------------------- */
+
 const SubjectInfo = ({ subject }) => {
   if (!subject) {
     return (
-      <span className="text-gray-400">
-        —
-      </span>
+      <span className="text-gray-400">—</span>
     );
   }
 
   if (typeof subject === "string") {
     return (
-      <span className="text-gray-700">
+      <span className="text-sm text-gray-700">
         {subject}
       </span>
     );
   }
 
   return (
-    <span className="font-medium text-gray-700">
-      {subject.name ||
-        subject.title ||
-        "Unnamed subject"}
+    <span className="break-words text-sm font-medium text-gray-700">
+      {subject.name || subject.title || "Unnamed subject"}
     </span>
   );
 };
 
-/**
- * Generic Chapter / Topic display
- */
+/* --------------------------------------------------
+   Chapter / Topic
+-------------------------------------------------- */
+
 const AcademicName = ({
   value,
   fallback = "—",
@@ -250,17 +241,15 @@ const AcademicName = ({
 
   if (typeof value === "string") {
     return (
-      <span className="text-gray-700">
+      <span className="text-sm text-gray-700">
         {value}
       </span>
     );
   }
 
   return (
-    <span className="text-gray-700">
-      {value.name ||
-        value.title ||
-        fallback}
+    <span className="break-words text-sm text-gray-700">
+      {value.name || value.title || fallback}
     </span>
   );
 };
