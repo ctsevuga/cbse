@@ -238,26 +238,26 @@ const AssessmentListScreen = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-6 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+    <main className="min-h-screen overflow-x-hidden bg-slate-50 px-3 py-3 sm:px-5 sm:py-5">
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white p-3 shadow-sm ring-1 ring-slate-200 sm:p-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
               Assessments
             </h1>
-            <p className="mt-1 text-sm text-slate-500">
-              Manage and monitor assessments for your school.
+            <p className="mt-0.5 text-xs text-slate-500">
+              Manage and monitor your school assessments.
             </p>
           </div>
 
           
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className="border-b border-slate-200 p-4 sm:p-5">
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+          <div className="border-b border-slate-200 p-3 sm:p-4">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div className="relative flex-1">
-                <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+                <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
 
                 <input
                   type="text"
@@ -266,7 +266,7 @@ const AssessmentListScreen = () => {
                     setSearch(event.target.value)
                   }
                   placeholder="Search assessments..."
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100"
+                  className="min-h-10 w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100"
                 />
               </div>
 
@@ -275,13 +275,13 @@ const AssessmentListScreen = () => {
                 onClick={() =>
                   setShowFilters((previous) => !previous)
                 }
-                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold transition ${
+                className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition ${
                   showFilters
                     ? "border-indigo-200 bg-indigo-50 text-indigo-700"
                     : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                 }`}
               >
-                <FunnelIcon className="h-5 w-5" />
+                <FunnelIcon className="h-4 w-4" />
                 Filters
                 {hasActiveFilters && (
                   <span className="rounded-full bg-indigo-600 px-2 py-0.5 text-xs text-white">
@@ -296,9 +296,9 @@ const AssessmentListScreen = () => {
             </div>
 
             {showFilters && (
-              <div className="mt-5 space-y-5">
-                <div className="rounded-2xl border border-indigo-100 bg-indigo-50/50 p-4">
-                  <div className="mb-4">
+              <div className="mt-3 space-y-3">
+                <div className="rounded-lg border border-indigo-100 bg-indigo-50/50 p-3">
+                  <div className="mb-2">
                     <h2 className="text-sm font-bold text-slate-900">
                       Academic Structure
                     </h2>
@@ -307,7 +307,7 @@ const AssessmentListScreen = () => {
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                     <SelectField
                       label="Academic Year"
                       value={filters.academicYear}
@@ -375,8 +375,8 @@ const AssessmentListScreen = () => {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-violet-100 bg-violet-50/50 p-4">
-                  <div className="mb-4">
+                <div className="rounded-lg border border-violet-100 bg-violet-50/50 p-3">
+                  <div className="mb-2">
                     <h2 className="text-sm font-bold text-slate-900">
                       Stream & Subject
                     </h2>
@@ -385,7 +385,7 @@ const AssessmentListScreen = () => {
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     <SelectField
                       label="Stream"
                       value={filters.stream}
@@ -428,7 +428,7 @@ const AssessmentListScreen = () => {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_auto] md:items-end">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto] sm:items-end">
                   <SelectField
                     label="Assessment Type"
                     value={filters.assessmentType}
@@ -452,7 +452,7 @@ const AssessmentListScreen = () => {
                     type="button"
                     onClick={clearFilters}
                     disabled={!hasActiveFilters && !search}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <XMarkIcon className="h-5 w-5" />
                     Clear Filters
@@ -462,7 +462,7 @@ const AssessmentListScreen = () => {
             )}
           </div>
 
-          <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/70 px-4 py-3 sm:px-5">
+          <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/70 px-3 py-2">
             <p className="text-sm text-slate-600">
               <span className="font-semibold text-slate-900">
                 {filteredAssessments.length}
@@ -514,207 +514,127 @@ const AssessmentListScreen = () => {
              
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="min-w-[1100px] w-full">
-                <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50">
-                    <th className="px-5 py-4 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
-                      Assessment
-                    </th>
+            <div className="grid grid-cols-1 gap-2 p-2 sm:grid-cols-2 sm:gap-3 sm:p-3 xl:grid-cols-3">
+              {filteredAssessments.map((assessment) => (
+                <article
+                  key={assessment._id}
+                  className="min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm"
+                >
+                  <div className="flex min-w-0 items-start justify-between gap-2 border-b border-slate-100 p-3">
+                    <div className="min-w-0 flex-1">
+                      <h3 className="break-words text-sm font-bold leading-5 text-slate-900">
+                        {assessment.title}
+                      </h3>
+                      {assessment.description && (
+                        <p className="mt-0.5 line-clamp-2 break-words text-[11px] leading-4 text-slate-500">
+                          {assessment.description}
+                        </p>
+                      )}
+                      <p className="mt-1.5 text-[10px] font-medium text-slate-500">
+                        {assessment.totalQuestions} questions · {assessment.totalMarks} marks
+                      </p>
+                    </div>
+                    <span
+                      className={`max-w-[42%] shrink-0 rounded-full px-2 py-1 text-[9px] font-bold leading-tight ring-1 ring-inset ${getStatusClasses(
+                        assessment.status
+                      )}`}
+                    >
+                      {assessment.status}
+                    </span>
+                  </div>
 
-                    <th className="px-5 py-4 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
-                      Academic Structure
-                    </th>
+                  <div className="grid grid-cols-2 gap-2 p-3">
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-medium text-slate-400">Academic Year</p>
+                      <p className="truncate text-xs font-semibold text-slate-700">
+                        {assessment.academicYear?.name || "—"}
+                      </p>
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-medium text-slate-400">Class / Section</p>
+                      <p className="truncate text-xs font-semibold text-slate-700">
+                        {assessment.class?.name || "—"}
+                        {assessment.section?.name ? ` / ${assessment.section.name}` : ""}
+                      </p>
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-medium text-slate-400">Subject</p>
+                      <p className="truncate text-xs font-semibold text-slate-700">
+                        {assessment.subject?.name || "—"}
+                      </p>
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-medium text-slate-400">Stream</p>
+                      <p className="truncate text-xs font-semibold text-slate-700">
+                        {assessment.stream?.name || "No stream"}
+                      </p>
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-medium text-slate-400">Assessment Type</p>
+                      <p className="break-words text-xs font-semibold text-slate-700">
+                        {formatAssessmentType(assessment.assessmentType)}
+                      </p>
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-medium text-slate-400">Schedule</p>
+                      <p className="text-xs font-semibold text-slate-700">
+                        {formatDate(assessment.startDate)}
+                      </p>
+                      <p className="text-[10px] text-slate-400">
+                        to {formatDate(assessment.endDate)}
+                      </p>
+                    </div>
+                  </div>
 
-                    <th className="px-5 py-4 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
-                      Stream / Subject
-                    </th>
-
-                    <th className="px-5 py-4 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
-                      Type
-                    </th>
-
-                    <th className="px-5 py-4 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
-                      Schedule
-                    </th>
-
-                    <th className="px-5 py-4 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
-                      Status
-                    </th>
-
-                    <th className="px-5 py-4 text-right text-xs font-bold uppercase tracking-wider text-slate-500">
-                      Actions
-                    </th>
-                  </tr>
-                </thead>
-
-                <tbody className="divide-y divide-slate-100">
-                  {filteredAssessments.map(
-                    (assessment) => (
-                      <tr
-                        key={assessment._id}
-                        className="group transition hover:bg-slate-50/80"
-                      >
-                        <td className="px-5 py-4">
-                          <div className="max-w-[230px]">
-                            <p className="truncate font-semibold text-slate-900">
-                              {assessment.title}
-                            </p>
-
-                            {assessment.description && (
-                              <p className="mt-1 truncate text-xs text-slate-500">
-                                {assessment.description}
-                              </p>
-                            )}
-
-                            <p className="mt-2 text-xs text-slate-400">
-                              {assessment.totalQuestions}{" "}
-                              questions ·{" "}
-                              {assessment.totalMarks} marks
-                            </p>
-                          </div>
-                        </td>
-
-                        <td className="px-5 py-4">
-                          <div className="text-sm text-slate-700">
-                            <p className="font-medium">
-                              {assessment.academicYear
-                                ?.name || "—"}
-                            </p>
-
-                            <p className="mt-1 text-xs text-slate-500">
-                              {assessment.class
-                                ?.name || "—"}
-                              {assessment.section?.name
-                                ? ` · Section ${assessment.section.name}`
-                                : ""}
-                            </p>
-                          </div>
-                        </td>
-
-                        <td className="px-5 py-4">
-                          <div className="text-sm">
-                            <p className="font-medium text-slate-800">
-                              {assessment.subject
-                                ?.name || "—"}
-                            </p>
-
-                            <p className="mt-1 text-xs text-slate-500">
-                              {assessment.stream
-                                ?.name || "No stream"}
-                            </p>
-                          </div>
-                        </td>
-
-                        <td className="px-5 py-4">
-                          <span className="whitespace-nowrap rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700">
-                            {formatAssessmentType(
-                              assessment.assessmentType,
-                            )}
-                          </span>
-                        </td>
-
-                        <td className="px-5 py-4">
-                          <div className="text-xs text-slate-600">
-                            <p>
-                              {formatDate(
-                                assessment.startDate,
-                              )}
-                            </p>
-                            <p className="mt-1 text-slate-400">
-                              to{" "}
-                              {formatDate(
-                                assessment.endDate,
-                              )}
-                            </p>
-                          </div>
-                        </td>
-
-                        <td className="px-5 py-4">
-                          <span
-                            className={`inline-flex rounded-full px-3 py-1.5 text-xs font-bold ring-1 ring-inset ${getStatusClasses(
-                              assessment.status,
-                            )}`}
-                          >
-                            {assessment.status}
-                          </span>
-                        </td>
-
-                        <td className="px-5 py-4">
-                          <div className="flex items-center justify-end gap-2">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handleView(
-                                  assessment._id,
-                                )
-                              }
-                              title="View assessment"
-                              className="rounded-lg p-2 text-slate-500 transition hover:bg-blue-50 hover:text-blue-600"
-                            >
-                              <EyeIcon className="h-5 w-5" />
-                            </button>
-
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handleEdit(
-                                  assessment._id,
-                                )
-                              }
-                              title="Edit assessment"
-                              className="rounded-lg p-2 text-slate-500 transition hover:bg-amber-50 hover:text-amber-600"
-                            >
-                              <PencilSquareIcon className="h-5 w-5" />
-                            </button>
-
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setDeleteTarget(
-                                  assessment,
-                                )
-                              }
-                              disabled={[
-                                "ACTIVE",
-                                "COMPLETED",
-                              ].includes(
-                                assessment.status,
-                              )}
-                              title={
-                                [
-                                  "ACTIVE",
-                                  "COMPLETED",
-                                ].includes(
-                                  assessment.status,
-                                )
-                                  ? `Cannot delete ${assessment.status.toLowerCase()} assessment`
-                                  : "Delete assessment"
-                              }
-                              className="rounded-lg p-2 text-slate-500 transition hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-30"
-                            >
-                              <TrashIcon className="h-5 w-5" />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ),
-                  )}
-                </tbody>
-              </table>
+                  <div className="grid grid-cols-3 gap-1.5 border-t border-slate-100 bg-slate-50 p-2">
+                    <button
+                      type="button"
+                      onClick={() => handleView(assessment._id)}
+                      title="View assessment"
+                      className="inline-flex min-h-9 items-center justify-center gap-1 rounded-md border border-slate-200 bg-white px-1.5 py-1.5 text-[11px] font-semibold text-slate-600 hover:bg-blue-50 hover:text-blue-600"
+                    >
+                      <EyeIcon className="h-4 w-4 shrink-0" />
+                      View
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleEdit(assessment._id)}
+                      title="Edit assessment"
+                      className="inline-flex min-h-9 items-center justify-center gap-1 rounded-md border border-slate-200 bg-white px-1.5 py-1.5 text-[11px] font-semibold text-slate-600 hover:bg-amber-50 hover:text-amber-600"
+                    >
+                      <PencilSquareIcon className="h-4 w-4 shrink-0" />
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDeleteTarget(assessment)}
+                      disabled={["ACTIVE", "COMPLETED"].includes(assessment.status)}
+                      title={
+                        ["ACTIVE", "COMPLETED"].includes(assessment.status)
+                          ? `Cannot delete ${assessment.status.toLowerCase()} assessment`
+                          : "Delete assessment"
+                      }
+                      className="inline-flex min-h-9 items-center justify-center gap-1 rounded-md border border-slate-200 bg-white px-1.5 py-1.5 text-[11px] font-semibold text-slate-600 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-30"
+                    >
+                      <TrashIcon className="h-4 w-4 shrink-0" />
+                      Delete
+                    </button>
+                  </div>
+                </article>
+              ))}
             </div>
           )}
         </div>
       </div>
 
       {deleteTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-xl bg-white p-4 shadow-2xl sm:p-6">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50">
               <TrashIcon className="h-6 w-6 text-red-600" />
             </div>
 
-            <h2 className="mt-5 text-xl font-bold text-slate-900">
+            <h2 className="mt-3 text-lg font-bold text-slate-900">
               Delete assessment?
             </h2>
 
@@ -726,14 +646,14 @@ const AssessmentListScreen = () => {
               ? This action cannot be undone.
             </p>
 
-            <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+            <div className="mt-4 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <button
                 type="button"
                 onClick={() =>
                   setDeleteTarget(null)
                 }
                 disabled={isDeleting}
-                className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+                className="min-h-10 rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -742,7 +662,7 @@ const AssessmentListScreen = () => {
                 type="button"
                 onClick={handleDelete}
                 disabled={isDeleting}
-                className="rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="min-h-10 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isDeleting
                   ? "Deleting..."
@@ -752,7 +672,7 @@ const AssessmentListScreen = () => {
           </div>
         </div>
       )}
-    </div>
+    </main>
   );
 };
 
@@ -769,7 +689,7 @@ const SelectField = ({
 }) => {
   return (
     <div>
-      <label className="mb-2 block text-sm font-semibold text-slate-700">
+      <label className="mb-1 block text-xs font-semibold text-slate-700">
         {label}
       </label>
 
@@ -779,7 +699,7 @@ const SelectField = ({
           onChange(event.target.value)
         }
         disabled={disabled || loading}
-        className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400"
+        className="min-h-10 w-full min-w-0 max-w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400"
       >
         <option value="">
           {loading

@@ -693,22 +693,22 @@ const CreateAssessmentQuestionScreen = () => {
   const isFetchingQuestions = questionsLoading || questionsFetching;
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 px-4 py-8">
-      <div className="w-full max-w-5xl rounded-2xl border border-white/20 bg-white/10 px-5 py-7 shadow-2xl backdrop-blur-xl sm:px-8">
-        <div className="mb-7 text-center">
-          <h2 className="text-2xl font-bold text-white sm:text-3xl">
+    <div className="min-h-screen overflow-x-hidden bg-gradient-to-br from-indigo-700 via-purple-700 to-indigo-600 px-2 py-3 sm:px-4 sm:py-4">
+      <div className="mx-auto w-full max-w-6xl min-w-0 rounded-xl border border-white/20 bg-white/10 p-3 shadow-xl backdrop-blur-xl sm:p-4 lg:p-5">
+        <div className="mb-3 text-center sm:mb-4">
+          <h2 className="text-xl font-bold text-white sm:text-2xl">
             Assign Assessment Questions
           </h2>
 
-          <p className="mt-2 text-white/80">
+          <p className="mt-1 text-xs text-white/80 sm:text-sm">
             Search, filter, and select questions for each assessment section.
           </p>
         </div>
 
-        <form onSubmit={submitHandler} className="space-y-5">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <form onSubmit={submitHandler} className="space-y-3">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div>
-              <label className="mb-2 block text-sm font-medium text-white">
+              <label className="mb-1 block text-xs font-semibold text-white">
                 Assessment
               </label>
 
@@ -717,7 +717,7 @@ const CreateAssessmentQuestionScreen = () => {
                 onChange={(e) => setAssessment(e.target.value)}
                 disabled={assessmentsLoading || isAssigning}
                 required
-                className="h-12 w-full rounded-lg bg-white px-4 text-gray-800"
+                className="h-10 w-full min-w-0 rounded-lg bg-white px-3 text-sm text-gray-800"
               >
                 <option value="">Select assessment</option>
 
@@ -736,7 +736,7 @@ const CreateAssessmentQuestionScreen = () => {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium text-white">
+              <label className="mb-1 block text-xs font-semibold text-white">
                 Assessment Section
               </label>
 
@@ -745,7 +745,7 @@ const CreateAssessmentQuestionScreen = () => {
                 onChange={(e) => setSection(e.target.value)}
                 disabled={!assessment || sectionsLoading || isAssigning}
                 required
-                className="h-12 w-full rounded-lg bg-white px-4 text-gray-800"
+                className="h-10 w-full min-w-0 rounded-lg bg-white px-3 text-sm text-gray-800"
               >
                 <option value="">
                   {!assessment
@@ -771,15 +771,15 @@ const CreateAssessmentQuestionScreen = () => {
           </div>
 
           {assessment && (
-            <div className="rounded-2xl border border-white/50 bg-white p-4 shadow-lg sm:p-5">
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="rounded-xl border border-white/50 bg-white p-3 shadow-md sm:p-4">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 className="text-base font-bold text-gray-900">Question Filters</h3>
                   <p className="text-xs text-gray-600">Choose filters to narrow the question bank. Select an assessment section to view and assign questions.</p>
                 </div>
               </div>
-              <div className="rounded-xl border border-gray-200 bg-gray-50 p-3">
-                <div className="mb-3 flex flex-wrap items-center justify-end gap-2">
+              <div className="rounded-lg border border-gray-200 bg-gray-50 p-2 sm:p-3">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <span className="hidden text-xs text-gray-500 sm:inline">
                       Filter the question bank before selecting questions
@@ -803,11 +803,11 @@ const CreateAssessmentQuestionScreen = () => {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
                 {/* Subject */}
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
+                  <label className="mb-1 block text-xs font-semibold text-gray-700">
                     Subject
                   </label>
 
@@ -816,12 +816,12 @@ const CreateAssessmentQuestionScreen = () => {
                     value={subjectName || "No subject assigned"}
                     readOnly
                     disabled
-                    className="h-11 w-full cursor-not-allowed rounded-lg border border-gray-300 bg-gray-100 px-3 text-gray-700"
+                    className="h-10 w-full min-w-0 cursor-not-allowed rounded-lg border border-gray-300 bg-gray-100 px-2 text-xs text-gray-700"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
+                  <label className="mb-1 block text-xs font-semibold text-gray-700">
                     Chapter
                   </label>
 
@@ -833,7 +833,7 @@ const CreateAssessmentQuestionScreen = () => {
                       setPage(1);
                     }}
                     disabled={!subject || chaptersLoading || isAssigning}
-                    className="h-11 w-full rounded-lg border border-gray-300 bg-white px-3 text-gray-900"
+                    className="h-10 w-full min-w-0 rounded-lg border border-gray-300 bg-white px-2 text-sm text-gray-900"
                   >
                     <option value="">
                       {!subject
@@ -856,7 +856,7 @@ const CreateAssessmentQuestionScreen = () => {
 
                 {/* Search question */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
+                  <label className="mb-1 block text-xs font-semibold text-gray-700">
                     Search question
                   </label>
 
@@ -866,13 +866,13 @@ const CreateAssessmentQuestionScreen = () => {
                     onChange={(e) => setSearchInput(e.target.value)}
                     placeholder="Search question text..."
                     disabled={isAssigning}
-                    className="h-11 w-full rounded-lg border border-gray-300 bg-white px-3 text-gray-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                    className="h-10 w-full min-w-0 rounded-lg border border-gray-300 bg-white px-2 text-sm text-gray-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
                   />
                 </div>
 
                 {/* Question type */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
+                  <label className="mb-1 block text-xs font-semibold text-gray-700">
                     Question type
                   </label>
 
@@ -880,7 +880,7 @@ const CreateAssessmentQuestionScreen = () => {
                     value={questionType}
                     onChange={(e) => setQuestionType(e.target.value)}
                     disabled={isAssigning}
-                    className="h-11 w-full rounded-lg border border-gray-300 bg-white px-3 text-gray-900"
+                    className="h-10 w-full min-w-0 rounded-lg border border-gray-300 bg-white px-2 text-sm text-gray-900"
                   >
                     <option value="">All question types</option>
 
@@ -894,7 +894,7 @@ const CreateAssessmentQuestionScreen = () => {
 
                 {/* Marks */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
+                  <label className="mb-1 block text-xs font-semibold text-gray-700">
                     Marks
                   </label>
 
@@ -906,7 +906,7 @@ const CreateAssessmentQuestionScreen = () => {
                     onChange={(e) => setQuestionMarks(e.target.value)}
                     placeholder="Any marks"
                     disabled={isAssigning}
-                    className="h-11 w-full rounded-lg border border-gray-300 bg-white px-3 text-gray-900"
+                    className="h-10 w-full min-w-0 rounded-lg border border-gray-300 bg-white px-2 text-sm text-gray-900"
                   />
                 </div>
               </div>
@@ -915,12 +915,12 @@ const CreateAssessmentQuestionScreen = () => {
           )}
 
           {selectedSection && (
-            <div className="rounded-xl border border-indigo-300/30 bg-indigo-500/20 p-4">
+            <div className="rounded-xl border border-indigo-300/30 bg-indigo-500/20 p-3">
               <h3 className="font-semibold text-white">
                 {getSectionName(selectedSection)}
               </h3>
 
-              <div className="mt-2 grid grid-cols-2 gap-3 text-sm text-white/90 sm:grid-cols-4">
+              <div className="mt-2 grid grid-cols-2 gap-2 text-xs text-white/90 sm:grid-cols-4">
                 <p>Type: {selectedSection.questionType}</p>
 
                 <p>Required: {requiredCount}</p>
@@ -930,19 +930,19 @@ const CreateAssessmentQuestionScreen = () => {
                 <p>Total marks: {selectedSection.totalMarks}</p>
               </div>
 
-              <p className="mt-3 text-lg font-bold text-white">
+              <p className="mt-2 text-base font-bold text-white">
                 Selected: {selectedQuestions.length}/{requiredCount}
               </p>
             </div>
           )}
 
           {section && selectedSection && (
-            <div className="space-y-5 rounded-2xl bg-white p-5 shadow-xl sm:p-6">
+            <div className="space-y-3 rounded-2xl bg-white p-5 shadow-xl sm:p-6">
               {/* Previously assigned questions for this section */}
-              <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-3">
+              <div className="rounded-lg border border-indigo-200 bg-indigo-50/70 p-2 sm:p-3">
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h3 className="font-semibold text-gray-900">
+                    <h3 className="text-sm font-semibold text-gray-900">
                       Currently Assigned Questions
                     </h3>
                     <p className="text-xs text-gray-600">
@@ -996,7 +996,7 @@ const CreateAssessmentQuestionScreen = () => {
                       return (
                         <div
                           key={assignment._id}
-                          className="flex items-start gap-2 rounded-lg border border-indigo-100 bg-white p-2"
+                          className="flex min-w-0 items-start gap-2 rounded-lg border border-indigo-100 bg-white p-2"
                         >
                           <input
                             type="checkbox"
@@ -1030,7 +1030,7 @@ const CreateAssessmentQuestionScreen = () => {
                             </div>
 
                             {assignedQuestion ? (
-                              <div className="mt-1 text-sm text-gray-700">
+                              <div className="mt-1 min-w-0 text-sm text-gray-700">
                                 <TeacherQuestionPreview
                                   question={assignedQuestion}
                                   compact
@@ -1051,17 +1051,17 @@ const CreateAssessmentQuestionScreen = () => {
 
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h3 className="text-xl font-bold text-gray-900">
+                  <h3 className="text-lg font-bold text-gray-900">
                     Select Questions
                   </h3>
 
-                  <p className="mt-1 text-sm text-gray-600">
+                  <p className="mt-1 text-xs text-gray-600">
                     Selected questions remain selected when you search or change
                     pages.
                   </p>
                 </div>
 
-                <span className="w-fit rounded-full bg-indigo-100 px-4 py-2 text-sm font-bold text-indigo-800">
+                <span className="w-fit rounded-full bg-indigo-100 px-3 py-1.5 text-xs font-bold text-indigo-800">
                   {selectedQuestions.length}/{requiredCount} selected
                 </span>
               </div>
@@ -1100,13 +1100,13 @@ const CreateAssessmentQuestionScreen = () => {
     return (
       <div
         key={questionId}
-        className={`rounded-xl border transition-all ${
+        className={`min-w-0 rounded-lg border transition-all ${
           isSelected
             ? "border-indigo-500 bg-indigo-50"
             : "border-gray-200 bg-white"
         }`}
       >
-        <div className="flex items-start gap-3 p-3">
+        <div className="flex items-start gap-2 p-2 sm:p-3">
 
           <input
             type="checkbox"
@@ -1120,7 +1120,7 @@ const CreateAssessmentQuestionScreen = () => {
 
             <div className="flex flex-wrap items-center gap-2">
 
-              <span className="text-sm font-semibold text-gray-900">
+              <span className="text-sm text-sm font-semibold text-gray-900">
                 Question {((page - 1) * PAGE_SIZE) + index + 1}
               </span>
 
@@ -1154,7 +1154,7 @@ const CreateAssessmentQuestionScreen = () => {
 
 {/* Compact mathematical question preview */}
 
-<div className="mt-2 overflow-hidden text-sm text-gray-700">
+<div className="mt-1.5 min-w-0 overflow-hidden text-sm text-gray-700">
   <TeacherQuestionPreview
     question={item}
     compact
@@ -1163,12 +1163,12 @@ const CreateAssessmentQuestionScreen = () => {
 
             {/* Expand full question preview only when required */}
 
-            <details className="rounded-xl border border-gray-200 bg-gray-50 p-3">
+            <details className="rounded-lg border border-gray-200 bg-gray-50 p-2 sm:p-3">
               <summary className="cursor-pointer text-sm font-semibold text-indigo-600 hover:text-indigo-800">
                 View question and options
               </summary>
 
-              <div className="mt-3 rounded-lg border border-gray-200 bg-white p-3">
+              <div className="mt-2 rounded-lg border border-gray-200 bg-white p-2">
                 <TeacherQuestionPreview question={item} />
               </div>
             </details>
@@ -1182,7 +1182,7 @@ const CreateAssessmentQuestionScreen = () => {
               )}
 
               {/* Pagination */}
-              <div className="flex flex-col gap-3 border-t border-gray-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-row flex-wrap items-center justify-between gap-2 border-t border-gray-200 pt-3 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-sm text-gray-600">
                   Page {page} of {totalPages}
                 </p>
@@ -1194,7 +1194,7 @@ const CreateAssessmentQuestionScreen = () => {
                       setPage((current) => Math.max(1, current - 1))
                     }
                     disabled={page <= 1 || isFetchingQuestions || isAssigning}
-                    className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="rounded-lg border border-gray-300 px-3 py-2 text-xs sm:text-sm font-semibold text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Previous
                   </button>
@@ -1207,7 +1207,7 @@ const CreateAssessmentQuestionScreen = () => {
                     disabled={
                       page >= totalPages || isFetchingQuestions || isAssigning
                     }
-                    className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="rounded-lg bg-indigo-600 px-3 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Next
                   </button>
@@ -1215,7 +1215,7 @@ const CreateAssessmentQuestionScreen = () => {
               </div>
 
               {/* Selection progress */}
-              <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
+              <div className="rounded-lg border border-gray-200 bg-gray-50 p-2.5">
                 <div className="h-2.5 overflow-hidden rounded-full bg-gray-200">
                   <div
                     className="h-full rounded-full bg-indigo-600 transition-all"
@@ -1246,9 +1246,9 @@ const CreateAssessmentQuestionScreen = () => {
           )}
 
           {/* Marks and optional question group */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-2">
             <div>
-              <label className="mb-2 block text-sm text-white">
+              <label className="mb-1 block text-xs font-semibold text-white">
                 Marks per question
               </label>
 
@@ -1260,12 +1260,12 @@ const CreateAssessmentQuestionScreen = () => {
                 onChange={(e) => setMarks(e.target.value)}
                 required
                 disabled={isAssigning}
-                className="h-12 w-full rounded-lg bg-white px-4 text-gray-800"
+                className="h-10 w-full min-w-0 rounded-lg bg-white px-3 text-sm text-gray-800"
               />
             </div>
 
             <div>
-              <label className="mb-2 block text-sm text-white">
+              <label className="mb-1 block text-xs font-semibold text-white">
                 Negative marks
               </label>
 
@@ -1277,12 +1277,12 @@ const CreateAssessmentQuestionScreen = () => {
                 onChange={(e) => setNegativeMarks(e.target.value)}
                 required
                 disabled={isAssigning}
-                className="h-12 w-full rounded-lg bg-white px-4 text-gray-800"
+                className="h-10 w-full min-w-0 rounded-lg bg-white px-3 text-sm text-gray-800"
               />
             </div>
 
-            <div>
-              <label className="mb-2 block text-sm text-white">
+            <div className="col-span-2 sm:col-span-1">
+              <label className="mb-1 block text-xs font-semibold text-white">
                 Question Group (optional)
               </label>
 
@@ -1292,18 +1292,18 @@ const CreateAssessmentQuestionScreen = () => {
                 onChange={(e) => setQuestionGroup(e.target.value)}
                 disabled={isAssigning}
                 placeholder="Question group ID"
-                className="h-12 w-full rounded-lg bg-white px-4 text-gray-800"
+                className="h-10 w-full min-w-0 rounded-lg bg-white px-3 text-sm text-gray-800"
               />
             </div>
           </div>
 
           {/* Form actions */}
-          <div className="sticky bottom-0 z-20 flex flex-col-reverse gap-3 border-t border-gray-200 bg-white/95 p-3 shadow-lg backdrop-blur sm:flex-row">
+          <div className="sticky bottom-0 z-20 flex flex-col-reverse gap-2 border-t border-gray-200 bg-white/95 p-2 shadow-lg backdrop-blur sm:flex-row sm:flex-row">
             <button
               type="button"
               onClick={() => navigate(-1)}
               disabled={isAssigning}
-              className="h-12 flex-1 rounded-xl border border-white/30 bg-white/10 font-semibold text-white hover:bg-white/20 disabled:opacity-50"
+              className="h-10 flex-1 rounded-lg border border-gray-300 bg-white font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-50"
             >
               Cancel
             </button>
@@ -1320,7 +1320,7 @@ const CreateAssessmentQuestionScreen = () => {
                 configurationQuestionsLoading ||
                 configurationQuestionsFetching
               }
-              className="h-12 flex-1 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-600 to-blue-700 font-semibold text-white disabled:opacity-50"
+              className="h-10 flex-1 rounded-lg bg-gradient-to-r from-cyan-500 via-sky-600 to-blue-700 text-sm font-semibold text-white disabled:opacity-50"
             >
               {isAssigning
                 ? "Saving Questions..."

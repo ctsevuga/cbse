@@ -29,35 +29,19 @@ import {
 const ParentAttemptsScreen = ({ slug: propSlug }) => {
   const navigate = useNavigate();
 
-  // --------------------------------------------------
-  // AUTHENTICATED PARENT / SCHOOL
-  // --------------------------------------------------
-
-  const { userInfo } = useSelector(
-    (state) => state.auth
-  );
+  const { userInfo } = useSelector((state) => state.auth);
 
   const slug =
     propSlug ||
     userInfo?.school?.slug ||
     userInfo?.schoolSlug;
 
-  // --------------------------------------------------
-  // FILTERS
-  // --------------------------------------------------
-
-  const [selectedStudentId, setSelectedStudentId] =
-    useState("");
-
+  // Filters
+  const [selectedStudentId, setSelectedStudentId] = useState("");
   const [status, setStatus] = useState("");
+  const [assessmentId, setAssessmentId] = useState("");
 
-  const [assessmentId, setAssessmentId] =
-    useState("");
-
-  // --------------------------------------------------
-  // FETCH ALL CHILDREN ATTEMPTS
-  // --------------------------------------------------
-
+  // Fetch attempts
   const {
     data: attempts = [],
     isLoading,
@@ -72,36 +56,27 @@ const ParentAttemptsScreen = ({ slug: propSlug }) => {
     }
   );
 
-  // --------------------------------------------------
-  // FORMAT HELPERS
-  // --------------------------------------------------
-
+  // Format helpers
   const formatDate = (value) => {
     if (!value) return "-";
 
-    return new Date(value).toLocaleDateString(
-      "en-IN",
-      {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      }
-    );
+    return new Date(value).toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
   };
 
   const formatDateTime = (value) => {
     if (!value) return "-";
 
-    return new Date(value).toLocaleString(
-      "en-IN",
-      {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      }
-    );
+    return new Date(value).toLocaleString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
   };
 
   const formatDuration = (minutes) => {
@@ -110,13 +85,8 @@ const ParentAttemptsScreen = ({ slug: propSlug }) => {
     const hours = Math.floor(minutes / 60);
     const mins = minutes % 60;
 
-    if (hours > 0 && mins > 0) {
-      return `${hours}h ${mins}m`;
-    }
-
-    if (hours > 0) {
-      return `${hours}h`;
-    }
+    if (hours && mins) return `${hours}h ${mins}m`;
+    if (hours) return `${hours}h`;
 
     return `${mins}m`;
   };
@@ -133,9 +103,7 @@ const ParentAttemptsScreen = ({ slug: propSlug }) => {
   };
 
   const getStudentName = (student) => {
-    if (!student) return "Student";
-
-    if (typeof student === "string") {
+    if (!student || typeof student === "string") {
       return "Student";
     }
 
@@ -148,9 +116,7 @@ const ParentAttemptsScreen = ({ slug: propSlug }) => {
   };
 
   const getStudentDetails = (student) => {
-    if (!student || typeof student === "string") {
-      return "";
-    }
+    if (!student || typeof student === "string") return "";
 
     const className =
       student.class?.name ||
@@ -162,9 +128,7 @@ const ParentAttemptsScreen = ({ slug: propSlug }) => {
       student.section?.sectionName ||
       "";
 
-    return [className, sectionName]
-      .filter(Boolean)
-      .join(" - ");
+    return [className, sectionName].filter(Boolean).join(" - ");
   };
 
   const getStudentId = (student) => {
@@ -175,51 +139,37 @@ const ParentAttemptsScreen = ({ slug: propSlug }) => {
       : student._id;
   };
 
-  // --------------------------------------------------
-  // STATUS CONFIGURATION
-  // --------------------------------------------------
-
+  // Status configuration
   const getStatusConfig = (value) => {
     const configs = {
       IN_PROGRESS: {
         label: "In Progress",
-        className:
-          "bg-amber-100 text-amber-700 border-amber-200",
+        className: "bg-amber-50 text-amber-700 border-amber-200",
         icon: Clock3,
       },
-
       SUBMITTED: {
         label: "Submitted",
-        className:
-          "bg-blue-100 text-blue-700 border-blue-200",
+        className: "bg-blue-50 text-blue-700 border-blue-200",
         icon: CheckCircle2,
       },
-
       EVALUATING: {
         label: "Evaluating",
-        className:
-          "bg-purple-100 text-purple-700 border-purple-200",
+        className: "bg-purple-50 text-purple-700 border-purple-200",
         icon: Loader2,
       },
-
       EVALUATED: {
         label: "Evaluated",
-        className:
-          "bg-emerald-100 text-emerald-700 border-emerald-200",
+        className: "bg-emerald-50 text-emerald-700 border-emerald-200",
         icon: Award,
       },
-
       ABANDONED: {
         label: "Abandoned",
-        className:
-          "bg-gray-100 text-gray-600 border-gray-200",
+        className: "bg-gray-100 text-gray-600 border-gray-200",
         icon: XCircle,
       },
-
       EXPIRED: {
         label: "Expired",
-        className:
-          "bg-red-100 text-red-700 border-red-200",
+        className: "bg-red-50 text-red-700 border-red-200",
         icon: XCircle,
       },
     };
@@ -227,17 +177,13 @@ const ParentAttemptsScreen = ({ slug: propSlug }) => {
     return (
       configs[value] || {
         label: value || "Unknown",
-        className:
-          "bg-gray-100 text-gray-600 border-gray-200",
+        className: "bg-gray-100 text-gray-600 border-gray-200",
         icon: FileText,
       }
     );
   };
 
-  // --------------------------------------------------
-  // CHILD OPTIONS
-  // --------------------------------------------------
-
+  // Child options
   const childOptions = useMemo(() => {
     const map = new Map();
 
@@ -253,10 +199,7 @@ const ParentAttemptsScreen = ({ slug: propSlug }) => {
     return Array.from(map.values());
   }, [attempts]);
 
-  // --------------------------------------------------
-  // ASSESSMENT OPTIONS
-  // --------------------------------------------------
-
+  // Assessment options
   const assessmentOptions = useMemo(() => {
     const map = new Map();
 
@@ -271,14 +214,10 @@ const ParentAttemptsScreen = ({ slug: propSlug }) => {
     return Array.from(map.values());
   }, [attempts]);
 
-  // --------------------------------------------------
-  // FILTER ATTEMPTS
-  // --------------------------------------------------
-
+  // Filter attempts
   const filteredAttempts = useMemo(() => {
     return attempts.filter((attempt) => {
-      const attemptStudentId =
-        getStudentId(attempt.student);
+      const attemptStudentId = getStudentId(attempt.student);
 
       const matchesStudent =
         !selectedStudentId ||
@@ -289,8 +228,7 @@ const ParentAttemptsScreen = ({ slug: propSlug }) => {
         attempt.assessment?._id === assessmentId;
 
       const matchesStatus =
-        !status ||
-        attempt.status === status;
+        !status || attempt.status === status;
 
       return (
         matchesStudent &&
@@ -305,10 +243,7 @@ const ParentAttemptsScreen = ({ slug: propSlug }) => {
     status,
   ]);
 
-  // --------------------------------------------------
-  // STATISTICS
-  // --------------------------------------------------
-
+  // Statistics
   const statistics = useMemo(() => {
     const total = filteredAttempts.length;
 
@@ -318,15 +253,13 @@ const ParentAttemptsScreen = ({ slug: propSlug }) => {
 
     const pending = filteredAttempts.filter(
       (item) =>
-        ["SUBMITTED", "EVALUATING"].includes(
-          item.status
-        )
+        ["SUBMITTED", "EVALUATING"].includes(item.status)
     ).length;
 
     const children = new Set(
-      filteredAttempts.map(
-        (item) => getStudentId(item.student)
-      ).filter(Boolean)
+      filteredAttempts
+        .map((item) => getStudentId(item.student))
+        .filter(Boolean)
     ).size;
 
     return {
@@ -337,10 +270,7 @@ const ParentAttemptsScreen = ({ slug: propSlug }) => {
     };
   }, [filteredAttempts]);
 
-  // --------------------------------------------------
-  // RESULT NAVIGATION
-  // --------------------------------------------------
-
+  // Navigation
   const handleViewAttempt = (attempt) => {
     const assessmentId = attempt.assessment?._id;
     const studentId = getStudentId(attempt.student);
@@ -358,10 +288,7 @@ const ParentAttemptsScreen = ({ slug: propSlug }) => {
     );
   };
 
-  // --------------------------------------------------
-  // CLEAR FILTERS
-  // --------------------------------------------------
-
+  // Filters
   const clearFilters = () => {
     setSelectedStudentId("");
     setAssessmentId("");
@@ -372,10 +299,7 @@ const ParentAttemptsScreen = ({ slug: propSlug }) => {
     selectedStudentId || assessmentId || status
   );
 
-  // --------------------------------------------------
-  // SCORE CALCULATION
-  // --------------------------------------------------
-
+  // Score calculation
   const getPercentage = (attempt) => {
     if (
       !attempt.totalMarks ||
@@ -387,34 +311,30 @@ const ParentAttemptsScreen = ({ slug: propSlug }) => {
     return Math.min(
       100,
       Math.round(
-        (attempt.obtainedMarks /
-          attempt.totalMarks) *
-          100
+        (attempt.obtainedMarks / attempt.totalMarks) * 100
       )
     );
   };
 
-  // --------------------------------------------------
+  // =====================================================
   // RENDER
-  // --------------------------------------------------
+  // =====================================================
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 px-4 py-6 sm:px-6 lg:px-8">
+    <div className="min-h-screen w-full overflow-x-hidden bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 px-2 py-3 sm:px-4 sm:py-5">
 
       <div className="mx-auto w-full max-w-7xl">
 
-        {/* ==========================================
-            TOP ACTIONS
-        ========================================== */}
+        {/* TOP ACTIONS */}
 
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-3 flex items-center justify-between gap-2">
 
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="flex w-fit items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-medium text-white backdrop-blur-xl transition hover:bg-white/20"
+            className="flex h-9 items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-3 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm"
           >
-            <ArrowLeft size={18} />
+            <ArrowLeft size={16} />
             Back
           </button>
 
@@ -422,195 +342,136 @@ const ParentAttemptsScreen = ({ slug: propSlug }) => {
             type="button"
             onClick={() => refetch()}
             disabled={isFetching || !slug}
-            className="flex w-fit items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-medium text-white backdrop-blur-xl transition hover:bg-white/20 disabled:opacity-50"
+            className="flex h-9 items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-3 text-xs font-semibold text-white transition hover:bg-white/20 disabled:opacity-50 sm:text-sm"
           >
             <RefreshCw
-              size={17}
-              className={
-                isFetching ? "animate-spin" : ""
-              }
+              size={15}
+              className={isFetching ? "animate-spin" : ""}
             />
             Refresh
           </button>
 
         </div>
 
-        {/* ==========================================
-            MAIN CONTAINER
-        ========================================== */}
+        {/* MAIN CONTAINER */}
 
-        <div className="rounded-2xl border border-white/20 bg-white/10 px-5 py-6 shadow-2xl backdrop-blur-xl sm:px-8 sm:py-8">
+        <div className="min-w-0 overflow-hidden rounded-xl border border-white/20 bg-white/10 p-3 shadow-xl backdrop-blur-xl sm:p-5 lg:p-6">
 
-          {/* ========================================
-              HEADER
-          ======================================== */}
+          {/* HEADER */}
 
-          <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="mb-4 flex min-w-0 items-center gap-3">
 
-            <div>
-
-              <div className="mb-3 flex items-center gap-3">
-
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 text-white shadow-lg">
-                  <History size={25} />
-                </div>
-
-                <div>
-                  <h1 className="text-2xl font-bold text-white sm:text-3xl">
-                    Children's Assessment History
-                  </h1>
-
-                  <p className="mt-1 text-sm text-white/70">
-                    Monitor your children's assessment
-                    attempts and academic results
-                  </p>
-                </div>
-
-              </div>
-
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white">
+              <History size={21} />
             </div>
 
-            <div className="rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-white backdrop-blur-md">
+            <div className="min-w-0 flex-1">
+              <h1 className="break-words text-lg font-bold leading-tight text-white sm:text-2xl">
+                Children's Assessment History
+              </h1>
 
-              <div className="flex items-center gap-4">
-
-                <div>
-                  <p className="text-xs text-white/60">
-                    Total Attempts
-                  </p>
-
-                  <p className="text-xl font-bold">
-                    {statistics.total}
-                  </p>
-                </div>
-
-                <div className="h-9 w-px bg-white/20" />
-
-                <div>
-                  <p className="text-xs text-white/60">
-                    Children
-                  </p>
-
-                  <p className="text-xl font-bold">
-                    {statistics.children}
-                  </p>
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          {/* ========================================
-              SUMMARY CARDS
-          ======================================== */}
-
-          <div className="mb-7 grid grid-cols-2 gap-3 lg:grid-cols-3">
-
-            <div className="rounded-xl border border-white/15 bg-white/10 p-3 text-white">
-              <div className="flex items-center gap-2 text-white/70">
-                <BarChart3 size={17} />
-                <span className="text-xs">
-                  Total Attempts
-                </span>
-              </div>
-
-              <p className="mt-1 text-2xl font-bold">
-                {statistics.total}
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-white/15 bg-white/10 p-3 text-white">
-              <div className="flex items-center gap-2 text-white/70">
-                <Award size={17} />
-                <span className="text-xs">
-                  Evaluated
-                </span>
-              </div>
-
-              <p className="mt-1 text-2xl font-bold">
-                {statistics.evaluated}
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-white/15 bg-white/10 p-3 text-white col-span-2 lg:col-span-1">
-              <div className="flex items-center gap-2 text-white/70">
-                <Clock3 size={17} />
-                <span className="text-xs">
-                  Awaiting Evaluation
-                </span>
-              </div>
-
-              <p className="mt-1 text-2xl font-bold">
-                {statistics.pending}
+              <p className="mt-1 text-[11px] text-white/65 sm:text-sm">
+                Monitor your children's assessment attempts and results
               </p>
             </div>
 
           </div>
 
-          {/* ========================================
-              FILTERS
-          ======================================== */}
+          {/* SUMMARY CARDS */}
 
-          <div className="mb-7 rounded-2xl border border-white/15 bg-white/5 p-4 sm:p-5">
+          <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
 
-            <div className="mb-4 flex items-center gap-2 text-white">
-              <Filter size={18} />
-              <h2 className="font-semibold">
-                Filter Assessment Attempts
-              </h2>
+            <SummaryCard
+              title="Total Attempts"
+              value={statistics.total}
+              icon={BarChart3}
+              color="bg-indigo-400/15"
+            />
+
+            <SummaryCard
+              title="Children"
+              value={statistics.children}
+              icon={Users}
+              color="bg-blue-400/15"
+            />
+
+            <SummaryCard
+              title="Evaluated"
+              value={statistics.evaluated}
+              icon={Award}
+              color="bg-emerald-400/15"
+            />
+
+            <SummaryCard
+              title="Awaiting Evaluation"
+              value={statistics.pending}
+              icon={Clock3}
+              color="bg-amber-400/15"
+            />
+
+          </div>
+
+          {/* FILTER SECTION */}
+
+          <div className="mb-4 rounded-xl border border-white/15 bg-white/5 p-3">
+
+            <div className="mb-3 flex items-center justify-between gap-2">
+
+              <div className="flex items-center gap-2 text-white">
+                <Filter size={16} />
+                <h2 className="text-sm font-semibold">
+                  Filters
+                </h2>
+              </div>
+
+              {hasFilters && (
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="text-[11px] font-semibold text-cyan-200 underline underline-offset-2"
+                >
+                  Clear All
+                </button>
+              )}
+
             </div>
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
 
-              {/* CHILD FILTER */}
+              {/* CHILD */}
 
-              <div>
-                <label className="mb-2 block text-sm font-medium text-indigo-100">
-                  Select Child
-                </label>
-
+              <FilterField label="Select Child">
                 <select
                   value={selectedStudentId}
                   onChange={(e) =>
                     setSelectedStudentId(e.target.value)
                   }
-                  className="h-11 w-full rounded-xl border border-white/30 bg-white px-4 text-sm text-gray-800 outline-none focus:ring-2 focus:ring-indigo-200"
+                  className="filter-select"
                 >
-                  <option value="">
-                    All Children
-                  </option>
+                  <option value="">All Children</option>
 
                   {childOptions.map((student) => (
                     <option
-                      key={student._id}
-                      value={student._id}
+                      key={getStudentId(student)}
+                      value={getStudentId(student)}
                     >
                       {getStudentName(student)}
                     </option>
                   ))}
-
                 </select>
-              </div>
+              </FilterField>
 
-              {/* ASSESSMENT FILTER */}
+              {/* ASSESSMENT */}
 
-              <div>
-                <label className="mb-2 block text-sm font-medium text-indigo-100">
-                  Assessment
-                </label>
-
+              <FilterField label="Assessment">
                 <select
                   value={assessmentId}
                   onChange={(e) =>
                     setAssessmentId(e.target.value)
                   }
-                  className="h-11 w-full rounded-xl border border-white/30 bg-white px-4 text-sm text-gray-800 outline-none focus:ring-2 focus:ring-indigo-200"
+                  className="filter-select"
                 >
-                  <option value="">
-                    All Assessments
-                  </option>
+                  <option value="">All Assessments</option>
 
                   {assessmentOptions.map((assessment) => (
                     <option
@@ -620,122 +481,120 @@ const ParentAttemptsScreen = ({ slug: propSlug }) => {
                       {getAssessmentName(assessment)}
                     </option>
                   ))}
-
                 </select>
-              </div>
+              </FilterField>
 
-              {/* STATUS FILTER */}
+              {/* STATUS */}
 
-              <div>
-                <label className="mb-2 block text-sm font-medium text-indigo-100">
-                  Status
-                </label>
-
+              <FilterField label="Status">
                 <select
                   value={status}
-                  onChange={(e) =>
-                    setStatus(e.target.value)
-                  }
-                  className="h-11 w-full rounded-xl border border-white/30 bg-white px-4 text-sm text-gray-800 outline-none focus:ring-2 focus:ring-indigo-200"
+                  onChange={(e) => setStatus(e.target.value)}
+                  className="filter-select"
                 >
-                  <option value="">
-                    All Statuses
-                  </option>
-
-                  <option value="IN_PROGRESS">
-                    In Progress
-                  </option>
-
-                  <option value="SUBMITTED">
-                    Submitted
-                  </option>
-
-                  <option value="EVALUATING">
-                    Evaluating
-                  </option>
-
-                  <option value="EVALUATED">
-                    Evaluated
-                  </option>
-
-                  <option value="ABANDONED">
-                    Abandoned
-                  </option>
-
-                  <option value="EXPIRED">
-                    Expired
-                  </option>
-
+                  <option value="">All Statuses</option>
+                  <option value="IN_PROGRESS">In Progress</option>
+                  <option value="SUBMITTED">Submitted</option>
+                  <option value="EVALUATING">Evaluating</option>
+                  <option value="EVALUATED">Evaluated</option>
+                  <option value="ABANDONED">Abandoned</option>
+                  <option value="EXPIRED">Expired</option>
                 </select>
-              </div>
+              </FilterField>
 
-              {/* CLEAR FILTERS */}
+              {/* CLEAR */}
 
               <div className="flex items-end">
                 <button
                   type="button"
                   onClick={clearFilters}
                   disabled={!hasFilters}
-                  className="h-11 w-full rounded-xl border border-white/30 bg-white/10 px-4 text-sm font-semibold text-white transition hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="h-10 w-full rounded-lg border border-white/25 bg-white/10 px-2 text-xs font-semibold text-white transition hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  Clear Filters
+                  Reset Filters
                 </button>
               </div>
 
             </div>
 
+            {hasFilters && (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+
+                {selectedStudentId && (
+                  <FilterTag
+                    label={`Child: ${getStudentName(
+                      childOptions.find(
+                        (item) =>
+                          getStudentId(item) === selectedStudentId
+                      )
+                    )}`}
+                    onRemove={() => setSelectedStudentId("")}
+                  />
+                )}
+
+                {assessmentId && (
+                  <FilterTag
+                    label={`Assessment: ${getAssessmentName(
+                      assessmentOptions.find(
+                        (item) => item._id === assessmentId
+                      )
+                    )}`}
+                    onRemove={() => setAssessmentId("")}
+                  />
+                )}
+
+                {status && (
+                  <FilterTag
+                    label={`Status: ${getStatusConfig(status).label}`}
+                    onRemove={() => setStatus("")}
+                  />
+                )}
+
+              </div>
+            )}
+
           </div>
 
-          {/* ========================================
-              LOADING
-          ======================================== */}
+          {/* CONTENT STATES */}
 
           {!slug ? (
 
-            <div className="rounded-xl bg-white p-8 text-center text-red-600">
-              School slug is not available.
-              Please check the authenticated user's school details.
-            </div>
+            <MessageBox
+              title="School slug is not available"
+              message="Please check the authenticated user's school details."
+              type="error"
+            />
 
           ) : isLoading ? (
 
-            <div className="flex min-h-[300px] items-center justify-center rounded-2xl border border-white/15 bg-white/5">
-
-              <div className="flex flex-col items-center gap-3 text-white">
-                <Loader2
-                  size={34}
-                  className="animate-spin"
-                />
-
-                <p className="text-sm text-white/80">
-                  Loading children's assessment history...
-                </p>
-              </div>
-
+            <div className="flex min-h-40 flex-col items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 text-white">
+              <Loader2 size={28} className="animate-spin" />
+              <p className="text-xs text-white/70">
+                Loading assessment history...
+              </p>
             </div>
 
           ) : error ? (
 
-            <div className="rounded-2xl border border-red-200/30 bg-red-500/10 p-8 text-center">
+            <div className="rounded-xl border border-red-200/30 bg-red-500/10 p-5 text-center">
 
               <XCircle
-                size={42}
-                className="mx-auto mb-3 text-red-200"
+                size={30}
+                className="mx-auto mb-2 text-red-200"
               />
 
-              <h3 className="text-lg font-semibold text-white">
+              <h3 className="text-sm font-semibold text-white">
                 Unable to load assessment history
               </h3>
 
-              <p className="mt-2 text-sm text-white/70">
-                Something went wrong while loading
-                your children's assessment attempts.
+              <p className="mt-1 text-xs text-white/70">
+                Something went wrong while loading your children's assessment attempts.
               </p>
 
               <button
                 type="button"
                 onClick={() => refetch()}
-                className="mt-5 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-indigo-700"
+                className="mt-3 h-9 rounded-lg bg-white px-4 text-xs font-semibold text-indigo-700"
               >
                 Try Again
               </button>
@@ -744,19 +603,20 @@ const ParentAttemptsScreen = ({ slug: propSlug }) => {
 
           ) : filteredAttempts.length === 0 ? (
 
-            <div className="rounded-2xl border border-white/15 bg-white/5 px-6 py-14 text-center">
+            <div className="rounded-xl border border-white/15 bg-white/5 px-4 py-9 text-center">
 
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white/10 text-white">
-                <Users size={30} />
-              </div>
+              <Users
+                size={32}
+                className="mx-auto text-white/60"
+              />
 
-              <h3 className="mt-5 text-xl font-semibold text-white">
+              <h3 className="mt-3 text-base font-semibold text-white">
                 No Assessment Attempts Found
               </h3>
 
-              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-white/65">
+              <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-white/65">
                 {hasFilters
-                  ? "No assessment attempts match the selected filters. Try changing the filters."
+                  ? "No assessment attempts match the selected filters."
                   : "Your children have not attempted any assessments yet."}
               </p>
 
@@ -764,7 +624,7 @@ const ParentAttemptsScreen = ({ slug: propSlug }) => {
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="mt-5 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-indigo-700"
+                  className="mt-3 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-indigo-700"
                 >
                   Clear Filters
                 </button>
@@ -774,283 +634,378 @@ const ParentAttemptsScreen = ({ slug: propSlug }) => {
 
           ) : (
 
-            /* ======================================
-               ATTEMPT CARDS
-            ====================================== */
+            <>
+              {/* RESULTS HEADER */}
 
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+              <div className="mb-3 flex items-center justify-between gap-2">
 
-              {filteredAttempts.map((attempt) => {
+                <h2 className="text-sm font-semibold text-white">
+                  Assessment Attempts
+                </h2>
 
-                const statusConfig =
-                  getStatusConfig(attempt.status);
+                <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[10px] font-semibold text-white">
+                  {filteredAttempts.length} Records
+                </span>
 
-                const StatusIcon =
-                  statusConfig.icon;
+              </div>
 
-                const percentage =
-                  getPercentage(attempt);
+              {/* ATTEMPT CARDS */}
 
-                const student =
-                  attempt.student;
+              <div className="grid min-w-0 grid-cols-1 gap-3 xl:grid-cols-2">
 
-                return (
+                {filteredAttempts.map((attempt) => {
 
-                  <div
-                    key={attempt._id}
-                    className="group overflow-hidden rounded-2xl border border-white/20 bg-white shadow-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl"
-                  >
+                  const statusConfig =
+                    getStatusConfig(attempt.status);
 
-                    {/* CARD HEADER */}
+                  const StatusIcon = statusConfig.icon;
 
-                    <div className="border-b border-gray-100 bg-gradient-to-r from-indigo-50 to-purple-50 p-5">
+                  const percentage = getPercentage(attempt);
 
-                      <div className="flex items-start justify-between gap-3">
+                  const student = attempt.student;
 
-                        <div className="min-w-0">
+                  return (
+                    <div
+                      key={attempt._id}
+                      className="min-w-0 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-md transition hover:shadow-lg"
+                    >
 
-                          <div className="mb-2 flex items-center gap-2 text-xs font-medium text-indigo-600">
-                            <Users size={15} />
-                            {getStudentName(student)}
-                          </div>
+                      {/* CARD HEADER */}
 
-                          <p className="mb-1 text-xs text-gray-500">
-                            {getStudentDetails(student)}
-                          </p>
+                      <div className="border-b border-gray-100 bg-gradient-to-r from-indigo-50 to-purple-50 p-3">
 
-                          <h3 className="truncate text-lg font-bold text-gray-800 sm:text-xl">
-                            {getAssessmentName(
-                              attempt.assessment
+                        <div className="flex min-w-0 items-start gap-2">
+
+                          <div className="min-w-0 flex-1">
+
+                            <div className="mb-1 flex min-w-0 items-center gap-1.5 text-xs font-semibold text-indigo-600">
+                              <Users size={13} className="shrink-0" />
+                              <span className="break-words">
+                                {getStudentName(student)}
+                              </span>
+                            </div>
+
+                            {getStudentDetails(student) && (
+                              <p className="mb-1 text-[10px] text-gray-500">
+                                {getStudentDetails(student)}
+                              </p>
                             )}
-                          </h3>
 
-                        </div>
-
-                        <div
-                          className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${statusConfig.className}`}
-                        >
-                          <StatusIcon
-                            size={14}
-                            className={
-                              attempt.status === "EVALUATING"
-                                ? "animate-spin"
-                                : ""
-                            }
-                          />
-
-                          {statusConfig.label}
-                        </div>
-
-                      </div>
-
-                    </div>
-
-                    {/* CARD BODY */}
-
-                    <div className="p-5">
-
-                      {/* METRICS */}
-
-                      <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-
-                        <div className="rounded-xl bg-indigo-50 p-3">
-                          <div className="mb-1 flex items-center gap-1.5 text-indigo-500">
-                            <Target size={15} />
-                            <span className="text-xs font-medium">
-                              Attempt
-                            </span>
-                          </div>
-
-                          <p className="text-lg font-bold text-gray-800">
-                            #{attempt.attemptNumber || 1}
-                          </p>
-                        </div>
-
-                        <div className="rounded-xl bg-purple-50 p-3">
-                          <div className="mb-1 flex items-center gap-1.5 text-purple-500">
-                            <FileText size={15} />
-                            <span className="text-xs font-medium">
-                              Questions
-                            </span>
-                          </div>
-
-                          <p className="text-lg font-bold text-gray-800">
-                            {attempt.attemptedQuestions || 0}/
-                            {attempt.totalQuestions || 0}
-                          </p>
-                        </div>
-
-                        <div className="rounded-xl bg-emerald-50 p-3">
-                          <div className="mb-1 flex items-center gap-1.5 text-emerald-500">
-                            <Award size={15} />
-                            <span className="text-xs font-medium">
-                              Marks
-                            </span>
-                          </div>
-
-                          <p className="text-lg font-bold text-gray-800">
-                            {attempt.obtainedMarks || 0}/
-                            {attempt.totalMarks || 0}
-                          </p>
-                        </div>
-
-                        <div className="rounded-xl bg-sky-50 p-3">
-                          <div className="mb-1 flex items-center gap-1.5 text-sky-500">
-                            <Timer size={15} />
-                            <span className="text-xs font-medium">
-                              Duration
-                            </span>
-                          </div>
-
-                          <p className="text-lg font-bold text-gray-800">
-                            {formatDuration(
-                              attempt.durationMinutes ??
-                              Math.floor(
-                                (attempt.timeSpent || 0) / 60
-                              )
-                            )}
-                          </p>
-                        </div>
-
-                      </div>
-
-                      {/* SCORE */}
-
-                      {attempt.status === "EVALUATED" && (
-
-                        <div className="mb-5 rounded-xl border border-emerald-100 bg-emerald-50 p-4">
-
-                          <div className="mb-2 flex items-center justify-between">
-
-                            <span className="text-sm font-medium text-emerald-700">
-                              Score
-                            </span>
-
-                            <span className="text-lg font-bold text-emerald-700">
-                              {percentage}%
-                            </span>
+                            <h3 className="break-words text-sm font-bold leading-snug text-gray-800 sm:text-base">
+                              {getAssessmentName(attempt.assessment)}
+                            </h3>
 
                           </div>
 
-                          <div className="h-2 overflow-hidden rounded-full bg-emerald-100">
-
-                            <div
-                              className="h-full rounded-full bg-emerald-500 transition-all duration-500"
-                              style={{
-                                width: `${percentage}%`,
-                              }}
+                          <span
+                            className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-1 text-[9px] font-semibold sm:text-[10px] ${statusConfig.className}`}
+                          >
+                            <StatusIcon
+                              size={12}
+                              className={
+                                attempt.status === "EVALUATING"
+                                  ? "animate-spin"
+                                  : ""
+                              }
                             />
-
-                          </div>
-
-                        </div>
-
-                      )}
-
-                      {/* DATE DETAILS */}
-
-                      <div className="space-y-3 border-t border-gray-100 pt-4">
-
-                        <div className="flex items-center justify-between gap-3 text-sm">
-
-                          <div className="flex items-center gap-2 text-gray-500">
-                            <CalendarDays size={16} />
-                            Started
-                          </div>
-
-                          <span className="text-right font-medium text-gray-700">
-                            {formatDateTime(
-                              attempt.startedAt
-                            )}
+                            {statusConfig.label}
                           </span>
 
                         </div>
 
-                        {attempt.submittedAt && (
+                      </div>
 
-                          <div className="flex items-center justify-between gap-3 text-sm">
+                      {/* CARD BODY */}
 
-                            <div className="flex items-center gap-2 text-gray-500">
-                              <CheckCircle2 size={16} />
-                              Submitted
+                      <div className="p-3">
+
+                        {/* METRICS - 2 X 2 */}
+
+                        <div className="grid grid-cols-2 gap-2">
+
+                          <MetricCard
+                            label="Attempt"
+                            value={`#${attempt.attemptNumber || 1}`}
+                            icon={Target}
+                            color="indigo"
+                          />
+
+                          <MetricCard
+                            label="Questions"
+                            value={`${attempt.attemptedQuestions || 0}/${attempt.totalQuestions || 0}`}
+                            icon={FileText}
+                            color="purple"
+                          />
+
+                          <MetricCard
+                            label="Marks"
+                            value={`${attempt.obtainedMarks ?? 0}/${attempt.totalMarks ?? 0}`}
+                            icon={Award}
+                            color="emerald"
+                          />
+
+                          <MetricCard
+                            label="Duration"
+                            value={formatDuration(
+                              attempt.durationMinutes ??
+                              Math.floor((attempt.timeSpent || 0) / 60)
+                            )}
+                            icon={Timer}
+                            color="sky"
+                          />
+
+                        </div>
+
+                        {/* SCORE */}
+
+                        {attempt.status === "EVALUATED" && (
+
+                          <div className="mt-3 rounded-lg border border-emerald-100 bg-emerald-50 p-3">
+
+                            <div className="mb-1.5 flex items-center justify-between">
+                              <span className="text-xs font-semibold text-emerald-700">
+                                Score
+                              </span>
+
+                              <span className="text-sm font-bold text-emerald-700">
+                                {percentage}%
+                              </span>
                             </div>
 
-                            <span className="text-right font-medium text-gray-700">
-                              {formatDateTime(
-                                attempt.submittedAt
-                              )}
-                            </span>
+                            <div className="h-1.5 overflow-hidden rounded-full bg-emerald-100">
+                              <div
+                                className="h-full rounded-full bg-emerald-500 transition-all duration-500"
+                                style={{ width: `${percentage}%` }}
+                              />
+                            </div>
 
                           </div>
 
                         )}
 
-                        <div className="flex items-center justify-between gap-3 text-sm">
+                        {/* DATE DETAILS */}
 
-                          <div className="flex items-center gap-2 text-gray-500">
-                            <Clock3 size={16} />
-                            Time Spent
-                          </div>
+                        <div className="mt-3 space-y-2 border-t border-gray-100 pt-3">
 
-                          <span className="font-medium text-gray-700">
-                            {Math.floor(
+                          <DateRow
+                            label="Started"
+                            value={formatDateTime(attempt.startedAt)}
+                            icon={CalendarDays}
+                          />
+
+                          {attempt.submittedAt && (
+                            <DateRow
+                              label="Submitted"
+                              value={formatDateTime(attempt.submittedAt)}
+                              icon={CheckCircle2}
+                            />
+                          )}
+
+                          <DateRow
+                            label="Time Spent"
+                            value={`${Math.floor(
                               (attempt.timeSpent || 0) / 60
-                            )}
-                            m{" "}
-                            {(attempt.timeSpent || 0) % 60}s
-                          </span>
+                            )}m ${(attempt.timeSpent || 0) % 60}s`}
+                            icon={Clock3}
+                          />
+
+                          <DateRow
+                            label="Attempt Date"
+                            value={formatDate(attempt.createdAt)}
+                            icon={History}
+                          />
 
                         </div>
 
-                        <div className="flex items-center justify-between gap-3 text-sm">
+                        {/* VIEW RESULT */}
 
-                          <div className="flex items-center gap-2 text-gray-500">
-                            <History size={16} />
-                            Attempt Date
-                          </div>
-
-                          <span className="font-medium text-gray-700">
-                            {formatDate(attempt.createdAt)}
-                          </span>
-
-                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleViewAttempt(attempt)}
+                          disabled={
+                            !attempt.assessment?._id ||
+                            !getStudentId(attempt.student)
+                          }
+                          className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 px-3 text-xs font-semibold text-white shadow-sm transition hover:from-indigo-600 hover:to-purple-600 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+                        >
+                          <Eye size={15} />
+                          View Result
+                        </button>
 
                       </div>
 
-                      {/* VIEW RESULT */}
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleViewAttempt(attempt)
-                        }
-                        disabled={
-                          !attempt.assessment?._id ||
-                          !getStudentId(attempt.student)
-                        }
-                        className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 px-4 text-sm font-semibold text-white shadow-md transition duration-300 hover:from-indigo-600 hover:via-purple-600 hover:to-pink-500 disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        <Eye size={17} />
-                        View Result
-                      </button>
-
                     </div>
+                  );
+                })}
 
-                  </div>
+              </div>
 
-                );
-              })}
-
-            </div>
+            </>
 
           )}
 
         </div>
 
+        <p className="mt-3 text-center text-[10px] text-white/50">
+          Children's Assessment History
+        </p>
+
       </div>
+
+      {/* LOCAL STYLES */}
+
+      <style>{`
+        .filter-select {
+          width: 100%;
+          min-width: 0;
+          height: 40px;
+          border-radius: 8px;
+          border: 1px solid rgba(255,255,255,0.3);
+          background-color: white;
+          padding: 0 8px;
+          font-size: 12px;
+          color: #374151;
+          outline: none;
+          text-overflow: ellipsis;
+        }
+
+        .filter-select:focus {
+          box-shadow: 0 0 0 2px rgba(199,210,254,0.8);
+        }
+
+        .filter-select option {
+          color: #374151;
+          background: white;
+        }
+      `}</style>
 
     </div>
   );
 };
+
+// =====================================================
+// SUMMARY CARD
+// =====================================================
+
+const SummaryCard = ({ title, value, icon: Icon, color }) => (
+  <div className="min-w-0 rounded-lg border border-white/15 bg-white/10 p-2.5 text-white">
+
+    <div className="flex items-center gap-1.5">
+      <div className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${color}`}>
+        <Icon size={15} />
+      </div>
+
+      <span className="min-w-0 break-words text-[10px] font-medium leading-tight text-white/75 sm:text-xs">
+        {title}
+      </span>
+    </div>
+
+    <p className="mt-1.5 text-xl font-bold leading-none sm:text-2xl">
+      {value}
+    </p>
+
+  </div>
+);
+
+// =====================================================
+// FILTER FIELD
+// =====================================================
+
+const FilterField = ({ label, children }) => (
+  <div className="min-w-0">
+
+    <label className="mb-1 block truncate text-[10px] font-medium text-indigo-100 sm:text-xs">
+      {label}
+    </label>
+
+    {children}
+
+  </div>
+);
+
+// =====================================================
+// FILTER TAG
+// =====================================================
+
+const FilterTag = ({ label, onRemove }) => (
+  <button
+    type="button"
+    onClick={onRemove}
+    className="flex max-w-full items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2 py-1 text-[10px] text-white"
+  >
+    <span className="break-all">{label}</span>
+    <XCircle size={12} className="shrink-0" />
+  </button>
+);
+
+// =====================================================
+// METRIC CARD
+// =====================================================
+
+const MetricCard = ({ label, value, icon: Icon, color }) => {
+
+  const colors = {
+    indigo: "bg-indigo-50 text-indigo-600",
+    purple: "bg-purple-50 text-purple-600",
+    emerald: "bg-emerald-50 text-emerald-600",
+    sky: "bg-sky-50 text-sky-600",
+  };
+
+  return (
+    <div className="min-w-0 rounded-lg border border-gray-100 bg-gray-50 p-2">
+
+      <div className="flex items-center gap-1.5">
+        <div className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${colors[color]}`}>
+          <Icon size={13} />
+        </div>
+
+        <span className="text-[10px] font-medium text-gray-500">
+          {label}
+        </span>
+      </div>
+
+      <p className="mt-1 break-words text-sm font-bold leading-tight text-gray-800 sm:text-base">
+        {value}
+      </p>
+
+    </div>
+  );
+};
+
+// =====================================================
+// DATE ROW
+// =====================================================
+
+const DateRow = ({ label, value, icon: Icon }) => (
+  <div className="flex min-w-0 items-start justify-between gap-2">
+
+    <div className="flex shrink-0 items-center gap-1.5 text-[10px] text-gray-500 sm:text-xs">
+      <Icon size={13} className="shrink-0" />
+      {label}
+    </div>
+
+    <span className="min-w-0 break-words text-right text-[10px] font-medium leading-snug text-gray-700 sm:text-xs">
+      {value}
+    </span>
+
+  </div>
+);
+
+// =====================================================
+// MESSAGE BOX
+// =====================================================
+
+const MessageBox = ({ title, message, type = "info" }) => (
+  <div
+    className={`rounded-xl p-5 text-center ${
+      type === "error"
+        ? "bg-red-500/10 text-red-100"
+        : "bg-white/10 text-white"
+    }`}
+  >
+    <h3 className="text-sm font-semibold">{title}</h3>
+    <p className="mt-1 text-xs opacity-80">{message}</p>
+  </div>
+);
 
 export default ParentAttemptsScreen;

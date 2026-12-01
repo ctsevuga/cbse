@@ -51,7 +51,7 @@ const StudentAssessmentResultPage = () => {
   if (!result) {
     return (
       <PageContainer>
-        <div className="rounded-xl border border-gray-200 bg-white p-5 text-center shadow-sm">
+        <div className="rounded-lg border border-gray-200 bg-white p-4 text-center shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900">
             Result Not Found
           </h2>
@@ -61,7 +61,7 @@ const StudentAssessmentResultPage = () => {
           </p>
 
           <Link
-            to={`/students/${studentId}/results`}
+            to={`/student-attempts/my`}
             className="mt-4 inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
           >
             Back to Student Results
@@ -83,8 +83,8 @@ const StudentAssessmentResultPage = () => {
     return (
       <Link
         to={`/result-details/result/${result._id}`}
-        className={`inline-flex items-center justify-center gap-2 rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-green-700 ${
-          position === "bottom" ? "w-full sm:w-auto" : ""
+        className={`inline-flex min-h-9 items-center justify-center gap-2 rounded-lg bg-green-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-green-700 sm:text-sm ${
+          position === "top" || position === "bottom" ? "w-full sm:w-auto" : ""
         }`}
       >
         <svg
@@ -115,8 +115,8 @@ const StudentAssessmentResultPage = () => {
   return (
     <PageContainer>
       {/* Header */}
-      <div className="mb-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-3">
+        <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
 
           <div className="min-w-0 flex-1">
             <Link
@@ -126,19 +126,19 @@ const StudentAssessmentResultPage = () => {
               ← Back to Student Results
             </Link>
 
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              <h1 className="text-xl font-bold text-gray-900">
+            <div className="mt-1.5 flex min-w-0 flex-wrap items-center gap-1.5">
+              <h1 className="text-lg font-bold leading-6 text-gray-900 sm:text-xl">
                 Assessment Result
               </h1>
 
               <ResultStatusBadge status={result.status} />
             </div>
 
-            <p className="mt-1 text-sm font-semibold text-gray-800">
+            <p className="mt-1 break-words text-sm font-semibold leading-5 text-gray-800">
               {assessment?.title || "Assessment"}
             </p>
 
-            <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">
+            <div className="mt-1 flex min-w-0 flex-wrap gap-x-3 gap-y-1 text-[11px] leading-4 text-gray-500">
               <span>
                 Subject: {assessment?.subject?.name || "-"}
               </span>
@@ -150,7 +150,7 @@ const StudentAssessmentResultPage = () => {
           </div>
 
           {/* Top View Result Button */}
-          <div className="shrink-0">
+          <div className="hidden shrink-0 sm:block">
             <ViewResultButton position="top" />
           </div>
 
@@ -158,7 +158,7 @@ const StudentAssessmentResultPage = () => {
       </div>
 
       {isWithdrawn && (
-        <div className="mb-3 rounded-lg border border-orange-200 bg-orange-50 px-3 py-2">
+        <div className="mb-2 rounded-lg border border-orange-200 bg-orange-50 px-2.5 py-2">
           <p className="text-xs font-medium text-orange-800">
             This result has been withdrawn and is no longer published.
           </p>
@@ -166,23 +166,25 @@ const StudentAssessmentResultPage = () => {
       )}
 
       {/* Result Summary and Marks */}
-      <div className="mb-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
+      <div className="mb-3 grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2">
 
-        <div className="min-w-0 rounded-xl">
-          <ResultSummary result={result} />
+        <div className="min-w-0">
+          <div className="min-w-0 [&>*]:max-w-full"><ResultSummary result={result} /></div>
         </div>
 
-        <div className="min-w-0 rounded-xl">
-          <ResultMarks
-            totalMarks={result.totalMarks}
-            obtainedMarks={result.obtainedMarks}
-            percentage={result.percentage}
-          />
+        <div className="min-w-0">
+          <div className="min-w-0 [&>*]:max-w-full">
+            <ResultMarks
+              totalMarks={result.totalMarks}
+              obtainedMarks={result.obtainedMarks}
+              percentage={result.percentage}
+            />
+          </div>
         </div>
 
       </div>
 
-      <div className="mb-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
+      <div className="mb-3 grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2">
 
         {/* Assessment Information */}
         <InfoCard title="Assessment Information">
@@ -335,7 +337,7 @@ const StudentAssessmentResultPage = () => {
 
       {/* Published Result Information */}
       {isPublished && (
-        <div className="mb-3 rounded-lg border border-green-200 bg-green-50 px-3 py-2">
+        <div className="mb-2 rounded-lg border border-green-200 bg-green-50 px-2.5 py-2">
           <p className="text-xs font-medium text-green-800">
             This result has been published and is available to the student.
           </p>
@@ -343,11 +345,11 @@ const StudentAssessmentResultPage = () => {
       )}
 
       {/* Bottom Actions */}
-      <div className="flex flex-col-reverse gap-2 border-t border-gray-200 pt-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col-reverse gap-2 border-t border-gray-200 pt-2 sm:flex-row sm:items-center sm:justify-between">
 
         <Link
           to={`/students/${studentId}/results`}
-          className="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+          className="inline-flex min-h-9 w-full items-center justify-center rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 sm:w-auto sm:text-sm"
         >
           ← Back to Student Results
         </Link>
@@ -362,15 +364,15 @@ const StudentAssessmentResultPage = () => {
 
 const InfoCard = ({ title, children }) => {
   return (
-    <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+    <div className="min-w-0 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
 
-      <div className="border-b border-gray-100 bg-gray-50 px-3 py-2">
-        <h2 className="text-sm font-semibold text-gray-800">
+      <div className="border-b border-gray-100 bg-gray-50 px-3 py-1.5">
+        <h2 className="text-xs font-semibold text-gray-800 sm:text-sm">
           {title}
         </h2>
       </div>
 
-      <div className="grid grid-cols-2 gap-x-4 gap-y-3 p-3 sm:grid-cols-3">
+      <div className="grid min-w-0 grid-cols-2 gap-x-2 gap-y-2 px-2.5 py-2 sm:grid-cols-3 sm:gap-x-3">
         {children}
       </div>
 
@@ -381,11 +383,11 @@ const InfoCard = ({ title, children }) => {
 const InfoItem = ({ label, value }) => {
   return (
     <div className="min-w-0">
-      <p className="text-[11px] font-medium text-gray-500">
+      <p className="text-[10px] font-medium leading-4 text-gray-500 sm:text-[11px]">
         {label}
       </p>
 
-      <p className="mt-0.5 break-words text-xs font-semibold text-gray-900">
+      <p className="mt-0.5 break-words text-[11px] font-semibold leading-4 text-gray-900 [overflow-wrap:anywhere] sm:text-xs">
         {value}
       </p>
     </div>
@@ -394,8 +396,8 @@ const InfoItem = ({ label, value }) => {
 
 const PageContainer = ({ children }) => {
   return (
-    <div className="min-h-screen bg-gray-50 px-3 py-3 sm:px-4 sm:py-4">
-      <div className="mx-auto max-w-7xl">
+    <div className="min-h-screen w-full overflow-x-hidden bg-gray-50 px-2 py-2 sm:px-4 sm:py-4">
+      <div className="mx-auto w-full max-w-7xl min-w-0">
         {children}
       </div>
     </div>
@@ -404,7 +406,7 @@ const PageContainer = ({ children }) => {
 
 const LoadingState = ({ message }) => {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-5 text-center shadow-sm">
+    <div className="rounded-lg border border-gray-200 bg-white p-4 text-center shadow-sm">
       <p className="text-sm text-gray-500">
         {message}
       </p>
@@ -414,7 +416,7 @@ const LoadingState = ({ message }) => {
 
 const ErrorState = ({ error, onRetry }) => {
   return (
-    <div className="rounded-xl border border-red-200 bg-red-50 p-4">
+    <div className="rounded-lg border border-red-200 bg-red-50 p-3">
 
       <h2 className="text-sm font-semibold text-red-800">
         Unable to load result
@@ -449,7 +451,13 @@ const formatDate = (value) => {
     return "-";
   }
 
-  return date.toLocaleString();
+  return date.toLocaleString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 };
 
 export default StudentAssessmentResultPage;

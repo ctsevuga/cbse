@@ -110,11 +110,11 @@ const MyStudentProfileScreen = () => {
    */
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-slate-50 px-4 py-6 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-slate-50 px-2 py-3 sm:px-6 sm:py-5 lg:px-8">
         <div className="mx-auto max-w-6xl animate-pulse">
           <div className="h-10 w-56 rounded-lg bg-slate-200" />
 
-          <div className="mt-6 overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-200">
+          <div className="mt-6 overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
             <div className="h-48 bg-slate-200" />
 
             <div className="px-6 pb-8 sm:px-8">
@@ -148,9 +148,9 @@ const MyStudentProfileScreen = () => {
       "Unable to load your student profile.";
 
     return (
-      <div className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-slate-50 px-2 py-5 sm:px-6 sm:py-8 lg:px-8">
         <div className="mx-auto max-w-xl">
-          <div className="rounded-3xl border border-red-100 bg-white p-8 text-center shadow-sm">
+          <div className="rounded-xl border border-red-100 bg-white p-4 text-center shadow-sm">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50">
               <UserRound className="h-8 w-8 text-red-500" />
             </div>
@@ -203,9 +203,9 @@ const MyStudentProfileScreen = () => {
    */
   if (!student) {
     return (
-      <div className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-slate-50 px-2 py-5 sm:px-6 sm:py-8 lg:px-8">
         <div className="mx-auto max-w-xl">
-          <div className="rounded-3xl bg-white p-8 text-center shadow-sm ring-1 ring-slate-200">
+          <div className="rounded-xl bg-white p-4 text-center shadow-sm ring-1 ring-slate-200">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100">
               <UserRound className="h-8 w-8 text-slate-400" />
             </div>
@@ -288,24 +288,24 @@ const MyStudentProfileScreen = () => {
   const studentName = user.name || "Student";
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-5 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-6xl">
+    <div className="min-h-screen w-full overflow-x-hidden bg-slate-50 px-2 py-2.5 sm:px-4 sm:py-4 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl min-w-0">
 
         {/* =====================================================
             PAGE HEADER
         ====================================================== */}
 
-        <div className="mb-5 flex items-center justify-between gap-4">
+        <div className="mb-3 flex items-center justify-between gap-2 sm:mb-4">
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:bg-slate-50"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:bg-slate-50 sm:gap-2 sm:px-4 sm:text-sm"
           >
             <ArrowLeft className="h-4 w-4" />
             Back
           </button>
 
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-2">
             <div className="hidden text-right sm:block">
               <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
                 Student Portal
@@ -321,7 +321,7 @@ const MyStudentProfileScreen = () => {
               onClick={handleRefresh}
               disabled={isFetching}
               title="Refresh profile"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-slate-600 shadow-sm ring-1 ring-slate-200 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white text-slate-600 shadow-sm ring-1 ring-slate-200 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <RefreshCw
                 className={`h-4 w-4 ${
@@ -336,24 +336,24 @@ const MyStudentProfileScreen = () => {
             PROFILE CARD
         ====================================================== */}
 
-        <div className="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-200">
+        <div className="min-w-0 overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200 sm:rounded-2xl">
 
           {/* ==================================================
               PROFILE HERO
           ================================================== */}
 
-          <div className="relative overflow-hidden bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 px-6 py-10 sm:px-8">
+          <div className="relative overflow-hidden bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
             <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-white/10" />
             <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-white/5" />
 
-            <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
-              <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-3xl bg-white text-3xl font-extrabold text-indigo-600 shadow-xl ring-4 ring-white/20">
+            <div className="relative flex min-w-0 flex-row items-center gap-3 sm:gap-5">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-xl font-extrabold text-indigo-600 shadow-md ring-2 ring-white/20 sm:h-20 sm:w-20 sm:text-2xl">
                 {getInitials(studentName)}
               </div>
 
-              <div className="min-w-0 text-white">
-                <div className="flex flex-wrap items-center gap-3">
-                  <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              <div className="min-w-0 flex-1 text-white">
+                <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-3">
+                  <h1 className="break-words text-base font-bold leading-5 tracking-tight sm:text-2xl sm:leading-7 lg:text-3xl">
                     {studentName}
                   </h1>
 
@@ -378,7 +378,7 @@ const MyStudentProfileScreen = () => {
                   </span>
                 </div>
 
-                <p className="mt-2 flex items-center gap-2 text-sm text-blue-50">
+                <p className="mt-1 flex min-w-0 items-center gap-1.5 text-xs text-blue-50 sm:mt-2 sm:gap-2 sm:text-sm">
                   <GraduationCap className="h-4 w-4" />
 
                   {studentClass.name || "Class"}
@@ -388,7 +388,7 @@ const MyStudentProfileScreen = () => {
                     : ""}
                 </p>
 
-                <p className="mt-1 text-sm text-blue-100">
+                <p className="mt-0.5 break-words text-[11px] leading-4 text-blue-100 sm:mt-1 sm:text-sm">
                   {school.name || "School"}
 
                   {school.code
@@ -403,8 +403,8 @@ const MyStudentProfileScreen = () => {
               PROFILE CONTENT
           ================================================== */}
 
-          <div className="p-5 sm:p-8">
-            <div className="grid gap-5 md:grid-cols-2">
+          <div className="p-3 sm:p-5 lg:p-7">
+            <div className="grid min-w-0 grid-cols-1 gap-2.5 sm:gap-3 lg:grid-cols-2">
 
               {/* ==================================================
                   PERSONAL INFORMATION
@@ -482,7 +482,7 @@ const MyStudentProfileScreen = () => {
                 iconClass="bg-emerald-50 text-emerald-600"
               >
                 {subjects.length > 0 ? (
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex min-w-0 flex-wrap gap-1.5">
                     {subjects.map((subject) => {
                       const subjectId =
                         typeof subject === "object"
@@ -502,14 +502,14 @@ const MyStudentProfileScreen = () => {
                       return (
                         <div
                           key={subjectId}
-                          className="rounded-xl border border-emerald-100 bg-emerald-50 px-3 py-2"
+                          className="max-w-full rounded-md border border-emerald-100 bg-emerald-50 px-2 py-1.5"
                         >
-                          <p className="text-sm font-semibold text-emerald-800">
+                          <p className="break-words text-xs font-semibold text-emerald-800">
                             {subjectName || "Subject"}
                           </p>
 
                           {subjectCode && (
-                            <p className="mt-0.5 text-xs font-medium text-emerald-600">
+                            <p className="mt-0.5 text-[10px] font-medium text-emerald-600">
                               {subjectCode}
                             </p>
                           )}
@@ -556,7 +556,7 @@ const MyStudentProfileScreen = () => {
                 />
 
                 <div
-                  className={`mt-3 flex items-center gap-2 rounded-xl px-3 py-2.5 ${
+                  className={`mt-1.5 flex items-center gap-2 rounded-md px-2 py-1.5 sm:col-span-2 ${
                     user.isActive
                       ? "bg-emerald-50"
                       : "bg-red-50"
@@ -590,14 +590,14 @@ const MyStudentProfileScreen = () => {
                 ACADEMIC STATUS
             ================================================== */}
 
-            <div className="mt-6 rounded-2xl border border-slate-200 bg-gradient-to-r from-slate-50 to-white p-5">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-3 rounded-lg border border-slate-200 bg-white p-3 sm:mt-4 sm:rounded-xl sm:p-4">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 sm:text-xs">
                     Current Academic Status
                   </p>
 
-                  <div className="mt-2 flex flex-wrap items-center gap-2 text-sm font-semibold text-slate-800">
+                  <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs font-semibold text-slate-800 sm:text-sm">
                     <span>
                       {studentClass.name || "Class"}
                     </span>
@@ -630,7 +630,7 @@ const MyStudentProfileScreen = () => {
                 </div>
 
                 <div
-                  className={`inline-flex w-fit items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold ${
+                  className={`inline-flex w-fit items-center gap-2 rounded-md px-3 py-1.5 text-xs font-bold ${
                     student.isActive
                       ? "bg-emerald-50 text-emerald-700"
                       : "bg-red-50 text-red-700"
@@ -655,19 +655,19 @@ const MyStudentProfileScreen = () => {
                 SCHOOL / ACADEMIC YEAR DETAILS
             ================================================== */}
 
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+            <div className="mt-2 grid grid-cols-2 gap-2 sm:mt-3 sm:gap-3">
+              <div className="min-w-0 rounded-lg border border-slate-200 bg-white p-2.5 sm:p-3">
+                <div className="flex min-w-0 items-center gap-2">
+                  <div className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 sm:flex">
                     <School className="h-5 w-5" />
                   </div>
 
                   <div>
-                    <p className="text-xs font-medium text-slate-400">
+                    <p className="text-[10px] font-medium leading-3 text-slate-500 sm:text-[11px]">
                       School
                     </p>
 
-                    <p className="mt-0.5 text-sm font-bold text-slate-800">
+                    <p className="mt-0.5 break-words text-xs font-bold text-slate-800 [overflow-wrap:anywhere] sm:text-sm">
                       {school.name || "—"}
                     </p>
 
@@ -680,18 +680,18 @@ const MyStudentProfileScreen = () => {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+              <div className="min-w-0 rounded-lg border border-slate-200 bg-white p-2.5 sm:p-3">
+                <div className="flex min-w-0 items-center gap-2">
+                  <div className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 sm:flex">
                     <CalendarDays className="h-5 w-5" />
                   </div>
 
                   <div>
-                    <p className="text-xs font-medium text-slate-400">
+                    <p className="text-[10px] font-medium leading-3 text-slate-500 sm:text-[11px]">
                       Academic Year
                     </p>
 
-                    <p className="mt-0.5 text-sm font-bold text-slate-800">
+                    <p className="mt-0.5 break-words text-xs font-bold text-slate-800 [overflow-wrap:anywhere] sm:text-sm">
                       {academicYear.name || "—"}
                     </p>
 
@@ -711,10 +711,10 @@ const MyStudentProfileScreen = () => {
             FOOTER NOTE
         ====================================================== */}
 
-        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-indigo-100 bg-indigo-50/70 px-4 py-3">
+        <div className="mt-3 flex items-start gap-2 rounded-lg border border-indigo-100 bg-indigo-50/70 px-3 py-2.5">
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
 
-          <p className="text-xs leading-5 text-indigo-800">
+          <p className="text-[11px] leading-4 text-indigo-800 sm:text-xs sm:leading-5">
             Your profile information is displayed from your
             current student record. Academic placement and
             school information are managed by your school
@@ -738,20 +738,20 @@ const ProfileCard = ({
   children,
 }) => {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:shadow-sm">
-      <div className="mb-5 flex items-center gap-3">
+    <div className="min-w-0 rounded-lg border border-slate-200 bg-white p-3 transition sm:rounded-xl sm:p-4">
+      <div className="mb-2.5 flex items-center gap-2 border-b border-slate-100 pb-2 sm:mb-3">
         <div
-          className={`flex h-10 w-10 items-center justify-center rounded-xl ${iconClass}`}
+          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${iconClass}`}
         >
-          <Icon className="h-5 w-5" />
+          <Icon className="h-4 w-4" />
         </div>
 
-        <h2 className="text-base font-bold text-slate-900">
+        <h2 className="text-sm font-bold text-slate-900 sm:text-base">
           {title}
         </h2>
       </div>
 
-      <div className="space-y-3">
+      <div className="grid min-w-0 grid-cols-1 gap-1.5 sm:grid-cols-2 sm:gap-2">
         {children}
       </div>
     </div>
@@ -769,15 +769,15 @@ const InfoRow = ({
   value,
 }) => {
   return (
-    <div className="flex items-start gap-3 rounded-xl bg-slate-50 px-3 py-3">
-      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+    <div className="flex min-w-0 items-center gap-2 border-b border-slate-100 px-1 py-1.5 last:border-b-0 sm:rounded-md sm:bg-slate-50 sm:px-2 sm:py-2">
+      <Icon className="h-3.5 w-3.5 shrink-0 text-slate-400" />
 
       <div className="min-w-0 flex-1">
-        <p className="text-xs font-medium text-slate-400">
+        <p className="text-[10px] font-medium leading-3 text-slate-500 sm:text-[11px]">
           {label}
         </p>
 
-        <p className="mt-0.5 break-words text-sm font-semibold text-slate-700">
+        <p className="mt-0.5 break-words text-xs font-semibold leading-4 text-slate-800 [overflow-wrap:anywhere] sm:text-sm">
           {value || "—"}
         </p>
       </div>

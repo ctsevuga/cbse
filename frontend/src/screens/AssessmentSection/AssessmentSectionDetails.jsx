@@ -65,15 +65,15 @@ const DetailItem = ({
   label,
   value,
 }) => (
-  <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-    <div className="mb-2 flex items-center gap-2 text-slate-500">
+  <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+    <div className="mb-1.5 flex items-center gap-1.5 text-slate-500">
       <Icon className="h-4 w-4" />
-      <span className="text-xs font-semibold uppercase tracking-wider">
+      <span className="text-[10px] font-semibold uppercase tracking-wide">
         {label}
       </span>
     </div>
 
-    <p className="break-words text-sm font-semibold text-slate-800">
+    <p className="break-words text-sm font-semibold leading-5 text-slate-800">
       {value || "—"}
     </p>
   </div>
@@ -97,8 +97,8 @@ const AssessmentSectionDetailsScreen = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-slate-50 px-4 py-6 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl animate-pulse">
+      <div className="min-h-screen overflow-x-hidden bg-slate-50 px-3 py-3 sm:px-5 sm:py-4 lg:px-6">
+        <div className="mx-auto w-full max-w-7xl animate-pulse">
           <div className="mb-6 h-10 w-64 rounded-xl bg-slate-200" />
 
           <div className="mb-6 rounded-3xl bg-white p-6 shadow-sm">
@@ -106,7 +106,7 @@ const AssessmentSectionDetailsScreen = () => {
             <div className="mt-3 h-4 w-96 max-w-full rounded bg-slate-200" />
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-3">
             <div className="h-80 rounded-3xl bg-white shadow-sm lg:col-span-2" />
             <div className="h-80 rounded-3xl bg-white shadow-sm" />
           </div>
@@ -122,7 +122,7 @@ const AssessmentSectionDetailsScreen = () => {
       "Unable to load assessment section details.";
 
     return (
-      <div className="min-h-screen bg-slate-50 px-4 py-8 sm:px-6 lg:px-8">
+      <div className="min-h-screen overflow-x-hidden bg-slate-50 px-3 py-4 sm:px-5 lg:px-6">
         <div className="mx-auto max-w-2xl">
           <div className="rounded-3xl border border-red-100 bg-white p-8 text-center shadow-lg shadow-red-100/50">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50 text-red-600">
@@ -161,7 +161,7 @@ const AssessmentSectionDetailsScreen = () => {
 
   if (!assessmentSection) {
     return (
-      <div className="min-h-screen bg-slate-50 px-4 py-8">
+      <div className="min-h-screen overflow-x-hidden bg-slate-50 px-3 py-4">
         <div className="mx-auto max-w-2xl rounded-3xl bg-white p-8 text-center shadow-sm">
           <h2 className="text-xl font-bold text-slate-900">
             Assessment section not found
@@ -180,11 +180,11 @@ const AssessmentSectionDetailsScreen = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/30 to-white px-4 py-6 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="mb-3 flex flex-row flex-wrap items-center justify-between gap-2 sm:mb-4 sm:flex-row sm:items-center sm:justify-between">
           <Link
             to="/assessment-sections"
-            className="inline-flex w-fit items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+            className="inline-flex w-fit items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Sections
@@ -192,19 +192,20 @@ const AssessmentSectionDetailsScreen = () => {
 
           <Link
             to={`/assessment-sections/${assessmentSection._id}/edit`}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-200 transition hover:bg-indigo-700"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-indigo-200 transition hover:bg-indigo-700"
           >
             <Pencil className="h-4 w-4" />
             Edit Section
           </Link>
         </div>
 
-        <div className="relative mb-6 overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 p-6 text-white shadow-xl shadow-indigo-200 sm:p-8">
+        <p className="mb-2 text-xs text-slate-500 sm:hidden">View mode · Use “Edit Section” to change section details.</p>
+        <div className="relative mb-3 overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 p-4 text-white shadow-lg shadow-indigo-200 sm:p-5">
           <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/10" />
           <div className="absolute -bottom-20 right-20 h-40 w-40 rounded-full bg-white/5" />
 
           <div className="relative">
-            <div className="mb-4 flex flex-wrap items-center gap-3">
+            <div className="mb-3 flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold backdrop-blur-sm">
                 <Layers3 className="h-4 w-4" />
                 Assessment Section
@@ -221,10 +222,10 @@ const AssessmentSectionDetailsScreen = () => {
               )}
             </div>
 
-            <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between lg:items-end lg:justify-between">
               <div>
                 <div className="mb-2 flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-sm">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm">
                     <span className="text-lg font-black">
                       {assessmentSection.sectionCode}
                     </span>
@@ -235,7 +236,7 @@ const AssessmentSectionDetailsScreen = () => {
                       Section {assessmentSection.order}
                     </p>
 
-                    <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                    <h1 className="text-xl font-bold tracking-tight sm:text-2xl">
                       {assessmentSection.title}
                     </h1>
                   </div>
@@ -247,7 +248,7 @@ const AssessmentSectionDetailsScreen = () => {
                 </p>
               </div>
 
-              <div className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 backdrop-blur-sm">
+              <div className="flex items-center gap-3 rounded-xl bg-white/10 px-3 py-2 backdrop-blur-sm">
                 <Sparkles className="h-5 w-5 text-amber-300" />
 
                 <div>
@@ -263,25 +264,25 @@ const AssessmentSectionDetailsScreen = () => {
           </div>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="space-y-6 lg:col-span-2">
-            <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-              <div className="mb-5 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+        <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-3">
+          <div className="min-w-0 space-y-2 sm:space-y-4 lg:col-span-2">
+            <section className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+              <div className="mb-3 flex items-center gap-2">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
                   <ClipboardList className="h-5 w-5" />
                 </div>
 
                 <div>
-                  <h2 className="text-lg font-bold text-slate-900">
+                  <h2 className="text-base font-bold text-slate-900">
                     Section Details
                   </h2>
-                  <p className="text-sm text-slate-500">
+                  <p className="text-xs text-slate-500">
                     Question configuration and marks
                   </p>
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-2 gap-2 sm:gap-3">
                 <DetailItem
                   icon={Hash}
                   label="Section Code"
@@ -330,23 +331,23 @@ const AssessmentSectionDetailsScreen = () => {
               </div>
             </section>
 
-            <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-              <div className="mb-4 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+            <section className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+              <div className="mb-3 flex items-center gap-2">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
                   <FileText className="h-5 w-5" />
                 </div>
 
                 <div>
-                  <h2 className="text-lg font-bold text-slate-900">
+                  <h2 className="text-base font-bold text-slate-900">
                     Instructions
                   </h2>
-                  <p className="text-sm text-slate-500">
+                  <p className="text-xs text-slate-500">
                     Instructions displayed for this section
                   </p>
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-slate-50 p-5">
+              <div className="rounded-xl bg-slate-50 p-3">
                 <p className="whitespace-pre-wrap text-sm leading-7 text-slate-700">
                   {assessmentSection.instructions ||
                     "No specific instructions have been added for this section."}
@@ -354,23 +355,23 @@ const AssessmentSectionDetailsScreen = () => {
               </div>
             </section>
 
-            <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-              <div className="mb-5 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+            <section className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+              <div className="mb-3 flex items-center gap-2">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
                   <BookOpen className="h-5 w-5" />
                 </div>
 
                 <div>
-                  <h2 className="text-lg font-bold text-slate-900">
+                  <h2 className="text-base font-bold text-slate-900">
                     Assessment
                   </h2>
-                  <p className="text-sm text-slate-500">
+                  <p className="text-xs text-slate-500">
                     Parent assessment information
                   </p>
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-2 gap-2 sm:gap-3">
                 <DetailItem
                   icon={FileText}
                   label="Assessment"
@@ -437,25 +438,25 @@ const AssessmentSectionDetailsScreen = () => {
             </section>
           </div>
 
-          <div className="space-y-6">
-            <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-              <div className="mb-5 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+          <div className="min-w-0 space-y-2 sm:space-y-4">
+            <section className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+              <div className="mb-3 flex items-center gap-2">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
                   <Clock3 className="h-5 w-5" />
                 </div>
 
                 <div>
-                  <h2 className="text-lg font-bold text-slate-900">
+                  <h2 className="text-base font-bold text-slate-900">
                     Assessment Schedule
                   </h2>
-                  <p className="text-sm text-slate-500">
+                  <p className="text-xs text-slate-500">
                     Timing information
                   </p>
                 </div>
               </div>
 
-              <div className="space-y-3">
-                <div className="rounded-2xl bg-slate-50 p-4">
+              <div className="space-y-2">
+                <div className="rounded-xl bg-slate-50 p-3">
                   <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Start Date
                   </p>
@@ -466,7 +467,7 @@ const AssessmentSectionDetailsScreen = () => {
                   </p>
                 </div>
 
-                <div className="rounded-2xl bg-slate-50 p-4">
+                <div className="rounded-xl bg-slate-50 p-3">
                   <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     End Date
                   </p>
@@ -477,7 +478,7 @@ const AssessmentSectionDetailsScreen = () => {
                   </p>
                 </div>
 
-                <div className="rounded-2xl bg-indigo-50 p-4">
+                <div className="rounded-xl bg-indigo-50 p-3">
                   <p className="text-xs font-semibold uppercase tracking-wider text-indigo-500">
                     Duration
                   </p>
@@ -490,18 +491,18 @@ const AssessmentSectionDetailsScreen = () => {
               </div>
             </section>
 
-            <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <section className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
               <div className="mb-5">
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="text-base font-bold text-slate-900">
                   Assessment Settings
                 </h2>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-1 text-xs text-slate-500">
                   Configuration applied to the assessment
                 </p>
               </div>
 
-              <div className="space-y-3">
-                <div className="flex items-center justify-between rounded-2xl bg-slate-50 p-4">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between rounded-xl bg-slate-50 p-3">
                   <span className="text-sm text-slate-600">
                     Total Questions
                   </span>
@@ -511,7 +512,7 @@ const AssessmentSectionDetailsScreen = () => {
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between rounded-2xl bg-slate-50 p-4">
+                <div className="flex items-center justify-between rounded-xl bg-slate-50 p-3">
                   <span className="text-sm text-slate-600">
                     Total Marks
                   </span>
@@ -521,7 +522,7 @@ const AssessmentSectionDetailsScreen = () => {
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between rounded-2xl bg-slate-50 p-4">
+                <div className="flex items-center justify-between rounded-xl bg-slate-50 p-3">
                   <span className="text-sm text-slate-600">
                     Maximum Attempts
                   </span>
@@ -531,7 +532,7 @@ const AssessmentSectionDetailsScreen = () => {
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between rounded-2xl bg-slate-50 p-4">
+                <div className="flex items-center justify-between rounded-xl bg-slate-50 p-3">
                   <span className="text-sm text-slate-600">
                     Randomize Questions
                   </span>
@@ -548,7 +549,7 @@ const AssessmentSectionDetailsScreen = () => {
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between rounded-2xl bg-slate-50 p-4">
+                <div className="flex items-center justify-between rounded-xl bg-slate-50 p-3">
                   <span className="text-sm text-slate-600">
                     Randomize Options
                   </span>
@@ -568,18 +569,18 @@ const AssessmentSectionDetailsScreen = () => {
             </section>
 
             {assessment?.createdBy && (
-              <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-                <h2 className="text-lg font-bold text-slate-900">
+              <section className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+                <h2 className="text-base font-bold text-slate-900">
                   Created By
                 </h2>
 
-                <div className="mt-4 rounded-2xl bg-gradient-to-br from-slate-50 to-indigo-50 p-4">
+                <div className="mt-4 rounded-xl bg-gradient-to-br from-slate-50 to-indigo-50 p-3">
                   <p className="font-semibold text-slate-900">
                     {assessment.createdBy.name}
                   </p>
 
                   {assessment.createdBy.email && (
-                    <p className="mt-1 break-all text-sm text-slate-500">
+                    <p className="mt-1 break-all text-xs text-slate-500">
                       {assessment.createdBy.email}
                     </p>
                   )}

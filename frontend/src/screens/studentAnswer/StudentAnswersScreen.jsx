@@ -438,8 +438,8 @@ const StudentAnswersScreen = () => {
     const currentSection = groupedAnswers[currentIndex];
 
     return (
-      <div className="sticky top-0 z-20 rounded-lg border border-gray-200 bg-white/95 p-2 shadow-sm backdrop-blur-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="sticky top-0 z-20 rounded-lg border border-gray-200 bg-white/95 p-1.5 shadow-sm backdrop-blur-sm">
+        <div className="flex flex-wrap items-center justify-between gap-1.5">
           {/* Previous Section */}
           <button
             type="button"
@@ -447,21 +447,21 @@ const StudentAnswersScreen = () => {
             onClick={() =>
               setActiveSectionIndex((prev) => Math.max(0, prev - 1))
             }
-            className="inline-flex items-center gap-1 rounded-md border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-8 items-center gap-1 rounded-md border border-gray-300 bg-white px-2 py-1.5 text-[11px] font-semibold text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ArrowLeft className="h-4 w-4" />
             Previous
           </button>
 
           {/* Section Tabs */}
-          <div className="flex flex-1 flex-wrap justify-center gap-1.5">
+          <div className="flex min-w-0 flex-1 flex-wrap justify-center gap-1">
             {groupedAnswers.map((section, index) => (
               <button
                 key={section.id}
                 type="button"
                 onClick={() => setActiveSectionIndex(index)}
                 aria-current={currentIndex === index ? "step" : undefined}
-                className={`rounded-md px-3 py-2 text-xs font-semibold transition ${
+                className={`rounded-md px-2 py-1.5 text-[11px] font-semibold transition ${
                   currentIndex === index
                     ? "bg-indigo-600 text-white shadow-sm"
                     : "border border-gray-200 bg-gray-50 text-gray-600 hover:border-indigo-300 hover:bg-indigo-50"
@@ -484,7 +484,7 @@ const StudentAnswersScreen = () => {
                 Math.min(groupedAnswers.length - 1, prev + 1),
               )
             }
-            className="inline-flex items-center gap-1 rounded-md bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-8 items-center gap-1 rounded-md bg-indigo-600 px-2 py-1.5 text-[11px] font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"
           >
             Next
             <span>→</span>
@@ -589,7 +589,7 @@ const StudentAnswersScreen = () => {
     }
 
     return (
-      <div className="whitespace-pre-wrap break-words text-sm leading-7 text-gray-700">
+      <div className="whitespace-pre-wrap break-words text-sm leading-6 text-gray-700">
         {String(value)}
       </div>
     );
@@ -604,7 +604,7 @@ const StudentAnswersScreen = () => {
 
     return (
       <div
-        className="prose prose-sm max-w-none break-words text-gray-700"
+        className="prose prose-sm max-w-none break-words [overflow-wrap:anywhere] text-gray-700"
         dangerouslySetInnerHTML={{
           __html: String(value),
         }}
@@ -629,7 +629,7 @@ const StudentAnswersScreen = () => {
           </span>
         </div>
 
-        <pre className="overflow-x-auto p-5 text-sm leading-6 text-gray-200">
+        <pre className="max-w-full overflow-x-auto p-3 text-xs leading-5 text-gray-200 sm:p-4 sm:text-sm">
           {value.code}
         </pre>
       </div>
@@ -646,7 +646,7 @@ const StudentAnswersScreen = () => {
     }
 
     return (
-      <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+      <div className="max-w-full overflow-x-auto rounded-lg border border-gray-200 bg-white">
         <table className="min-w-full border-collapse">
           <tbody>
             {value.rows.map((row, rowIndex) => (
@@ -657,7 +657,7 @@ const StudentAnswersScreen = () => {
                 {row.map((cell, cellIndex) => (
                   <td
                     key={cellIndex}
-                    className="border-r border-gray-200 px-4 py-3 text-sm text-gray-700 last:border-r-0"
+                    className="border-r border-gray-200 px-2 py-2 text-xs text-gray-700 last:border-r-0 sm:px-3 sm:text-sm"
                   >
                     {cell === null || cell === undefined || cell === ""
                       ? "—"
@@ -693,7 +693,7 @@ const StudentAnswersScreen = () => {
         <img
           src={imageUrl}
           alt="Student answer"
-          className="max-h-[600px] max-w-full rounded-lg object-contain"
+          className="max-h-[420px] max-w-full rounded-lg object-contain"
         />
       </div>
     );
@@ -723,7 +723,7 @@ const StudentAnswersScreen = () => {
         <img
           src={drawingUrl}
           alt="Student drawing"
-          className="max-h-[600px] max-w-full rounded-lg object-contain"
+          className="max-h-[420px] max-w-full rounded-lg object-contain"
         />
       </div>
     );
@@ -805,7 +805,7 @@ const StudentAnswersScreen = () => {
     const maximumMarks = mcq.marks ?? 1;
 
     return (
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         {/* Available options */}
         <div className="space-y-1.5">
           {options.map((option, index) => {
@@ -866,7 +866,7 @@ const StudentAnswersScreen = () => {
         </div>
 
         {/* Answer summary */}
-        <div className="grid gap-4 rounded-xl border bg-gray-50 p-4 sm:grid-cols-2">
+        <div className="grid gap-3 rounded-lg border bg-gray-50 p-3 sm:grid-cols-2">
           <div>
             <p className="text-sm font-bold text-gray-700">
               Student's Selected Answer
@@ -930,7 +930,7 @@ const StudentAnswersScreen = () => {
               : "border-red-200 bg-red-50"
           }`}
         >
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               {isCorrect ? (
                 <CheckCircle2 className="h-5 w-5 text-green-600" />
@@ -991,7 +991,7 @@ const StudentAnswersScreen = () => {
 
       case "RICH_TEXT_IMAGE":
         content = (
-          <div className="space-y-4">
+          <div className="space-y-2.5">
             {typeof value === "string"
               ? renderHtml(value)
               : renderHtml(value?.text || value?.content)}
@@ -1010,9 +1010,9 @@ const StudentAnswersScreen = () => {
     }
 
     return (
-      <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
-        <div className="mb-4 flex items-center gap-2">
-          <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-700">
+      <div className="rounded-lg border border-gray-200 bg-gray-50 p-3">
+        <div className="mb-2 flex items-center gap-2">
+          <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-bold text-blue-700">
             {getModeLabel(mode)}
           </span>
         </div>
@@ -1034,7 +1034,7 @@ const StudentAnswersScreen = () => {
     }
 
     return (
-      <div className="space-y-4">
+      <div className="space-y-2.5">
         {Object.entries(sections).map(([mode, section]) => (
           <div key={mode}>{renderCombinedSection(mode, section)}</div>
         ))}
@@ -1058,8 +1058,8 @@ const StudentAnswersScreen = () => {
 
   const renderStudentAnswerSection = (answer) => {
     return (
-      <section className="overflow-hidden rounded-lg border border-gray-200 bg-white">
-        <div className="border-b border-gray-200 bg-gray-50 px-3 py-2">
+      <section className="min-w-0 overflow-hidden rounded-lg border border-gray-200 bg-white">
+        <div className="border-b border-gray-200 bg-gray-50 px-2.5 py-1.5">
           <div className="flex items-center gap-2">
             <FileText className="h-4 w-4 text-indigo-600" />
 
@@ -1069,7 +1069,7 @@ const StudentAnswersScreen = () => {
           </div>
         </div>
 
-        <div className="p-3">{renderAnswer(answer)}</div>
+        <div className="p-2.5">{renderAnswer(answer)}</div>
       </section>
     );
   };
@@ -1080,7 +1080,7 @@ const StudentAnswersScreen = () => {
     const StatusIcon = statusInfo.icon;
 
     return (
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-md border border-gray-200 bg-gray-50 px-3 py-2">
+      <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1.5 rounded-md border border-gray-200 bg-gray-50 px-2.5 py-1.5">
         {/* Submission Status */}
         <div className="flex items-center gap-2">
           <StatusIcon className="h-4 w-4 text-indigo-600" />
@@ -1126,10 +1126,10 @@ const StudentAnswersScreen = () => {
     const existingFeedback = evaluation?.feedback ?? "";
 
     return (
-      <section className="overflow-hidden rounded-2xl border border-indigo-200 bg-indigo-50/40">
-        <div className="border-b border-indigo-200 bg-white px-5 py-4">
+      <section className="min-w-0 overflow-hidden rounded-xl border border-indigo-200 bg-indigo-50/40">
+        <div className="border-b border-indigo-200 bg-white px-3 py-2.5 sm:px-4">
           <div className="flex items-center gap-2">
-            <Pencil className="h-5 w-5 text-indigo-600" />
+            <Pencil className="h-4 w-4 text-indigo-600" />
 
             <h3 className="text-sm font-bold uppercase tracking-wide text-gray-600">
               {isMCQAnswer(answer)
@@ -1139,14 +1139,14 @@ const StudentAnswersScreen = () => {
           </div>
         </div>
 
-        <div className="space-y-5 p-5">
+        <div className="space-y-3 p-3 sm:p-3.5">
           {/* Marks */}
           <div>
-            <label className="mb-2 block text-sm font-bold text-gray-700">
+            <label className="mb-1 block text-xs font-bold text-gray-700 sm:text-sm">
               Awarded Marks
             </label>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <input
                 type="number"
                 min="0"
@@ -1158,7 +1158,7 @@ const StudentAnswersScreen = () => {
                 onChange={(e) => handleMarksChange(answerId, e.target.value)}
                 disabled={evaluated || saving}
                 placeholder="Enter awarded marks"
-                className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 disabled:bg-gray-100"
+                className="w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 disabled:bg-gray-100"
               />
 
               <span className="shrink-0 text-sm font-bold text-gray-600">
@@ -1169,12 +1169,12 @@ const StudentAnswersScreen = () => {
 
           {/* Feedback */}
           <div>
-            <label className="mb-2 block text-sm font-bold text-gray-700">
+            <label className="mb-1 block text-xs font-bold text-gray-700 sm:text-sm">
               Teacher Feedback
             </label>
 
             <textarea
-              rows={4}
+              rows={3}
               value={
                 evaluated
                   ? existingFeedback
@@ -1183,7 +1183,7 @@ const StudentAnswersScreen = () => {
               onChange={(e) => handleFeedbackChange(answerId, e.target.value)}
               disabled={evaluated || saving}
               placeholder="Enter feedback for the student..."
-              className="w-full resize-y rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 disabled:bg-gray-100"
+              className="w-full min-w-0 resize-y rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 disabled:bg-gray-100"
             />
           </div>
 
@@ -1191,7 +1191,7 @@ const StudentAnswersScreen = () => {
           {errorMessage && (
             <div
               role="alert"
-              className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-semibold text-red-700"
+              className="rounded-lg border border-red-300 bg-red-50 p-2.5 text-xs font-semibold text-red-700 sm:text-sm"
             >
               {errorMessage}
             </div>
@@ -1201,7 +1201,7 @@ const StudentAnswersScreen = () => {
           {successMessage && (
             <div
               role="status"
-              className="rounded-xl border border-green-300 bg-green-50 p-4 text-sm font-semibold text-green-700"
+              className="rounded-lg border border-green-300 bg-green-50 p-2.5 text-xs font-semibold text-green-700 sm:text-sm"
             >
               Evaluation saved successfully.
             </div>
@@ -1209,7 +1209,7 @@ const StudentAnswersScreen = () => {
 
           {/* Evaluated */}
           {evaluated ? (
-            <div className="flex items-center gap-2 rounded-xl border border-green-300 bg-green-50 p-4 text-sm font-bold text-green-700">
+            <div className="flex items-center gap-2 rounded-lg border border-green-300 bg-green-50 p-2.5 text-xs font-bold text-green-700 sm:text-sm">
               <CheckCircle2 className="h-5 w-5" />
               This answer has already been evaluated.
             </div>
@@ -1218,7 +1218,7 @@ const StudentAnswersScreen = () => {
               type="button"
               onClick={() => handleSaveEvaluation(answer, maxMarks)}
               disabled={saving || !answerId}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+              className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white shadow transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
             >
               {saving ? (
                 <>
@@ -1304,13 +1304,13 @@ const StudentAnswersScreen = () => {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 px-4 py-8">
-        <div className="mx-auto max-w-5xl">
-          <div className="rounded-3xl border border-white/40 bg-white/80 p-8 shadow-2xl backdrop-blur-lg">
-            <div className="animate-pulse space-y-6">
+        <div className="mx-auto w-full max-w-5xl min-w-0">
+          <div className="rounded-xl border border-white/50 bg-white/90 p-4 shadow-lg backdrop-blur-lg sm:p-5">
+            <div className="animate-pulse space-y-3">
               <div className="h-10 w-72 rounded-xl bg-gray-200" />
               <div className="h-5 w-96 rounded bg-gray-200" />
-              <div className="h-40 rounded-2xl bg-gray-200" />
-              <div className="h-64 rounded-2xl bg-gray-200" />
+              <div className="h-28 rounded-xl bg-gray-200" />
+              <div className="h-44 rounded-xl bg-gray-200" />
             </div>
           </div>
         </div>
@@ -1320,27 +1320,27 @@ const StudentAnswersScreen = () => {
 
   if (isError) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 px-4 py-10">
+      <div className="min-h-screen w-full overflow-x-hidden bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 px-3 py-4 sm:px-4 sm:py-6">
         <div className="mx-auto max-w-xl">
-          <div className="rounded-3xl border border-white/40 bg-white/90 p-8 text-center shadow-2xl backdrop-blur-lg">
+          <div className="rounded-xl border border-white/50 bg-white/95 p-4 text-center shadow-lg backdrop-blur-lg sm:p-6">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
               <XCircle className="h-8 w-8 text-red-500" />
             </div>
 
-            <h1 className="mt-5 text-2xl font-bold text-gray-800">
+            <h1 className="mt-3 text-lg font-bold text-gray-800 sm:text-xl">
               Unable to Load Answers
             </h1>
 
-            <p className="mt-2 text-sm leading-6 text-gray-500">
+            <p className="mt-1.5 text-xs leading-5 text-gray-500 sm:text-sm">
               {error?.data?.message ||
                 "The student answers could not be loaded."}
             </p>
 
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+            <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-center">
               <button
                 type="button"
                 onClick={refetch}
-                className="rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-blue-700"
+                className="min-h-10 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow transition hover:bg-blue-700"
               >
                 Try Again
               </button>
@@ -1348,7 +1348,7 @@ const StudentAnswersScreen = () => {
               <button
                 type="button"
                 onClick={() => navigate(-1)}
-                className="rounded-xl border border-gray-300 bg-white px-6 py-3 font-semibold text-gray-700 transition hover:bg-gray-50"
+                className="min-h-10 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
               >
                 Go Back
               </button>
@@ -1360,26 +1360,26 @@ const StudentAnswersScreen = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 px-4 py-8 md:px-6">
-      <div className="mx-auto max-w-6xl">
-        <div className="overflow-hidden rounded-3xl border border-white/40 bg-white/80 shadow-2xl backdrop-blur-lg">
+    <div className="min-h-screen w-full overflow-x-hidden bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 px-2 py-3 sm:px-3 sm:py-4 md:px-4">
+      <div className="mx-auto w-full max-w-7xl min-w-0">
+        <div className="min-w-0 overflow-hidden rounded-xl border border-white/50 bg-white/90 shadow-lg backdrop-blur-lg">
           {/* Header */}
-          <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-6 py-7 text-white md:px-8">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-4">
-                <div className="rounded-2xl bg-white/20 p-3 backdrop-blur-sm">
-                  <FileText className="h-7 w-7" />
+          <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-3 py-3 text-white sm:px-4 sm:py-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <div className="rounded-xl bg-white/20 p-2 backdrop-blur-sm">
+                  <FileText className="h-5 w-5" />
                 </div>
 
                 <div>
-                  <h1 className="text-2xl font-bold md:text-3xl">
+                  <h1 className="text-lg font-bold sm:text-xl">
                     Student Answer Details
                   </h1>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="rounded-full bg-white/15 px-4 py-2 text-sm font-semibold backdrop-blur-sm">
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold backdrop-blur-sm">
                   {answers.length} {answers.length === 1 ? "Answer" : "Answers"}
                 </div>
 
@@ -1387,7 +1387,7 @@ const StudentAnswersScreen = () => {
                   type="button"
                   onClick={handleCompleteEvaluation}
                   disabled={isCompleting || answers.length === 0}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-2 text-xs font-bold text-white shadow transition hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
                 >
                   <CheckCircle2 className="h-5 w-5" />
 
@@ -1398,12 +1398,12 @@ const StudentAnswersScreen = () => {
           </div>
 
           {/* Answers container */}
-          <div className="p-5 md:p-8">
+          <div className="min-w-0 p-2.5 sm:p-3 md:p-4">
             {answers.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-gray-300 bg-gray-50 p-10 text-center">
+              <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 p-5 text-center sm:p-6">
                 <FileText className="mx-auto h-12 w-12 text-gray-300" />
 
-                <h2 className="mt-4 text-xl font-bold text-gray-700">
+                <h2 className="mt-3 text-base font-bold text-gray-700 sm:text-lg">
                   No Answers Found
                 </h2>
 
@@ -1412,7 +1412,7 @@ const StudentAnswersScreen = () => {
                 </p>
               </div>
             ) : (
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 {/* Top Section Navigation */}
                 {renderSectionNavigation()}
 
@@ -1420,28 +1420,28 @@ const StudentAnswersScreen = () => {
                 {groupedAnswers.map((section, sectionIndex) =>
                   sectionIndex ===
                   Math.min(activeSectionIndex, groupedAnswers.length - 1) ? (
-                    <section key={section.id} className="space-y-2">
+                    <section key={section.id} className="space-y-1.5">
                       {/* Section Header */}
                       <div className="overflow-hidden rounded-lg border border-indigo-200 bg-indigo-50">
-                        <div className="flex items-center justify-between gap-2 px-3 py-2">
+                        <div className="flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-1.5">
                           <div>
                             <p className="text-[10px] font-bold uppercase tracking-wide text-indigo-500">
                               Assessment Section
                             </p>
 
-                            <h2 className="text-sm font-bold text-indigo-900">
+                            <h2 className="break-words text-xs font-bold text-indigo-900 sm:text-sm">
                               {section.name}
                             </h2>
                           </div>
 
-                          <span className="rounded-md bg-white px-2 py-1 text-xs font-semibold text-indigo-700">
+                          <span className="shrink-0 rounded-md bg-white px-2 py-0.5 text-[11px] font-semibold text-indigo-700">
                             {section.answers.length} Questions
                           </span>
                         </div>
                       </div>
 
                       {/* Questions inside this section */}
-                      <div className="space-y-3">
+                      <div className="space-y-2.5">
                         {section.answers.map((answer, index) => {
                           const statusInfo = getStatusStyle(answer?.status);
 
@@ -1462,13 +1462,13 @@ const StudentAnswersScreen = () => {
                           return (
                             <article
                               key={answerId || `${section.id}-${index}`}
-                              className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
+                              className="min-w-0 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm"
                             >
                               {/* Question header */}
-                              <div className="border-b border-gray-200 bg-gray-50 px-3 py-2">
-                                <div className="flex flex-wrap items-center justify-between gap-2">
+                              <div className="border-b border-gray-200 bg-gray-50 px-2.5 py-1.5">
+                                <div className="flex flex-wrap items-center justify-between gap-1.5">
                                   <div className="flex items-center gap-2">
-                                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-blue-600 text-xs font-bold text-white">
+                                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-blue-600 text-[11px] font-bold text-white">
                                       {questionNumber}
                                     </div>
 
@@ -1500,26 +1500,26 @@ const StudentAnswersScreen = () => {
                   submitted information and teacher evaluation JSX here.
               */}
 
-                              <div className="space-y-2 p-2 md:p-3">
+                              <div className="min-w-0 space-y-2 overflow-hidden p-2 sm:p-2.5">
                                 {/* Question */}
-                                <section className="rounded-lg border border-gray-200 bg-gray-50">
+                                <section className="min-w-0 rounded-lg border border-gray-200 bg-gray-50">
                                   <div className="border-b border-gray-200 bg-white px-3 py-1.5">
                                     <h3 className="text-xs font-bold text-gray-600">
                                       Question
                                     </h3>
                                   </div>
 
-                                  <div className="px-3 py-2">
-                                    <div className="text-sm font-medium leading-6 text-gray-800">
+                                  <div className="px-2.5 py-1.5">
+                                    <div className="break-words text-sm font-medium leading-5 text-gray-800">
                                       <MathText text={questionText} />
                                     </div>
                                   </div>
                                 </section>
 
-                                <div className="space-y-3">
+                                <div className="space-y-2.5">
                                   {/* Descriptive Questions */}
                                   {!isMCQAnswer(answer) && (
-                                    <div className="grid grid-cols-1 items-start gap-3 xl:grid-cols-[minmax(0,1.6fr)_minmax(280px,0.8fr)]">
+                                    <div className="grid min-w-0 grid-cols-1 items-start gap-2.5 lg:grid-cols-[minmax(0,1.5fr)_minmax(250px,0.85fr)]">
                                       {/* Student Answer and Submission Information */}
                                       <div className="min-w-0 space-y-2">
                                         {renderStudentAnswerSection(answer)}
@@ -1528,7 +1528,7 @@ const StudentAnswersScreen = () => {
                                       </div>
 
                                       {/* Sticky Teacher Evaluation */}
-                                      <div className="min-w-0 xl:sticky xl:top-20">
+                                      <div className="min-w-0 lg:sticky lg:top-16">
                                         {renderTeacherEvaluation(answer, marks)}
                                       </div>
                                     </div>
@@ -1536,8 +1536,8 @@ const StudentAnswersScreen = () => {
 
                                   {/* MCQ: Automated Evaluation Only */}
                                   {isMCQAnswer(answer) && (
-                                    <section className="overflow-hidden rounded-lg border border-blue-200 bg-white">
-                                      <div className="flex items-center justify-between border-b border-blue-100 bg-blue-50 px-3 py-2">
+                                    <section className="min-w-0 overflow-hidden rounded-lg border border-blue-200 bg-white">
+                                      <div className="flex items-center justify-between border-b border-blue-100 bg-blue-50 px-2.5 py-1.5">
                                         <h3 className="text-xs font-bold uppercase text-blue-700">
                                           Automated Evaluation
                                         </h3>
@@ -1566,12 +1566,12 @@ const StudentAnswersScreen = () => {
             )}
 
             {/* Completion messages */}
-            <div className="mt-8 space-y-4">
+            <div className="mt-4 space-y-2.5">
               {completeError && (
                 <div
                   role="alert"
                   aria-live="assertive"
-                  className="mb-4 rounded-xl border-2 border-red-300 bg-red-50 px-5 py-4 text-sm font-semibold text-red-800 shadow-sm"
+                  className="rounded-lg border border-red-300 bg-red-50 px-3 py-2.5 text-xs font-semibold text-red-800 shadow-sm sm:text-sm"
                 >
                   <div className="flex items-start gap-3">
                     <XCircle className="h-5 w-5 shrink-0 text-red-600" />
@@ -1589,7 +1589,7 @@ const StudentAnswersScreen = () => {
                 <div
                   role="status"
                   aria-live="polite"
-                  className="mb-4 rounded-xl border border-green-300 bg-green-50 px-5 py-4 text-sm font-semibold text-green-800"
+                  className="rounded-lg border border-green-300 bg-green-50 px-3 py-2.5 text-xs font-semibold text-green-800 sm:text-sm"
                 >
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="h-5 w-5 shrink-0" />
@@ -1600,11 +1600,11 @@ const StudentAnswersScreen = () => {
               )}
 
               {/* Footer buttons */}
-              <div className="flex flex-col-reverse justify-between gap-4 sm:flex-row">
+              <div className="flex flex-col-reverse justify-between gap-2 sm:flex-row">
                 <button
                   type="button"
                   onClick={() => navigate(-1)}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-6 py-3 font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50"
+                  className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50"
                 >
                   <ArrowLeft className="h-5 w-5" />
                   Back
@@ -1614,7 +1614,7 @@ const StudentAnswersScreen = () => {
                   type="button"
                   onClick={handleCompleteEvaluation}
                   disabled={isCompleting || answers.length === 0}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-7 py-3 font-bold text-white shadow-md transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <CheckCircle2 className="h-5 w-5" />
 

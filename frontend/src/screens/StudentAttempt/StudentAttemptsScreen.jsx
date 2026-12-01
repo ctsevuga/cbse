@@ -1,4 +1,3 @@
-
 import React, { useMemo, useState } from "react";
 import {
   ArrowLeft,
@@ -20,9 +19,144 @@ import {
 import { useNavigate } from "react-router-dom";
 import { useGetMyStudentAttemptsQuery } from "../../slices/studentAttemptApiSlice";
 
+const formatDate = (value) => {
+  if (!value) return "-";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "-";
+
+  return date.toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+};
+
+const formatDateTime = (value) => {
+  if (!value) return "-";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "-";
+
+  return `${date.toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+  })}, ${date.toLocaleTimeString("en-IN", {
+    hour: "2-digit",
+    minute: "2-digit",
+  })}`;
+};
+
+const formatDuration = (minutes) => {
+  if (!minutes) return "0 min";
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+  if (hours > 0 && mins > 0) return `${hours}h ${mins}m`;
+  if (hours > 0) return `${hours}h`;
+  return `${mins}m`;
+};
+
+const getStatusConfig = (value) => {
+  const configs = {
+    IN_PROGRESS: {
+      label: "In Progress",
+      className: "border-amber-200 bg-amber-50 text-amber-700",
+      icon: Clock3,
+    },
+    SUBMITTED: {
+      label: "Submitted",
+      className: "border-blue-200 bg-blue-50 text-blue-700",
+      icon: CheckCircle2,
+    },
+    EVALUATING: {
+      label: "Evaluating",
+      className: "border-purple-200 bg-purple-50 text-purple-700",
+      icon: Loader2,
+    },
+    EVALUATED: {
+      label: "Evaluated",
+      className: "border-emerald-200 bg-emerald-50 text-emerald-700",
+      icon: Award,
+    },
+    ABANDONED: {
+      label: "Abandoned",
+      className: "border-gray-200 bg-gray-100 text-gray-600",
+      icon: XCircle,
+    },
+    EXPIRED: {
+      label: "Expired",
+      className: "border-red-200 bg-red-50 text-red-700",
+      icon: XCircle,
+    },
+  };
+
+  return (
+    configs[value] || {
+      label: value || "Unknown",
+      className: "border-gray-200 bg-gray-100 text-gray-600",
+      icon: FileText,
+    }
+  );
+};
+
+const getAssessmentName = (assessment) => {
+  if (!assessment) return "Assessment";
+  return (
+    assessment.title ||
+    assessment.name ||
+    assessment.assessmentName ||
+    "Assessment"
+  );
+};
+
+const getPercentage = (attempt) => {
+  if (
+    !attempt.totalMarks ||
+    attempt.obtainedMarks === undefined ||
+    attempt.obtainedMarks === null
+  ) {
+    return 0;
+  }
+
+  return Math.min(
+    100,
+    Math.round((attempt.obtainedMarks / attempt.totalMarks) * 100)
+  );
+};
+
+const Metric = ({ icon: Icon, label, value, tone = "indigo" }) => {
+  const tones = {
+    indigo: "bg-indigo-50 text-indigo-600",
+    purple: "bg-purple-50 text-purple-600",
+    emerald: "bg-emerald-50 text-emerald-600",
+    sky: "bg-sky-50 text-sky-600",
+  };
+
+  return (
+    <div className="flex min-w-0 items-center justify-between gap-1.5 border-b border-slate-100 px-1.5 py-2 last:border-b-0">
+      <span className="flex min-w-0 items-center gap-1 text-[11px] font-medium text-slate-600">
+        <Icon size={13} className="shrink-0" />
+        <span className="truncate">{label}</span>
+      </span>
+      <span className="shrink-0 whitespace-nowrap text-xs font-bold tabular-nums text-slate-900">
+        {value}
+      </span>
+    </div>
+  );
+};
+
+const InfoRow = ({ icon: Icon, label, value }) => (
+  <div className="flex min-w-0 items-center justify-between gap-1.5 border-b border-slate-100 px-1.5 py-1.5 text-[11px] leading-4 last:border-b-0">
+    <div className="flex min-w-0 items-center gap-1 text-slate-500">
+      <Icon size={12} className="shrink-0" />
+      <span className="truncate">{label}</span>
+    </div>
+    <span className="shrink-0 whitespace-nowrap text-right text-[11px] font-semibold tabular-nums text-slate-800">
+      {value}
+    </span>
+  </div>
+);
+
 const StudentAttemptsScreen = () => {
   const navigate = useNavigate();
-
   const [status, setStatus] = useState("");
   const [assessmentId, setAssessmentId] = useState("");
 
@@ -37,144 +171,31 @@ const StudentAttemptsScreen = () => {
       ...(assessmentId ? { assessmentId } : {}),
       ...(status ? { status } : {}),
     },
-    {
-      refetchOnMountOrArgChange: true,
-    }
+    { refetchOnMountOrArgChange: true }
   );
 
   const assessmentOptions = useMemo(() => {
     const map = new Map();
-
     attempts.forEach((attempt) => {
       const assessment = attempt.assessment;
-
-      if (assessment?._id) {
-        map.set(assessment._id, assessment);
-      }
+      if (assessment?._id) map.set(assessment._id, assessment);
     });
-
     return Array.from(map.values());
   }, [attempts]);
 
-  const formatDate = (value) => {
-    if (!value) return "-";
-
-    return new Date(value).toLocaleDateString("en-IN", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    });
-  };
-
-  const formatDateTime = (value) => {
-    if (!value) return "-";
-
-    return new Date(value).toLocaleString("en-IN", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  };
-
-  const formatDuration = (minutes) => {
-    if (!minutes) return "0 min";
-
-    const hours = Math.floor(minutes / 60);
-    const mins = minutes % 60;
-
-    if (hours > 0 && mins > 0) {
-      return `${hours}h ${mins}m`;
-    }
-
-    if (hours > 0) {
-      return `${hours}h`;
-    }
-
-    return `${mins}m`;
-  };
-
-  const getStatusConfig = (value) => {
-    const configs = {
-      IN_PROGRESS: {
-        label: "In Progress",
-        className: "bg-amber-100 text-amber-700 border-amber-200",
-        icon: Clock3,
-      },
-      SUBMITTED: {
-        label: "Submitted",
-        className: "bg-blue-100 text-blue-700 border-blue-200",
-        icon: CheckCircle2,
-      },
-      EVALUATING: {
-        label: "Evaluating",
-        className: "bg-purple-100 text-purple-700 border-purple-200",
-        icon: Loader2,
-      },
-      EVALUATED: {
-        label: "Evaluated",
-        className: "bg-emerald-100 text-emerald-700 border-emerald-200",
-        icon: Award,
-      },
-      ABANDONED: {
-        label: "Abandoned",
-        className: "bg-gray-100 text-gray-600 border-gray-200",
-        icon: XCircle,
-      },
-      EXPIRED: {
-        label: "Expired",
-        className: "bg-red-100 text-red-700 border-red-200",
-        icon: XCircle,
-      },
-    };
-
-    return (
-      configs[value] || {
-        label: value || "Unknown",
-        className: "bg-gray-100 text-gray-600 border-gray-200",
-        icon: FileText,
-      }
-    );
-  };
-
-  const getAssessmentName = (assessment) => {
-    if (!assessment) return "Assessment";
-
-    return (
-      assessment.title ||
-      assessment.name ||
-      assessment.assessmentName ||
-      "Assessment"
-    );
-  };
-
-  const getPercentage = (attempt) => {
-    if (!attempt.totalMarks || attempt.obtainedMarks === undefined) {
-      return 0;
-    }
-
-    return Math.min(
-      100,
-      Math.round(
-        (attempt.obtainedMarks / attempt.totalMarks) * 100
-      )
-    );
-  };
-
   const handleViewAttempt = (attempt) => {
-  const assessmentId = attempt.assessment?._id;
-  const studentId = attempt.student?._id;
+    const selectedAssessmentId = attempt.assessment?._id;
+    const studentId = attempt.student?._id;
 
-  if (!assessmentId || !studentId) {
-    console.error("Assessment ID or Student ID is missing");
-    return;
-  }
+    if (!selectedAssessmentId || !studentId) {
+      console.error("Assessment ID or Student ID is missing");
+      return;
+    }
 
-  navigate(
-    `/results/assessment/${assessmentId}/student/${studentId}`
-  );
-};
+    navigate(
+      `/results/assessment/${selectedAssessmentId}/student/${studentId}`
+    );
+  };
 
   const clearFilters = () => {
     setStatus("");
@@ -184,15 +205,16 @@ const StudentAttemptsScreen = () => {
   const hasFilters = Boolean(status || assessmentId);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mx-auto w-full max-w-7xl">
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <main className="min-h-screen w-full max-w-none overflow-x-hidden bg-slate-50 px-0 py-0 sm:px-3 sm:py-4">
+      <div className="mx-auto w-full max-w-none">
+        {/* Compact page actions */}
+        <div className="mb-3 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="flex w-fit items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-medium text-white backdrop-blur-xl transition hover:bg-white/20"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 sm:text-sm"
           >
-            <ArrowLeft size={18} />
+            <ArrowLeft size={16} />
             Back
           </button>
 
@@ -200,96 +222,97 @@ const StudentAttemptsScreen = () => {
             type="button"
             onClick={() => refetch()}
             disabled={isFetching}
-            className="flex w-fit items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-medium text-white backdrop-blur-xl transition hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60 sm:text-sm"
           >
-            <RefreshCw
-              size={17}
-              className={isFetching ? "animate-spin" : ""}
-            />
+            <RefreshCw size={15} className={isFetching ? "animate-spin" : ""} />
             Refresh
           </button>
         </div>
 
-        <div className="rounded-2xl border border-white/20 bg-white/10 px-5 py-7 shadow-2xl backdrop-blur-xl sm:px-8 sm:py-8">
-          <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <div className="mb-3 flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 text-white shadow-lg">
-                  <History size={25} />
-                </div>
-
-                <div>
-                  <h1 className="text-2xl font-bold text-white sm:text-3xl">
-                    My Attempts
-                  </h1>
-                  <p className="mt-1 text-sm text-white/70">
-                    View your assessment attempts and results
-                  </p>
-                </div>
+        <div className="w-full min-w-0 bg-transparent p-0 sm:rounded-xl sm:border sm:border-slate-200 sm:bg-white sm:p-4 sm:shadow-sm lg:p-5">
+          {/* Title and count */}
+          <header className="mb-2 flex min-w-0 flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 py-3 sm:mb-3 sm:rounded-lg sm:border sm:p-3">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+                <History size={21} />
+              </div>
+              <div className="min-w-0">
+                <h1 className="text-lg font-bold leading-tight text-slate-900 sm:text-2xl">
+                  My Attempts
+                </h1>
+                <p className="mt-0.5 text-[11px] leading-4 text-slate-500 sm:text-sm">
+                  Assessment history and results
+                </p>
               </div>
             </div>
 
-            <div className="rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-white backdrop-blur-md">
-              <div className="flex items-center gap-3">
-                <BarChart3 size={20} />
-                <div>
-                  <p className="text-xs text-white/60">
-                    Total Attempts
-                  </p>
-                  <p className="text-xl font-bold">
-                    {attempts.length}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="mb-8 rounded-2xl border border-white/15 bg-white/5 p-4 sm:p-5">
-            <div className="mb-4 flex items-center gap-2 text-white">
-              <Filter size={18} />
-              <h2 className="font-semibold">Filter Attempts</h2>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div className="flex shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-slate-700 sm:px-4">
+              <BarChart3 size={17} />
               <div>
-                <label className="mb-2 block text-sm font-medium text-indigo-100">
+                <p className="text-[10px] leading-3 text-slate-500 sm:text-xs">
+                  Total
+                </p>
+                <p className="text-lg font-bold leading-5">{attempts.length}</p>
+              </div>
+            </div>
+          </header>
+
+          {/* Filters */}
+          <section className="mb-2 border-b border-slate-200 bg-white px-3 py-2 sm:mb-4 sm:rounded-lg sm:border sm:p-3">
+            <div className="mb-2 flex items-center justify-between gap-2 text-slate-800">
+              <div className="flex items-center gap-1.5">
+                <Filter size={16} />
+                <h2 className="text-sm font-semibold">Filter attempts</h2>
+              </div>
+              {hasFilters && (
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="min-h-8 rounded-md px-2 text-xs font-semibold text-indigo-700 underline underline-offset-2 hover:bg-white/10"
+                >
+                  Clear filters
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div className="min-w-0">
+                <label
+                  htmlFor="attempt-assessment-filter"
+                  className="mb-1 block text-xs font-medium text-slate-600"
+                >
                   Assessment
                 </label>
-
                 <select
+                  id="attempt-assessment-filter"
                   value={assessmentId}
-                  onChange={(e) =>
-                    setAssessmentId(e.target.value)
-                  }
-                  className="h-11 w-full rounded-xl border border-white/30 bg-white px-4 text-sm text-gray-800 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-200"
+                  onChange={(event) => setAssessmentId(event.target.value)}
+                  className="min-h-10 w-full min-w-0 rounded-lg border border-white/30 bg-white px-3 py-2 text-sm text-slate-800 outline-none focus:border-indigo-300 focus:ring-2 focus:ring-indigo-200"
                 >
-                  <option value="">All Assessments</option>
-
+                  <option value="">All assessments</option>
                   {assessmentOptions.map((assessment) => (
-                    <option
-                      key={assessment._id}
-                      value={assessment._id}
-                    >
+                    <option key={assessment._id} value={assessment._id}>
                       {getAssessmentName(assessment)}
                     </option>
                   ))}
                 </select>
               </div>
 
-              <div>
-                <label className="mb-2 block text-sm font-medium text-indigo-100">
+              <div className="min-w-0">
+                <label
+                  htmlFor="attempt-status-filter"
+                  className="mb-1 block text-xs font-medium text-slate-600"
+                >
                   Status
                 </label>
-
                 <select
+                  id="attempt-status-filter"
                   value={status}
-                  onChange={(e) => setStatus(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-white/30 bg-white px-4 text-sm text-gray-800 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-200"
+                  onChange={(event) => setStatus(event.target.value)}
+                  className="min-h-10 w-full min-w-0 rounded-lg border border-white/30 bg-white px-3 py-2 text-sm text-slate-800 outline-none focus:border-indigo-300 focus:ring-2 focus:ring-indigo-200"
                 >
-                  <option value="">All Statuses</option>
-                  <option value="IN_PROGRESS">
-                    In Progress
-                  </option>
+                  <option value="">All statuses</option>
+                  <option value="IN_PROGRESS">In Progress</option>
                   <option value="SUBMITTED">Submitted</option>
                   <option value="EVALUATING">Evaluating</option>
                   <option value="EVALUATED">Evaluated</option>
@@ -297,270 +320,194 @@ const StudentAttemptsScreen = () => {
                   <option value="EXPIRED">Expired</option>
                 </select>
               </div>
-
-              <div className="flex items-end">
-                <button
-                  type="button"
-                  onClick={clearFilters}
-                  disabled={!hasFilters}
-                  className="h-11 w-full rounded-xl border border-white/30 bg-white/10 px-4 text-sm font-semibold text-white transition hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  Clear Filters
-                </button>
-              </div>
             </div>
-          </div>
+          </section>
 
+          {/* Results */}
           {isLoading ? (
-            <div className="flex min-h-[300px] items-center justify-center rounded-2xl border border-white/15 bg-white/5">
-              <div className="flex flex-col items-center gap-3 text-white">
-                <Loader2 size={34} className="animate-spin" />
-                <p className="text-sm text-white/80">
-                  Loading your attempts...
-                </p>
+            <div className="flex min-h-40 items-center justify-center rounded-xl border border-slate-200 bg-white">
+              <div className="flex items-center gap-2 text-slate-800">
+                <Loader2 size={25} className="animate-spin" />
+                <p className="text-sm">Loading your attempts...</p>
               </div>
             </div>
           ) : error ? (
-            <div className="rounded-2xl border border-red-200/30 bg-red-500/10 p-8 text-center backdrop-blur-md">
-              <XCircle
-                size={42}
-                className="mx-auto mb-3 text-red-200"
-              />
-              <h3 className="text-lg font-semibold text-white">
+            <div className="rounded-xl border border-red-200/30 bg-red-500/10 p-5 text-center text-slate-800">
+              <XCircle size={32} className="mx-auto mb-2 text-red-200" />
+              <h3 className="text-base font-semibold">
                 Unable to load attempts
               </h3>
-              <p className="mt-2 text-sm text-white/70">
-                Something went wrong while loading your assessment
-                history.
+              <p className="mt-1 text-xs text-slate-500 sm:text-sm">
+                Something went wrong while loading your assessment history.
               </p>
-
               <button
                 type="button"
                 onClick={() => refetch()}
-                className="mt-5 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-50"
+                className="mt-3 min-h-10 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50"
               >
-                Try Again
+                Try again
               </button>
             </div>
           ) : attempts.length === 0 ? (
-            <div className="rounded-2xl border border-white/15 bg-white/5 px-6 py-14 text-center backdrop-blur-md">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white/10 text-white">
-                <FileText size={30} />
+            <div className="rounded-xl border border-slate-200 bg-white px-4 py-9 text-center text-slate-800">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-white/10">
+                <FileText size={24} />
               </div>
-
-              <h3 className="mt-5 text-xl font-semibold text-white">
-                No Attempts Found
-              </h3>
-
-              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-white/65">
+              <h3 className="mt-3 text-lg font-semibold">No attempts found</h3>
+              <p className="mx-auto mt-1 max-w-md text-xs leading-5 text-slate-500 sm:text-sm">
                 {hasFilters
-                  ? "No attempts match the selected filters. Try changing the filters to see more results."
+                  ? "No attempts match the selected filters. Change or clear the filters to see more results."
                   : "You have not completed any assessment attempts yet."}
               </p>
-
               {hasFilters && (
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="mt-5 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-50"
+                  className="mt-3 min-h-10 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50"
                 >
-                  Clear Filters
+                  Clear filters
                 </button>
               )}
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <div className="flex w-full min-w-0 flex-col gap-1.5">
               {attempts.map((attempt) => {
-                const statusConfig = getStatusConfig(
-                  attempt.status
-                );
+                const statusConfig = getStatusConfig(attempt.status);
                 const StatusIcon = statusConfig.icon;
                 const percentage = getPercentage(attempt);
 
                 return (
-                  <div
+                  <article
                     key={attempt._id}
-                    className="group overflow-hidden rounded-2xl border border-white/20 bg-white shadow-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl"
+                    className="w-full min-w-0 overflow-hidden border-b border-slate-200 bg-white pb-2 last:border-b-0 sm:rounded-lg sm:border sm:p-3"
                   >
-                    <div className="border-b border-gray-100 bg-gradient-to-r from-indigo-50 to-purple-50 p-5">
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="min-w-0">
-                          <div className="mb-2 flex items-center gap-2 text-xs font-medium text-indigo-600">
-                            <FileText size={15} />
-                            Assessment
-                          </div>
-
-                          <h3 className="truncate text-lg font-bold text-gray-800 sm:text-xl">
-                            {getAssessmentName(
-                              attempt.assessment
-                            )}
-                          </h3>
+                    {/* Assessment title and status */}
+                    <div className="flex min-w-0 flex-row items-center justify-between gap-2 bg-white px-3 py-2 sm:rounded-md sm:bg-slate-50">
+                      <div className="min-w-0">
+                        <div className="mb-0 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-indigo-600">
+                          <FileText size={13} />
+                          Assessment
                         </div>
-
-                        <div
-                          className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${statusConfig.className}`}
-                        >
-                          <StatusIcon
-                            size={14}
-                            className={
-                              attempt.status === "EVALUATING"
-                                ? "animate-spin"
-                                : ""
-                            }
-                          />
-                          {statusConfig.label}
-                        </div>
+                        <h3 className="line-clamp-2 min-w-0 text-[13px] font-bold leading-4 text-slate-800 sm:text-base">
+                          {getAssessmentName(attempt.assessment)}
+                        </h3>
                       </div>
+
+                      <span
+                        className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-1 text-[10px] font-semibold leading-3 ${statusConfig.className}`}
+                      >
+                        <StatusIcon
+                          size={12}
+                          className={
+                            attempt.status === "EVALUATING"
+                              ? "animate-spin"
+                              : ""
+                          }
+                        />
+                        <span className="break-words">
+                          {statusConfig.label}
+                        </span>
+                      </span>
                     </div>
 
-                    <div className="p-5">
-                      <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                        <div className="rounded-xl bg-indigo-50 p-3">
-                          <div className="mb-1 flex items-center gap-1.5 text-indigo-500">
-                            <Target size={15} />
-                            <span className="text-xs font-medium">
-                              Attempt
-                            </span>
-                          </div>
-                          <p className="text-lg font-bold text-gray-800">
-                            #{attempt.attemptNumber}
-                          </p>
-                        </div>
-
-                        <div className="rounded-xl bg-purple-50 p-3">
-                          <div className="mb-1 flex items-center gap-1.5 text-purple-500">
-                            <FileText size={15} />
-                            <span className="text-xs font-medium">
-                              Questions
-                            </span>
-                          </div>
-                          <p className="text-lg font-bold text-gray-800">
-                            {attempt.attemptedQuestions || 0}/
-                            {attempt.totalQuestions || 0}
-                          </p>
-                        </div>
-
-                        <div className="rounded-xl bg-emerald-50 p-3">
-                          <div className="mb-1 flex items-center gap-1.5 text-emerald-500">
-                            <Award size={15} />
-                            <span className="text-xs font-medium">
-                              Marks
-                            </span>
-                          </div>
-                          <p className="text-lg font-bold text-gray-800">
-                            {attempt.obtainedMarks || 0}/
-                            {attempt.totalMarks || 0}
-                          </p>
-                        </div>
-
-                        <div className="rounded-xl bg-sky-50 p-3">
-                          <div className="mb-1 flex items-center gap-1.5 text-sky-500">
-                            <Timer size={15} />
-                            <span className="text-xs font-medium">
-                              Duration
-                            </span>
-                          </div>
-                          <p className="text-lg font-bold text-gray-800">
-                            {formatDuration(
-                              attempt.durationMinutes
-                            )}
-                          </p>
-                        </div>
+                    <div className="min-w-0 px-3 py-0.5 sm:px-0 sm:pt-2">
+                      {/* Compact metrics: 2 columns on small screens */}
+                      <div className="grid w-full min-w-0 grid-cols-2 gap-x-2 border-y border-slate-100 sm:gap-x-6">
+                        <Metric
+                          icon={Target}
+                          label="Attempt"
+                          value={`#${attempt.attemptNumber ?? "-"}`}
+                          tone="indigo"
+                        />
+                        <Metric
+                          icon={FileText}
+                          label="Questions"
+                          value={`${attempt.attemptedQuestions || 0}/${attempt.totalQuestions || 0}`}
+                          tone="purple"
+                        />
+                        <Metric
+                          icon={Award}
+                          label="Marks"
+                          value={`${attempt.obtainedMarks || 0}/${attempt.totalMarks || 0}`}
+                          tone="emerald"
+                        />
+                        <Metric
+                          icon={Timer}
+                          label="Duration"
+                          value={formatDuration(attempt.durationMinutes)}
+                          tone="sky"
+                        />
                       </div>
 
                       {attempt.status === "EVALUATED" && (
-                        <div className="mb-5 rounded-xl border border-emerald-100 bg-emerald-50 p-4">
-                          <div className="mb-2 flex items-center justify-between">
-                            <span className="text-sm font-medium text-emerald-700">
+                        <div className="mt-1 border-b border-slate-100 px-0 py-1.5">
+                          <div className="mb-1 flex items-center justify-between gap-2">
+                            <span className="text-xs font-semibold text-slate-600">
                               Score
                             </span>
-                            <span className="text-lg font-bold text-emerald-700">
+                            <span className="text-sm font-bold text-emerald-700">
                               {percentage}%
                             </span>
                           </div>
-
-                          <div className="h-2 overflow-hidden rounded-full bg-emerald-100">
+                          <div
+                            className="h-1.5 overflow-hidden rounded-full bg-emerald-100"
+                            role="progressbar"
+                            aria-valuenow={percentage}
+                            aria-valuemin={0}
+                            aria-valuemax={100}
+                            aria-label={`Score ${percentage}%`}
+                          >
                             <div
                               className="h-full rounded-full bg-emerald-500 transition-all duration-500"
-                              style={{
-                                width: `${percentage}%`,
-                              }}
+                              style={{ width: `${percentage}%` }}
                             />
                           </div>
                         </div>
                       )}
 
-                      <div className="space-y-3 border-t border-gray-100 pt-4">
-                        <div className="flex items-center justify-between gap-3 text-sm">
-                          <div className="flex items-center gap-2 text-gray-500">
-                            <CalendarDays size={16} />
-                            Started
-                          </div>
-                          <span className="text-right font-medium text-gray-700">
-                            {formatDateTime(
-                              attempt.startedAt
-                            )}
-                          </span>
-                        </div>
-
+                      {/* Dates and time */}
+                      <div className="mt-1 grid grid-cols-2 gap-x-2 sm:gap-x-4">
+                        <InfoRow
+                          icon={CalendarDays}
+                          label="Started"
+                          value={formatDateTime(attempt.startedAt)}
+                        />
                         {attempt.submittedAt && (
-                          <div className="flex items-center justify-between gap-3 text-sm">
-                            <div className="flex items-center gap-2 text-gray-500">
-                              <CheckCircle2 size={16} />
-                              Submitted
-                            </div>
-                            <span className="text-right font-medium text-gray-700">
-                              {formatDateTime(
-                                attempt.submittedAt
-                              )}
-                            </span>
-                          </div>
+                          <InfoRow
+                            icon={CheckCircle2}
+                            label="Submitted"
+                            value={formatDateTime(attempt.submittedAt)}
+                          />
                         )}
-
-                        <div className="flex items-center justify-between gap-3 text-sm">
-                          <div className="flex items-center gap-2 text-gray-500">
-                            <Clock3 size={16} />
-                            Time Spent
-                          </div>
-                          <span className="font-medium text-gray-700">
-                            {Math.floor(
-                              (attempt.timeSpent || 0) / 60
-                            )}
-                            m{" "}
-                            {(attempt.timeSpent || 0) % 60}s
-                          </span>
-                        </div>
-
-                        <div className="flex items-center justify-between gap-3 text-sm">
-                          <div className="flex items-center gap-2 text-gray-500">
-                            <History size={16} />
-                            Attempt Date
-                          </div>
-                          <span className="font-medium text-gray-700">
-                            {formatDate(attempt.createdAt)}
-                          </span>
-                        </div>
+                        <InfoRow
+                          icon={Clock3}
+                          label="Time spent"
+                          value={`${Math.floor((attempt.timeSpent || 0) / 60)}m ${(attempt.timeSpent || 0) % 60}s`}
+                        />
+                        <InfoRow
+                          icon={History}
+                          label="Attempt date"
+                          value={formatDate(attempt.createdAt)}
+                        />
                       </div>
 
                       <button
                         type="button"
-                        onClick={() =>
-                          handleViewAttempt(attempt)
-                        }
-                        className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 px-4 text-sm font-semibold text-white shadow-md transition duration-300 hover:from-indigo-600 hover:via-purple-600 hover:to-pink-500"
+                        onClick={() => handleViewAttempt(attempt)}
+                        className="mt-2 inline-flex min-h-9 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-sm transition hover:from-indigo-600 hover:via-purple-600 hover:to-pink-500 focus:outline-none focus:ring-2 focus:ring-sky-300 focus:ring-offset-2"
                       >
-                        <Eye size={17} />
+                        <Eye size={16} />
                         View Attempt
                       </button>
                     </div>
-                  </div>
+                  </article>
                 );
               })}
             </div>
           )}
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

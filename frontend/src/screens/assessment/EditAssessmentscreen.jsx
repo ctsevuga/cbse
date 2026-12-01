@@ -398,39 +398,34 @@ const EditAssessmentScreen = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/30 to-white px-4 py-6 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
+    <main className="min-h-screen overflow-x-hidden bg-slate-50 px-3 py-3 sm:px-5 sm:py-5">
+      <div className="mx-auto w-full max-w-6xl">
+        <header className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white p-3 shadow-sm ring-1 ring-slate-200 sm:p-4">
+          <div className="min-w-0">
             <button
               type="button"
-              onClick={() =>
-                navigate(`/assessments/${assessmentId}`)
-              }
-              className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-indigo-600"
+              onClick={() => navigate(`/assessments/${assessmentId}`)}
+              className="mb-1 inline-flex min-h-7 items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-indigo-600"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="h-3.5 w-3.5" />
               Back to assessment
             </button>
-
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-200">
-                <ClipboardList className="h-6 w-6" />
-              </div>
-
-              <div>
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <div className="flex items-center gap-2">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-white">
+                <ClipboardList className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <h1 className="text-lg font-bold leading-tight text-slate-900 sm:text-xl">
                   Edit Assessment
                 </h1>
-                <p className="mt-1 text-sm text-slate-500">
-                  Update the assessment details and academic structure.
+                <p className="text-[11px] text-slate-500">
+                  Update assessment details and settings
                 </p>
               </div>
             </div>
           </div>
-
-          <div
-            className={`inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-xs font-bold ${
+          <span
+            className={`shrink-0 rounded-full px-3 py-1.5 text-[10px] font-bold ${
               assessment.status === "DRAFT"
                 ? "bg-amber-50 text-amber-700"
                 : assessment.status === "SCHEDULED"
@@ -440,41 +435,26 @@ const EditAssessmentScreen = () => {
                     : "bg-slate-100 text-slate-600"
             }`}
           >
-            <span className="h-2 w-2 rounded-full bg-current" />
             {assessment.status}
-          </div>
-        </div>
+          </span>
+        </header>
 
         {isLocked && (
-          <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-            This assessment is{" "}
-            <span className="font-bold">
-              {assessment.status}
-            </span>{" "}
-            and cannot be edited.
+          <div className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+            This assessment is <strong>{assessment.status}</strong> and cannot be edited.
           </div>
         )}
 
-        <form onSubmit={handleSubmit}>
-          <div className="space-y-6">
-            <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/40">
-              <div className="border-b border-slate-100 bg-gradient-to-r from-indigo-50 to-white px-6 py-5">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600">
-                    <Layers3 className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h2 className="font-bold text-slate-900">
-                      Academic Structure
-                    </h2>
-                    <p className="text-xs text-slate-500">
-                      Select the academic year, class and section.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid gap-5 p-6 md:grid-cols-3">
+        <form onSubmit={handleSubmit} className="pb-24">
+          <div className="space-y-3">
+            <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+              <SectionHeading
+                icon={<Layers3 className="h-4 w-4" />}
+                title="Academic Structure"
+                subtitle="Academic year, class and section"
+                tone="indigo"
+              />
+              <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-3 sm:p-4">
                 <SelectField
                   label="Academic Year"
                   name="academicYear"
@@ -486,10 +466,7 @@ const EditAssessmentScreen = () => {
                   <option value="">Select academic year</option>
                   {academicYears.map((item) => (
                     <option key={item._id} value={item._id}>
-                      {item.name ||
-                        item.title ||
-                        item.year ||
-                        item.label}
+                      {item.name || item.title || item.year || item.label}
                     </option>
                   ))}
                 </SelectField>
@@ -499,11 +476,7 @@ const EditAssessmentScreen = () => {
                   name="class"
                   value={form.class}
                   onChange={handleAcademicStructureChange}
-                  disabled={
-                    isLocked ||
-                    !form.academicYear ||
-                    isLoadingOptions
-                  }
+                  disabled={isLocked || !form.academicYear || isLoadingOptions}
                   required
                 >
                   <option value="">Select class</option>
@@ -519,12 +492,7 @@ const EditAssessmentScreen = () => {
                   name="section"
                   value={form.section}
                   onChange={handleChange}
-                  disabled={
-                    isLocked ||
-                    !form.academicYear ||
-                    !form.class ||
-                    isSectionsLoading
-                  }
+                  disabled={isLocked || !form.academicYear || !form.class || isSectionsLoading}
                 >
                   <option value="">All sections</option>
                   {sections.map((item) => (
@@ -536,24 +504,14 @@ const EditAssessmentScreen = () => {
               </div>
             </section>
 
-            <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/40">
-              <div className="border-b border-slate-100 bg-gradient-to-r from-violet-50 to-white px-6 py-5">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-violet-600">
-                    <Sparkles className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h2 className="font-bold text-slate-900">
-                      Stream & Subject
-                    </h2>
-                    <p className="text-xs text-slate-500">
-                      Select the subject and optional stream.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid gap-5 p-6 md:grid-cols-2">
+            <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+              <SectionHeading
+                icon={<Sparkles className="h-4 w-4" />}
+                title="Stream & Subject"
+                subtitle="Choose the optional stream and subject"
+                tone="violet"
+              />
+              <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 sm:p-4">
                 <SelectField
                   label="Stream"
                   name="stream"
@@ -587,24 +545,14 @@ const EditAssessmentScreen = () => {
               </div>
             </section>
 
-            <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/40">
-              <div className="border-b border-slate-100 bg-gradient-to-r from-cyan-50 to-white px-6 py-5">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-100 text-cyan-600">
-                    <FileText className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h2 className="font-bold text-slate-900">
-                      Assessment Details
-                    </h2>
-                    <p className="text-xs text-slate-500">
-                      Define the assessment content and configuration.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid gap-5 p-6">
+            <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+              <SectionHeading
+                icon={<FileText className="h-4 w-4" />}
+                title="Assessment Details"
+                subtitle="Title, description and assessment type"
+                tone="cyan"
+              />
+              <div className="grid gap-3 p-3 sm:p-4">
                 <InputField
                   label="Assessment Title"
                   name="title"
@@ -615,22 +563,23 @@ const EditAssessmentScreen = () => {
                   required
                 />
 
-                <div>
-                  <label className="mb-2 block text-sm font-semibold text-slate-700">
+                <div className="min-w-0">
+                  <label htmlFor="assessment-description" className="mb-1 block text-xs font-semibold text-slate-700">
                     Description
                   </label>
                   <textarea
+                    id="assessment-description"
                     name="description"
                     value={form.description}
                     onChange={handleChange}
                     disabled={isLocked}
-                    rows={4}
+                    rows={2}
                     placeholder="Enter a short description..."
-                    className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="min-h-16 w-full min-w-0 resize-y rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
                   />
                 </div>
 
-                <div className="grid gap-5 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <SelectField
                     label="Assessment Type"
                     name="assessmentType"
@@ -639,9 +588,7 @@ const EditAssessmentScreen = () => {
                     disabled={isLocked}
                     required
                   >
-                    <option value="">
-                      Select assessment type
-                    </option>
+                    <option value="">Select assessment type</option>
                     {ASSESSMENT_TYPES.map((type) => (
                       <option key={type} value={type}>
                         {type.replaceAll("_", " ")}
@@ -662,24 +609,14 @@ const EditAssessmentScreen = () => {
               </div>
             </section>
 
-            <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/40">
-              <div className="border-b border-slate-100 bg-gradient-to-r from-amber-50 to-white px-6 py-5">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
-                    <Settings2 className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h2 className="font-bold text-slate-900">
-                      Assessment Configuration
-                    </h2>
-                    <p className="text-xs text-slate-500">
-                      Set duration, marks, questions and attempt behavior.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid gap-5 p-6 sm:grid-cols-3">
+            <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+              <SectionHeading
+                icon={<Settings2 className="h-4 w-4" />}
+                title="Assessment Configuration"
+                subtitle="Duration, marks, questions and randomization"
+                tone="amber"
+              />
+              <div className="grid grid-cols-2 gap-3 p-3 sm:grid-cols-3 sm:p-4">
                 <InputField
                   label="Duration (minutes)"
                   name="durationMinutes"
@@ -688,10 +625,9 @@ const EditAssessmentScreen = () => {
                   value={form.durationMinutes}
                   onChange={handleChange}
                   disabled={isLocked}
-                  icon={<Clock3 className="h-4 w-4" />}
+                  icon={<Clock3 className="h-3.5 w-3.5" />}
                   required
                 />
-
                 <InputField
                   label="Total Questions"
                   name="totalQuestions"
@@ -702,7 +638,6 @@ const EditAssessmentScreen = () => {
                   disabled={isLocked}
                   required
                 />
-
                 <InputField
                   label="Total Marks"
                   name="totalMarks"
@@ -716,7 +651,7 @@ const EditAssessmentScreen = () => {
                 />
               </div>
 
-              <div className="grid gap-4 border-t border-slate-100 p-6 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2 border-t border-slate-100 p-3 sm:grid-cols-2 sm:p-4">
                 <ToggleField
                   label="Randomize Questions"
                   description="Display questions in a random order."
@@ -725,7 +660,6 @@ const EditAssessmentScreen = () => {
                   onChange={handleChange}
                   disabled={isLocked}
                 />
-
                 <ToggleField
                   label="Randomize Options"
                   description="Randomize answer options where applicable."
@@ -737,24 +671,14 @@ const EditAssessmentScreen = () => {
               </div>
             </section>
 
-            <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/40">
-              <div className="border-b border-slate-100 bg-gradient-to-r from-emerald-50 to-white px-6 py-5">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600">
-                    <CalendarDays className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h2 className="font-bold text-slate-900">
-                      Assessment Schedule
-                    </h2>
-                    <p className="text-xs text-slate-500">
-                      Set when the assessment starts and ends.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid gap-5 p-6 md:grid-cols-2">
+            <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+              <SectionHeading
+                icon={<CalendarDays className="h-4 w-4" />}
+                title="Assessment Schedule"
+                subtitle="Start and end date/time"
+                tone="emerald"
+              />
+              <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 sm:p-4">
                 <InputField
                   label="Start Date & Time"
                   name="startDate"
@@ -764,7 +688,6 @@ const EditAssessmentScreen = () => {
                   disabled={isLocked}
                   required
                 />
-
                 <InputField
                   label="End Date & Time"
                   name="endDate"
@@ -776,22 +699,21 @@ const EditAssessmentScreen = () => {
                 />
               </div>
             </section>
+          </div>
 
-            <div className="sticky bottom-4 z-10 flex flex-col-reverse gap-3 rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-2xl shadow-slate-300/30 backdrop-blur sm:flex-row sm:justify-end">
+          <div className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white/95 px-3 py-2 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] backdrop-blur sm:sticky sm:bottom-3 sm:mt-3 sm:rounded-xl sm:border sm:px-4">
+            <div className="mx-auto flex w-full max-w-6xl gap-2">
               <button
                 type="button"
-                onClick={() =>
-                  navigate(`/assessments/${assessmentId}`)
-                }
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                onClick={() => navigate(`/assessments/${assessmentId}`)}
+                className="min-h-10 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:flex-none sm:px-5 sm:text-sm"
               >
                 Cancel
               </button>
-
               <button
                 type="submit"
                 disabled={isUpdating || isLocked}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-7 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-200 transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-10 flex-[2] items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none sm:px-6 sm:text-sm"
               >
                 {isUpdating ? (
                   <>
@@ -808,6 +730,29 @@ const EditAssessmentScreen = () => {
             </div>
           </div>
         </form>
+      </div>
+    </main>
+  );
+};
+
+
+const SectionHeading = ({ icon, title, subtitle, tone = "indigo" }) => {
+  const tones = {
+    indigo: "bg-indigo-50 text-indigo-600",
+    violet: "bg-violet-50 text-violet-600",
+    cyan: "bg-cyan-50 text-cyan-600",
+    amber: "bg-amber-50 text-amber-600",
+    emerald: "bg-emerald-50 text-emerald-600",
+  };
+
+  return (
+    <div className="flex items-center gap-2.5 border-b border-slate-100 px-3 py-2.5 sm:px-4">
+      <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${tones[tone]}`}>
+        {icon}
+      </span>
+      <div className="min-w-0">
+        <h2 className="text-sm font-bold leading-tight text-slate-900">{title}</h2>
+        <p className="text-[10px] leading-4 text-slate-500">{subtitle}</p>
       </div>
     </div>
   );
@@ -827,7 +772,7 @@ const InputField = ({
   icon,
 }) => (
   <div>
-    <label className="mb-2 block text-sm font-semibold text-slate-700">
+    <label className="mb-1 block text-xs font-semibold text-slate-700">
       {label}
       {required && (
         <span className="ml-1 text-red-500">*</span>
@@ -851,8 +796,8 @@ const InputField = ({
         step={step}
         disabled={disabled}
         required={required}
-        className={`w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10 disabled:cursor-not-allowed disabled:opacity-60 ${
-          icon ? "pl-10" : ""
+        className={`block min-h-10 w-full min-w-0 max-w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60 ${
+          icon ? "pl-9" : ""
         }`}
       />
     </div>
@@ -869,7 +814,7 @@ const SelectField = ({
   children,
 }) => (
   <div>
-    <label className="mb-2 block text-sm font-semibold text-slate-700">
+    <label className="mb-1 block text-xs font-semibold text-slate-700">
       {label}
       {required && (
         <span className="ml-1 text-red-500">*</span>
@@ -882,7 +827,7 @@ const SelectField = ({
       onChange={onChange}
       disabled={disabled}
       required={required}
-      className="w-full appearance-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10 disabled:cursor-not-allowed disabled:opacity-60"
+      className="min-h-10 w-full min-w-0 max-w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60"
     >
       {children}
     </select>
@@ -898,7 +843,7 @@ const ToggleField = ({
   disabled,
 }) => (
   <label
-    className={`flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 transition ${
+    className={`flex min-w-0 items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3 transition ${
       disabled
         ? "cursor-not-allowed opacity-60"
         : "cursor-pointer hover:border-indigo-200 hover:bg-indigo-50/30"

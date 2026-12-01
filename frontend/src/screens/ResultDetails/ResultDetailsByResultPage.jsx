@@ -1,4 +1,3 @@
-
 import React, { useMemo, useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
@@ -17,29 +16,18 @@ import ResultQuestionTable from "./components/Result/ResultQuestionTable";
 import EvaluationQueue from "./components/Evaluation/EvaluationQueue";
 import ResultDetailActions from "./ResultDetail/ResultDetailActions";
 
-
 const ResultDetailsByResultPage = ({
   resultId: providedResultId,
   result: providedResult,
-
   showSummary = true,
   showEvaluationQueue = false,
   showActions = true,
-
   pageSize = 10,
-
   className = "",
 }) => {
-  // --------------------------------------------------
-  // Route Parameters
-  // --------------------------------------------------
-
   const params = useParams();
 
-  const { userInfo } = useSelector(
-    (state) => state.auth
-  );
-
+  const { userInfo } = useSelector((state) => state.auth);
   const schoolSlug = userInfo?.school?.slug;
 
   const resultId =
@@ -47,19 +35,11 @@ const ResultDetailsByResultPage = ({
     params.resultId ||
     params.id;
 
-  // --------------------------------------------------
-  // State
-  // --------------------------------------------------
-
   const [page, setPage] = useState(1);
 
   useEffect(() => {
     setPage(1);
   }, [resultId]);
-
-  // --------------------------------------------------
-  // Fetch Result Details
-  // --------------------------------------------------
 
   const {
     data,
@@ -78,10 +58,6 @@ const ResultDetailsByResultPage = ({
     }
   );
 
-  // --------------------------------------------------
-  // Normalize Response
-  // --------------------------------------------------
-
   const normalizedData = useMemo(
     () => normalizeResponse(data),
     [data]
@@ -91,10 +67,6 @@ const ResultDetailsByResultPage = ({
     providedResult ||
     normalizedData.result;
 
-  // --------------------------------------------------
-  // Pagination
-  // --------------------------------------------------
-
   const paginatedDetails = useMemo(() => {
     const start = (page - 1) * pageSize;
 
@@ -102,11 +74,7 @@ const ResultDetailsByResultPage = ({
       start,
       start + pageSize
     );
-  }, [
-    normalizedData.items,
-    page,
-    pageSize,
-  ]);
+  }, [normalizedData.items, page, pageSize]);
 
   const totalItems =
     normalizedData.pagination?.total ??
@@ -114,22 +82,15 @@ const ResultDetailsByResultPage = ({
 
   const totalPages =
     normalizedData.pagination?.totalPages ??
-    Math.max(
-      Math.ceil(totalItems / pageSize),
-      1
-    );
+    Math.max(Math.ceil(totalItems / pageSize), 1);
 
   const handlePageChange = (nextPage) => {
     setPage(nextPage);
   };
 
-  // --------------------------------------------------
-  // Missing Result ID
-  // --------------------------------------------------
-
   if (!resultId) {
     return (
-      <div className={`w-full p-6 ${className}`}>
+      <div className={`w-full min-w-0 px-3 py-3 sm:px-4 ${className}`}>
         <EmptyState
           variant="card"
           title="Result not selected"
@@ -139,13 +100,9 @@ const ResultDetailsByResultPage = ({
     );
   }
 
-  // --------------------------------------------------
-  // Loading
-  // --------------------------------------------------
-
   if (isLoading) {
     return (
-      <div className={`w-full ${className}`}>
+      <div className={`w-full min-w-0 ${className}`}>
         <LoadingState
           variant="page"
           message="Loading result details..."
@@ -155,13 +112,9 @@ const ResultDetailsByResultPage = ({
     );
   }
 
-  // --------------------------------------------------
-  // Error
-  // --------------------------------------------------
-
   if (isError) {
     return (
-      <div className={`w-full p-6 ${className}`}>
+      <div className={`w-full min-w-0 px-3 py-3 sm:px-4 ${className}`}>
         <EmptyState
           variant="card"
           title="Unable to load result details"
@@ -173,121 +126,106 @@ const ResultDetailsByResultPage = ({
     );
   }
 
-  // --------------------------------------------------
-  // Empty Result
-  // --------------------------------------------------
-
-  if (
-    !isFetching &&
-    normalizedData.items.length === 0
-  ) {
+  if (!isFetching && normalizedData.items.length === 0) {
     return (
-      <div className={`w-full p-6 ${className}`}>
-        {showSummary && (
-          <ResultSummaryHeader
-            result={result}
-          />
+      <div className={`w-full min-w-0 space-y-3 px-3 py-3 sm:px-4 ${className}`}>
+        {showSummary && result && (
+          <div className="min-w-0">
+            <ResultSummaryHeader result={result} />
+          </div>
         )}
 
-        <div className="mt-6">
-          <EmptyState
-            variant="card"
-            title="No result details found"
-            message="This result does not contain any question-level details."
-            actionLabel="Refresh"
-            onAction={refetch}
-          />
-        </div>
+        <EmptyState
+          variant="card"
+          title="No result details found"
+          message="This result does not contain any question-level details."
+          actionLabel="Refresh"
+          onAction={refetch}
+        />
       </div>
     );
   }
 
-  // --------------------------------------------------
-  // Main Page
-  // --------------------------------------------------
-
   return (
     <div
       className={[
-        "w-full space-y-6",
+        "w-full min-w-0 space-y-3 overflow-x-hidden sm:space-y-4",
         className,
       ]
         .filter(Boolean)
         .join(" ")}
     >
-      {/* Result Header */}
-
       {showSummary && (
-        <ResultSummaryHeader
+        <div className="min-w-0">
+          <ResultSummaryHeader
+            result={result}
+            resultDetails={normalizedData.items}
+          />
+        </div>
+      )}
+
+      {showActions && (
+        <div className="min-w-0">
+          <ResultDetailActions
+            resultId={resultId}
+            result={result}
+            onRefresh={refetch}
+            isRefreshing={isFetching}
+          />
+        </div>
+      )}
+
+      <div className="min-w-0">
+        <ResultScoreSummary
           result={result}
           resultDetails={normalizedData.items}
         />
-      )}
+      </div>
 
-      {/* Actions */}
+      <section className="min-w-0 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b px-3 py-3 sm:px-4">
+          <div className="min-w-0">
+            <h2 className="text-sm font-semibold text-gray-900 sm:text-base">
+              Question Results
+            </h2>
+            <p className="mt-0.5 text-xs text-gray-500">
+              Question-level performance for this result.
+            </p>
+          </div>
 
-      {showActions && (
-        <ResultDetailActions
-          resultId={resultId}
-          result={result}
-          onRefresh={refetch}
-          isRefreshing={isFetching}
-        />
-      )}
-
-      {/* Score Summary */}
-
-      <ResultScoreSummary
-        result={result}
-        resultDetails={normalizedData.items}
-      />
-
-      {/* Question Results */}
-
-      <section className="overflow-hidden rounded-xl border bg-white shadow-sm">
-
-        <div className="border-b px-4 py-4 sm:px-6">
-          <div className="flex items-center justify-between gap-3">
-
-            <div>
-              <h2 className="text-base font-semibold text-gray-900">
-                Question Results
-              </h2>
-
-              <p className="mt-1 text-xs text-gray-500">
-                Question-level performance for this result.
-              </p>
-            </div>
-
-            {isFetching && (
+          {isFetching && (
+            <div className="shrink-0">
               <LoadingState
                 variant="inline"
                 message="Refreshing..."
                 size="sm"
               />
-            )}
-
-          </div>
+            </div>
+          )}
         </div>
 
         {paginatedDetails.length > 0 ? (
           <>
-            <ResultQuestionTable
-              resultDetails={paginatedDetails}
-              result={result}
-              isLoading={isFetching}
-            />
+            <div className="min-w-0">
+              <ResultQuestionTable
+                resultDetails={paginatedDetails}
+                result={result}
+                isLoading={isFetching}
+              />
+            </div>
 
-            <Pagination
-              page={page}
-              totalPages={totalPages}
-              totalItems={totalItems}
-              pageSize={pageSize}
-              onPageChange={handlePageChange}
-            />
+            <div className="border-t border-gray-100 px-2 py-2 sm:px-3">
+              <Pagination
+                page={page}
+                totalPages={totalPages}
+                totalItems={totalItems}
+                pageSize={pageSize}
+                onPageChange={handlePageChange}
+              />
+            </div>
           </>
         ) : (
-          <div className="p-6">
+          <div className="p-3 sm:p-4">
             <EmptyState
               variant="compact"
               title="No question details found"
@@ -295,21 +233,16 @@ const ResultDetailsByResultPage = ({
             />
           </div>
         )}
-
       </section>
 
-      {/* Evaluation Queue */}
-
       {showEvaluationQueue && (
-        <EvaluationQueue
-          resultId={resultId}
-        />
+        <div className="min-w-0">
+          <EvaluationQueue resultId={resultId} />
+        </div>
       )}
-
     </div>
   );
 };
-
 
 // ==================================================
 // Response Normalization
@@ -340,17 +273,9 @@ const normalizeResponse = (response) => {
     [];
 
   return {
-    items: Array.isArray(items)
-      ? items
-      : [],
-
-    result:
-      response.result || null,
-
-    pagination:
-      response.pagination ||
-      response.meta ||
-      null,
+    items: Array.isArray(items) ? items : [],
+    result: response.result || null,
+    pagination: response.pagination || response.meta || null,
   };
 };
 

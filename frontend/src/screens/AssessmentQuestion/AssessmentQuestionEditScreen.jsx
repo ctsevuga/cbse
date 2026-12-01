@@ -410,15 +410,15 @@ const AssessmentQuestionEditScreen = () => {
 
   if (isLoadingDetails) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 px-4">
-        <div className="w-full max-w-md rounded-2xl border border-white/20 bg-white/10 p-8 text-center shadow-2xl backdrop-blur-xl">
+      <div className="min-h-screen flex items-center justify-center overflow-x-hidden bg-gradient-to-br from-indigo-700 via-purple-700 to-indigo-600 px-3 py-4">
+        <div className="w-full max-w-md rounded-2xl border border-white/20 bg-white/10 p-5 text-center shadow-2xl backdrop-blur-xl">
           <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-white/30 border-t-white" />
 
           <h2 className="text-xl font-semibold text-white">
             Loading Assessment Question
           </h2>
 
-          <p className="mt-2 text-sm text-white/70">
+          <p className="mt-1 text-xs text-white/70 sm:text-sm">
             Please wait while the question details are loaded.
           </p>
         </div>
@@ -428,9 +428,9 @@ const AssessmentQuestionEditScreen = () => {
 
   if (!assessmentQuestion) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 px-4">
-        <div className="w-full max-w-md rounded-2xl border border-white/20 bg-white/10 p-8 text-center shadow-2xl backdrop-blur-xl">
-          <h2 className="text-2xl font-bold text-white">
+      <div className="min-h-screen flex items-center justify-center overflow-x-hidden bg-gradient-to-br from-indigo-700 via-purple-700 to-indigo-600 px-3 py-4">
+        <div className="w-full max-w-md rounded-2xl border border-white/20 bg-white/10 p-5 text-center shadow-2xl backdrop-blur-xl">
+          <h2 className="text-xl font-bold text-white">
             Assessment Question Not Found
           </h2>
 
@@ -439,7 +439,7 @@ const AssessmentQuestionEditScreen = () => {
             onClick={() =>
               navigate("/assessment-questions")
             }
-            className="mt-6 h-11 rounded-xl bg-white px-6 font-semibold text-indigo-700 shadow-lg transition hover:bg-indigo-50"
+            className="mt-6 h-10 rounded-lg bg-white px-5 font-semibold text-indigo-700 shadow-lg transition hover:bg-indigo-50"
           >
             Back to Assessment Questions
           </button>
@@ -449,19 +449,19 @@ const AssessmentQuestionEditScreen = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mx-auto w-full max-w-5xl">
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="min-h-screen overflow-x-hidden bg-gradient-to-br from-indigo-700 via-purple-700 to-indigo-600 px-2 py-3 sm:px-4 sm:py-4">
+      <div className="mx-auto w-full max-w-5xl min-w-0">
+        <div className="mb-3 flex flex-row flex-wrap items-center justify-between gap-2 sm:mb-4">
           <div>
-            <p className="text-sm font-medium uppercase tracking-wider text-indigo-100">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-indigo-100">
               Assessment Management
             </p>
 
-            <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">
+            <h1 className="mt-1 text-xl font-bold text-white sm:text-2xl">
               Edit Assessment Question
             </h1>
 
-            <p className="mt-2 text-sm text-white/70">
+            <p className="mt-1 text-xs text-white/70 sm:text-sm">
               Update the question assignment and assessment
               configuration.
             </p>
@@ -472,14 +472,14 @@ const AssessmentQuestionEditScreen = () => {
             onClick={() =>
               navigate("/assessment-questions")
             }
-            className="h-11 rounded-xl border border-white/30 bg-white/10 px-5 font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+            className="h-9 rounded-lg border border-white/30 bg-white/10 px-4 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
           >
             Back
           </button>
         </div>
 
-        <div className="overflow-hidden rounded-3xl border border-white/20 bg-white/10 shadow-2xl backdrop-blur-xl">
-          <div className="border-b border-white/10 bg-white/5 px-5 py-5 sm:px-8">
+        <div className="min-w-0 overflow-hidden rounded-2xl border border-white/20 bg-white/10 shadow-xl backdrop-blur-xl">
+          <div className="border-b border-white/10 bg-white/5 px-3 py-3 sm:px-5 sm:py-3">
             <div className="flex flex-wrap items-center gap-3">
               <span className="rounded-full bg-cyan-400/20 px-3 py-1 text-xs font-semibold text-cyan-100">
                 Question #{assessmentQuestion.order}
@@ -499,29 +499,29 @@ const AssessmentQuestionEditScreen = () => {
 
           <form
             onSubmit={submitHandler}
-            className="space-y-6 p-5 sm:p-8"
+            className="space-y-3 p-3 sm:p-4"
           >
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-5">
-              <div className="mb-5">
-                <h2 className="text-lg font-semibold text-white">
+            <div className="min-w-0 rounded-xl border border-white/10 bg-white/5 p-3">
+              <div className="mb-3">
+                <h2 className="text-base font-semibold text-white">
                   Assessment
                 </h2>
 
-                <p className="mt-1 text-sm text-white/60">
+                <p className="mt-1 text-xs text-white/60">
                   The assessment cannot be changed after the
                   question has been created.
                 </p>
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-medium text-indigo-100">
+                <label className="mb-1 block text-xs font-semibold text-indigo-100">
                   Assessment
                 </label>
 
                 <select
                   value={assessmentId || ""}
                   disabled
-                  className="h-12 w-full rounded-xl border border-white/10 bg-white/70 px-4 text-gray-700 outline-none"
+                  className="h-10 w-full min-w-0 rounded-lg border border-white/10 bg-white/70 px-3 text-sm text-gray-700 outline-none"
                 >
                   <option value="">
                     Select assessment
@@ -539,21 +539,21 @@ const AssessmentQuestionEditScreen = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-5">
-              <div className="mb-5">
-                <h2 className="text-lg font-semibold text-white">
+            <div className="min-w-0 rounded-xl border border-white/10 bg-white/5 p-3">
+              <div className="mb-3">
+                <h2 className="text-base font-semibold text-white">
                   Question Assignment
                 </h2>
 
-                <p className="mt-1 text-sm text-white/60">
+                <p className="mt-1 text-xs text-white/60">
                   Select the section and question that should
                   appear in this assessment.
                 </p>
               </div>
 
-              <div className="grid gap-5 md:grid-cols-2">
+              <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-indigo-100">
+                  <label className="mb-1 block text-xs font-semibold text-indigo-100">
                     Section
                   </label>
 
@@ -562,7 +562,7 @@ const AssessmentQuestionEditScreen = () => {
                     value={formData.section}
                     onChange={handleChange}
                     disabled={isLoadingSections}
-                    className="h-12 w-full rounded-xl border border-transparent bg-white px-4 text-gray-800 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400"
+                    className="h-10 w-full min-w-0 rounded-lg border border-transparent bg-white px-3 text-sm text-gray-800 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400"
                   >
                     <option value="">
                       {isLoadingSections
@@ -581,7 +581,7 @@ const AssessmentQuestionEditScreen = () => {
                   </select>
 
                   {selectedSection && (
-                    <p className="mt-2 text-xs text-white/60">
+                    <p className="mt-1 break-words text-xs text-white/60">
                       Selected:{" "}
                       {getSectionName(selectedSection)}
                     </p>
@@ -589,7 +589,7 @@ const AssessmentQuestionEditScreen = () => {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-indigo-100">
+                  <label className="mb-1 block text-xs font-semibold text-indigo-100">
                     Question
                   </label>
 
@@ -598,7 +598,7 @@ const AssessmentQuestionEditScreen = () => {
                     value={formData.question}
                     onChange={handleChange}
                     disabled={isLoadingQuestions}
-                    className="h-12 w-full rounded-xl border border-transparent bg-white px-4 text-gray-800 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400"
+                    className="h-10 w-full min-w-0 rounded-lg border border-transparent bg-white px-3 text-sm text-gray-800 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400"
                   >
                     <option value="">
                       {isLoadingQuestions
@@ -617,7 +617,7 @@ const AssessmentQuestionEditScreen = () => {
                   </select>
 
                   {selectedQuestion && (
-                    <p className="mt-2 line-clamp-2 text-xs text-white/60">
+                    <p className="mt-2 break-words text-xs text-white/60">
                       Selected:{" "}
                       {getQuestionText(selectedQuestion)}
                     </p>
@@ -626,21 +626,21 @@ const AssessmentQuestionEditScreen = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-5">
-              <div className="mb-5">
-                <h2 className="text-lg font-semibold text-white">
+            <div className="min-w-0 rounded-xl border border-white/10 bg-white/5 p-3">
+              <div className="mb-3">
+                <h2 className="text-base font-semibold text-white">
                   Marks & Ordering
                 </h2>
 
-                <p className="mt-1 text-sm text-white/60">
+                <p className="mt-1 text-xs text-white/60">
                   Configure where the question appears and how
                   it is evaluated.
                 </p>
               </div>
 
-              <div className="grid gap-5 sm:grid-cols-3">
+              <div className="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3">
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-indigo-100">
+                  <label className="mb-1 block text-xs font-semibold text-indigo-100">
                     Question Order
                   </label>
 
@@ -651,12 +651,12 @@ const AssessmentQuestionEditScreen = () => {
                     value={formData.order}
                     onChange={handleChange}
                     placeholder="1"
-                    className="h-12 w-full rounded-xl border border-transparent bg-white px-4 text-gray-800 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400"
+                    className="h-10 w-full min-w-0 rounded-lg border border-transparent bg-white px-3 text-sm text-gray-800 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-indigo-100">
+                  <label className="mb-1 block text-xs font-semibold text-indigo-100">
                     Marks
                   </label>
 
@@ -668,12 +668,12 @@ const AssessmentQuestionEditScreen = () => {
                     value={formData.marks}
                     onChange={handleChange}
                     placeholder="0"
-                    className="h-12 w-full rounded-xl border border-transparent bg-white px-4 text-gray-800 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400"
+                    className="h-10 w-full min-w-0 rounded-lg border border-transparent bg-white px-3 text-sm text-gray-800 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-indigo-100">
+                  <label className="mb-1 block text-xs font-semibold text-indigo-100">
                     Negative Marks
                   </label>
 
@@ -685,27 +685,27 @@ const AssessmentQuestionEditScreen = () => {
                     value={formData.negativeMarks}
                     onChange={handleChange}
                     placeholder="0"
-                    className="h-12 w-full rounded-xl border border-transparent bg-white px-4 text-gray-800 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400"
+                    className="h-10 w-full min-w-0 rounded-lg border border-transparent bg-white px-3 text-sm text-gray-800 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-5">
-              <div className="mb-5">
-                <h2 className="text-lg font-semibold text-white">
+            <div className="min-w-0 rounded-xl border border-white/10 bg-white/5 p-3">
+              <div className="mb-3">
+                <h2 className="text-base font-semibold text-white">
                   Optional Grouping
                 </h2>
 
-                <p className="mt-1 text-sm text-white/60">
+                <p className="mt-1 text-xs text-white/60">
                   Assign the question to a question group or
                   choice group when applicable.
                 </p>
               </div>
 
-              <div className="grid gap-5 md:grid-cols-2">
+              <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-indigo-100">
+                  <label className="mb-1 block text-xs font-semibold text-indigo-100">
                     Question Group
                   </label>
 
@@ -715,17 +715,17 @@ const AssessmentQuestionEditScreen = () => {
                     value={formData.questionGroup}
                     onChange={handleChange}
                     placeholder="Question group ID"
-                    className="h-12 w-full rounded-xl border border-transparent bg-white px-4 text-gray-800 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400"
+                    className="h-10 w-full min-w-0 rounded-lg border border-transparent bg-white px-3 text-sm text-gray-800 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400"
                   />
 
-                  <p className="mt-2 text-xs text-white/50">
+                  <p className="mt-1 text-[11px] text-white/50">
                     Enter the question group ID when a group is
                     required.
                   </p>
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-indigo-100">
+                  <label className="mb-1 block text-xs font-semibold text-indigo-100">
                     Choice Group
                   </label>
 
@@ -734,7 +734,7 @@ const AssessmentQuestionEditScreen = () => {
                     value={formData.choiceGroup}
                     onChange={handleChange}
                     disabled={isLoadingChoiceGroups}
-                    className="h-12 w-full rounded-xl border border-transparent bg-white px-4 text-gray-800 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400"
+                    className="h-10 w-full min-w-0 rounded-lg border border-transparent bg-white px-3 text-sm text-gray-800 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400"
                   >
                     <option value="">
                       {isLoadingChoiceGroups
@@ -753,7 +753,7 @@ const AssessmentQuestionEditScreen = () => {
                   </select>
 
                   {selectedChoiceGroup && (
-                    <p className="mt-2 text-xs text-white/60">
+                    <p className="mt-1 break-words text-xs text-white/60">
                       Selected:{" "}
                       {getChoiceGroupName(
                         selectedChoiceGroup,
@@ -764,7 +764,7 @@ const AssessmentQuestionEditScreen = () => {
               </div>
             </div>
 
-            <div className="flex flex-col-reverse gap-3 border-t border-white/10 pt-6 sm:flex-row sm:justify-end">
+            <div className="sticky bottom-0 z-10 flex flex-col-reverse gap-2 border-t border-white/10 bg-indigo-950/90 px-1 py-3 backdrop-blur sm:flex-row sm:justify-end">
               <button
                 type="button"
                 onClick={() =>
@@ -773,7 +773,7 @@ const AssessmentQuestionEditScreen = () => {
                   )
                 }
                 disabled={isUpdating}
-                className="h-12 rounded-xl border border-white/30 bg-white/10 px-6 font-semibold text-white transition hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-60"
+                className="h-10 w-full rounded-lg border border-white/30 bg-white/10 px-5 text-sm font-semibold text-white sm:w-auto transition hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 Cancel
               </button>
@@ -785,7 +785,7 @@ const AssessmentQuestionEditScreen = () => {
                   isLoadingSections ||
                   isLoadingQuestions
                 }
-                className="h-12 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-600 to-blue-700 px-8 font-semibold text-white shadow-lg transition-all duration-200 hover:from-indigo-600 hover:via-purple-600 hover:to-pink-600 hover:shadow-xl active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+                className="h-10 w-full rounded-lg bg-gradient-to-r from-cyan-500 via-sky-600 to-blue-700 px-6 text-sm font-semibold text-white sm:w-auto shadow-lg transition-all duration-200 hover:from-indigo-600 hover:via-purple-600 hover:to-pink-600 hover:shadow-xl active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isUpdating ? (
                   <span className="animate-pulse">

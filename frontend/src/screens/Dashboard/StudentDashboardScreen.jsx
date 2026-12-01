@@ -157,7 +157,7 @@ const MetricCard = ({
   };
 
   return (
-    <div className="min-w-0 rounded-xl border border-gray-200 bg-white p-3 shadow-sm">
+    <div className="min-w-0 rounded-xl border border-gray-200 bg-white p-2.5 shadow-sm sm:p-3">
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-medium text-gray-500">
           {title}
@@ -173,7 +173,7 @@ const MetricCard = ({
       </div>
 
       <div className="mt-2">
-        <h3 className="text-xl font-bold text-gray-900">
+        <h3 className="text-lg font-bold leading-tight text-gray-900 sm:text-xl">
           {value}
         </h3>
 
@@ -212,7 +212,7 @@ const ChartCard = ({
   className = "",
 }) => (
   <div
-    className={`min-w-0 rounded-xl border border-gray-200 bg-white p-3 shadow-sm md:p-4 ${className}`}
+    className={`min-w-0 w-full rounded-xl border border-gray-200 bg-white p-2.5 shadow-sm sm:p-3 md:p-4 ${className}`}
   >
     <SectionHeading
       title={title}
@@ -260,7 +260,7 @@ const StudentDashboardLoading = () => (
       ))}
     </div>
 
-    <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-2 sm:gap-3 lg:grid-cols-2">
       <LoadingCard />
       <LoadingCard />
     </div>
@@ -495,11 +495,11 @@ const StudentDashboardScreen = () => {
   // ================================================
 
   return (
-    <div className="min-h-screen space-y-4 bg-gray-50 p-3 md:p-5">
+    <div className="min-h-screen w-full min-w-0 space-y-3 overflow-x-hidden bg-gray-50 p-2.5 sm:p-3 md:space-y-4 md:p-5">
 
       {/* STUDENT HEADER */}
 
-      <div className="rounded-xl bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-600 p-4 text-white shadow-md">
+      <div className="rounded-xl bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-600 p-3 sm:p-4 text-white shadow-md">
 
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
 
@@ -540,7 +540,7 @@ const StudentDashboardScreen = () => {
 
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-3 border-t border-white/20 pt-3 sm:grid-cols-4">
+        <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-white/20 pt-3 sm:grid-cols-4">
 
           <div>
             <p className="text-xs text-indigo-200">
@@ -589,7 +589,7 @@ const StudentDashboardScreen = () => {
           subtitle="Your assessment activities and academic performance"
         />
 
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
 
           <MetricCard
             title="Assessments"
@@ -666,7 +666,7 @@ const StudentDashboardScreen = () => {
           subtitle="Your current assessment schedule and progress"
         />
 
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
 
           <MetricCard
             title="Upcoming"
@@ -706,7 +706,7 @@ const StudentDashboardScreen = () => {
       {/* PERFORMANCE CHARTS */}
 
       <section>
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 sm:gap-3 lg:grid-cols-2">
 
           {/* SUBJECT PERFORMANCE */}
 
@@ -715,7 +715,7 @@ const StudentDashboardScreen = () => {
             subtitle="Your average published percentage by subject"
           >
             {subjectPerformanceData.length ? (
-              <ResponsiveContainer width="100%" height={280}>
+              <ResponsiveContainer width="100%" height={230}>
                 <BarChart
                   data={subjectPerformanceData}
                   layout="vertical"
@@ -741,7 +741,7 @@ const StudentDashboardScreen = () => {
                   <YAxis
                     type="category"
                     dataKey="subjectName"
-                    width={95}
+                    width={78}
                     fontSize={10}
                   />
 
@@ -773,7 +773,7 @@ const StudentDashboardScreen = () => {
             subtitle="Your published result performance over time"
           >
             {trendData.length ? (
-              <ResponsiveContainer width="100%" height={280}>
+              <ResponsiveContainer width="100%" height={230}>
                 <AreaChart
                   data={trendData}
                   margin={{
@@ -849,7 +849,7 @@ const StudentDashboardScreen = () => {
       {/* PERFORMANCE DISTRIBUTION AND PASS FAIL */}
 
       <section>
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 sm:gap-3 lg:grid-cols-2">
 
           {/* PERFORMANCE DISTRIBUTION */}
 
@@ -858,7 +858,7 @@ const StudentDashboardScreen = () => {
             subtitle="Number of published results in each percentage range"
           >
             {publishedResults > 0 ? (
-              <ResponsiveContainer width="100%" height={270}>
+              <ResponsiveContainer width="100%" height={230}>
                 <BarChart data={distributionData}>
                   <CartesianGrid
                     strokeDasharray="3 3"
@@ -1029,7 +1029,24 @@ const StudentDashboardScreen = () => {
           subtitle="Assessments scheduled for you"
         >
           {upcomingAssessments.length ? (
-            <div className="overflow-x-auto">
+            <>
+              <div className="grid grid-cols-1 gap-2 md:hidden">
+                {upcomingAssessments.map((assessment) => (
+                  <article key={assessment._id} className="min-w-0 rounded-lg border border-gray-200 p-3">
+                    <div className="flex min-w-0 items-start justify-between gap-2">
+                      <div className="min-w-0"><p className="break-words text-sm font-semibold text-gray-800">{assessment.title}</p><p className="mt-1 text-xs text-gray-500">{assessment.subject?.name || "-"}</p></div>
+                      <StatusBadge status={assessment.status} getStyle={getAssessmentStatusStyle} />
+                    </div>
+                    <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-gray-100 pt-2 text-xs sm:grid-cols-4">
+                      <div><p className="text-gray-500">Type</p><p className="mt-0.5 break-words font-medium text-gray-800">{assessment.assessmentType?.replace(/_/g, " ") || "-"}</p></div>
+                      <div><p className="text-gray-500">Questions / Marks</p><p className="mt-0.5 font-medium text-gray-800">{assessment.totalQuestions ?? "-"} / {assessment.totalMarks ?? "-"}</p></div>
+                      <div><p className="text-gray-500">Starts</p><p className="mt-0.5 break-words font-medium text-gray-800">{formatDateTime(assessment.startDate)}</p></div>
+                      <div><p className="text-gray-500">Ends</p><p className="mt-0.5 break-words font-medium text-gray-800">{formatDateTime(assessment.endDate)}</p></div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-left text-xs">
                 <thead>
                   <tr className="border-b border-gray-200 bg-gray-50 text-gray-600">
@@ -1107,7 +1124,8 @@ const StudentDashboardScreen = () => {
                   ))}
                 </tbody>
               </table>
-            </div>
+              </div>
+            </>
           ) : (
             <EmptyChart message="No upcoming assessments scheduled." />
           )}
@@ -1122,7 +1140,7 @@ const StudentDashboardScreen = () => {
           subtitle="Assessments currently available"
         >
           {activeAssessments.length ? (
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3 xl:grid-cols-3">
 
               {activeAssessments.map((assessment) => {
                 const latestAttempt = assessment.latestAttempt;
@@ -1218,7 +1236,23 @@ const StudentDashboardScreen = () => {
           subtitle="Your latest assessment activities"
         >
           {recentAttempts.length ? (
-            <div className="overflow-x-auto">
+            <>
+              <div className="grid grid-cols-1 gap-2 md:hidden">
+                {recentAttempts.map((attempt) => (
+                  <article key={attempt._id} className="min-w-0 rounded-lg border border-gray-200 p-3">
+                    <div className="flex min-w-0 items-start justify-between gap-2">
+                      <div className="min-w-0"><p className="break-words text-sm font-semibold text-gray-800">{attempt.assessment?.title || "Assessment"}</p><p className="mt-1 text-xs text-gray-500">{attempt.assessment?.subject?.name || "-"}</p></div>
+                      <StatusBadge status={attempt.status} getStyle={getAttemptStatusStyle} />
+                    </div>
+                    <div className="mt-2 grid grid-cols-2 gap-2 border-t border-gray-100 pt-2 text-xs sm:grid-cols-3">
+                      <div><p className="text-gray-500">Attempt</p><p className="mt-0.5 font-semibold text-gray-800">{attempt.attemptNumber ?? "-"}</p></div>
+                      <div><p className="text-gray-500">Questions attempted</p><p className="mt-0.5 font-semibold text-gray-800">{attempt.attemptedQuestions ?? 0} / {attempt.totalQuestions ?? 0}</p></div>
+                      <div className="col-span-2 sm:col-span-1"><p className="text-gray-500">Submitted</p><p className="mt-0.5 break-words font-medium text-gray-800">{formatDateTime(attempt.submittedAt)}</p></div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-left text-xs">
 
                 <thead>
@@ -1290,7 +1324,8 @@ const StudentDashboardScreen = () => {
                 </tbody>
 
               </table>
-            </div>
+              </div>
+            </>
           ) : (
             <EmptyChart message="You have not attempted any assessments yet." />
           )}
@@ -1305,7 +1340,23 @@ const StudentDashboardScreen = () => {
           subtitle="Recently published assessment results"
         >
           {recentResults.length ? (
-            <div className="overflow-x-auto">
+            <>
+              <div className="grid grid-cols-1 gap-2 md:hidden">
+                {recentResults.map((result) => (
+                  <article key={result._id} className="min-w-0 rounded-lg border border-gray-200 p-3">
+                    <div className="flex min-w-0 items-start justify-between gap-2">
+                      <div className="min-w-0"><p className="break-words text-sm font-semibold text-gray-800">{result.assessment?.title || "Assessment"}</p><p className="mt-1 text-xs text-gray-500">{result.assessment?.subject?.name || "-"}</p><p className="mt-1 text-[11px] text-gray-500">{result.assessment?.assessmentType?.replace(/_/g, " ") || ""}</p></div>
+                      <span className={`shrink-0 text-sm font-bold ${getPercentageColor(Number(result.percentage || 0))}`}>{formatPercentage(result.percentage)}</span>
+                    </div>
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-gray-100 pt-2 text-xs">
+                      <div><span className="text-gray-500">Marks: </span><span className="font-semibold text-gray-800">{result.obtainedMarks ?? 0} / {result.totalMarks ?? 0}</span></div>
+                      <span className="text-gray-500">{formatDate(result.publishedAt || result.updatedAt)}</span>
+                      {result.status === "PUBLISHED" && <Link to={`/result-details/result/${result._id}`} className="inline-flex min-h-9 items-center justify-center rounded-lg bg-green-600 px-3 py-2 text-xs font-semibold text-white hover:bg-green-700">View Result</Link>}
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-left text-xs">
 
                 <thead>
@@ -1396,7 +1447,8 @@ const StudentDashboardScreen = () => {
                 </tbody>
 
               </table>
-            </div>
+              </div>
+            </>
           ) : (
             <EmptyChart message="Your published results will appear here." />
           )}

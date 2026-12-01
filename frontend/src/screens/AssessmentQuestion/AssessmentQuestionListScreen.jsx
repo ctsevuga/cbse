@@ -157,21 +157,21 @@ const AssessmentQuestionListScreen = () => {
   const hasFilters = Boolean(assessment || assessmentStatus);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 px-4 py-6 sm:px-6 lg:px-8">
+    <div className="min-h-screen overflow-x-hidden bg-gradient-to-br from-indigo-700 via-purple-700 to-indigo-600 px-2 py-3 sm:px-4 sm:py-4">
       <div className="mx-auto w-full max-w-7xl">
-        <div className="overflow-hidden rounded-3xl border border-white/20 bg-white/10 shadow-2xl backdrop-blur-xl">
-          <div className="border-b border-white/10 px-5 py-6 sm:px-8">
-            <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="w-full min-w-0 overflow-hidden rounded-2xl border border-white/20 bg-white/10 shadow-xl backdrop-blur-xl">
+          <div className="border-b border-white/10 px-3 py-3 sm:px-5 sm:py-4">
+            <div className="flex min-w-0 flex-col gap-1.5">
               <div>
-                <div className="mb-2 inline-flex items-center rounded-full border border-cyan-300/20 bg-cyan-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-100">
+                <div className="mb-1 inline-flex items-center rounded-full border border-cyan-300/20 bg-cyan-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-100">
                   Assessment Management
                 </div>
 
-                <h1 className="text-2xl font-bold text-white sm:text-3xl">
+                <h1 className="text-lg font-bold text-white sm:text-2xl">
                   Assessment Questions
                 </h1>
 
-                <p className="mt-1 max-w-2xl text-sm text-white/70 sm:text-base">
+                <p className="mt-1 max-w-2xl text-xs text-white/70 sm:text-sm">
                   Manage questions assigned to assessments, sections, and
                   question groups.
                 </p>
@@ -179,14 +179,14 @@ const AssessmentQuestionListScreen = () => {
             </div>
           </div>
 
-          <div className="px-5 py-5 sm:px-8">
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-5">
-              <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="px-3 py-3 sm:px-5 sm:py-4">
+            <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+              <div className="mb-2 flex flex-row flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-lg font-semibold text-white">
+                  <h2 className="text-base font-semibold text-white">
                     Filter Questions
                   </h2>
-                  <p className="text-sm text-white/60">
+                  <p className="text-xs text-white/60">
                     Narrow the list using an assessment.
                   </p>
                 </div>
@@ -195,7 +195,7 @@ const AssessmentQuestionListScreen = () => {
                   <button
                     type="button"
                     onClick={() => setShowFilters((prev) => !prev)}
-                    className="rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-sm font-medium text-white transition hover:bg-white/20"
+                    className="rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-xs sm:text-sm font-medium text-white transition hover:bg-white/20"
                   >
                     {showFilters ? "Hide Filters" : "Show Filters"}
                   </button>
@@ -203,10 +203,10 @@ const AssessmentQuestionListScreen = () => {
               </div>
 
               {showFilters && (
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {/* Assessment Status */}
-                  <div className="flex flex-col gap-2">
-                    <label className="text-sm font-medium text-indigo-100">
+                  <div className="flex min-w-0 flex-col gap-1.5">
+                    <label className="text-xs font-semibold text-indigo-100">
                       Assessment Status
                     </label>
 
@@ -216,7 +216,7 @@ const AssessmentQuestionListScreen = () => {
                         setAssessmentStatus(e.target.value);
                         setAssessment("");
                       }}
-                      className="h-12 w-full rounded-xl border border-white/20 bg-white px-4 text-gray-800 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-300"
+                      className="h-10 w-full min-w-0 rounded-lg border border-white/20 bg-white px-3 text-sm text-gray-800 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-300"
                     >
                       <option value="">All Statuses</option>
                       <option value="DRAFT">Draft</option>
@@ -228,8 +228,8 @@ const AssessmentQuestionListScreen = () => {
                   </div>
 
                   {/* Assessment */}
-                  <div className="flex flex-col gap-2">
-                    <label className="text-sm font-medium text-indigo-100">
+                  <div className="flex min-w-0 flex-col gap-1.5">
+                    <label className="text-xs font-semibold text-indigo-100">
                       Assessment
                     </label>
 
@@ -237,7 +237,7 @@ const AssessmentQuestionListScreen = () => {
                       value={assessment}
                       onChange={(e) => setAssessment(e.target.value)}
                       disabled={isAssessmentsLoading}
-                      className="h-12 w-full rounded-xl border border-white/20 bg-white px-4 text-gray-800 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-300 disabled:cursor-not-allowed disabled:bg-gray-200"
+                      className="h-10 w-full min-w-0 rounded-lg border border-white/20 bg-white px-3 text-sm text-gray-800 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-300 disabled:cursor-not-allowed disabled:bg-gray-200"
                     >
                       <option value="">
                         {isAssessmentsLoading
@@ -260,26 +260,26 @@ const AssessmentQuestionListScreen = () => {
             </div>
           </div>
 
-          <div className="px-5 pb-6 sm:px-8">
+          <div className="px-3 pb-4 sm:px-5">
             {isLoading || isFetching ? (
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-6 py-16 text-center">
-                <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-white/20 border-t-cyan-400" />
+              <div className="rounded-xl border border-white/10 bg-white/5 px-4 py-8 text-center">
+                <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-white/20 border-t-cyan-400" />
 
                 <p className="font-medium text-white">
                   Loading assessment questions...
                 </p>
 
-                <p className="mt-1 text-sm text-white/60">
+                <p className="mt-1 text-xs text-white/60">
                   Please wait while the questions are being loaded.
                 </p>
               </div>
             ) : error ? (
-              <div className="rounded-2xl border border-red-300/20 bg-red-500/10 px-6 py-12 text-center">
-                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-500/20 text-2xl">
+              <div className="rounded-xl border border-red-300/20 bg-red-500/10 px-4 py-8 text-center">
+                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-red-500/20 text-2xl">
                   !
                 </div>
 
-                <h3 className="text-lg font-semibold text-white">
+                <h3 className="text-base font-semibold text-white">
                   Unable to load questions
                 </h3>
 
@@ -292,22 +292,22 @@ const AssessmentQuestionListScreen = () => {
                 <button
                   type="button"
                   onClick={refetch}
-                  className="mt-5 rounded-xl bg-white px-5 py-2.5 font-semibold text-indigo-700 transition hover:bg-indigo-50"
+                  className="mt-4 rounded-lg bg-white px-4 py-2 font-semibold text-indigo-700 transition hover:bg-indigo-50"
                 >
                   Try Again
                 </button>
               </div>
             ) : assessmentQuestions.length === 0 ? (
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-6 py-16 text-center">
-                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-400/10 text-3xl">
+              <div className="rounded-xl border border-white/10 bg-white/5 px-4 py-8 text-center">
+                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-400/10 text-3xl">
                   ?
                 </div>
 
-                <h3 className="text-xl font-semibold text-white">
+                <h3 className="text-lg font-semibold text-white">
                   No assessment questions found
                 </h3>
 
-                <p className="mx-auto mt-2 max-w-lg text-sm text-white/60">
+                <p className="mx-auto mt-2 max-w-lg text-xs text-white/60">
                   {hasFilters
                     ? "No questions match your selected filters. Try changing or clearing the filters."
                     : "No questions have been assigned to an assessment yet."}
@@ -315,11 +315,11 @@ const AssessmentQuestionListScreen = () => {
               </div>
             ) : (
               <>
-                <div className="mb-4 flex items-center justify-between">
+                <div className="mb-3 flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-white/60">Showing</p>
+                    <p className="text-xs text-white/60">Showing</p>
 
-                    <p className="text-xl font-bold text-white">
+                    <p className="text-lg font-bold text-white">
                       {assessmentQuestions.length}{" "}
                       {assessmentQuestions.length === 1
                         ? "Question"
@@ -328,203 +328,64 @@ const AssessmentQuestionListScreen = () => {
                   </div>
                 </div>
 
-                <div className="hidden overflow-hidden rounded-2xl border border-white/10 bg-white/5 lg:block">
-                  <div className="overflow-x-auto">
-                    <table className="w-full min-w-[1050px]">
-                      <thead>
-                        <tr className="border-b border-white/10 bg-white/5 text-left">
-                          <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-indigo-100">
-                            #
-                          </th>
-                          <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-indigo-100">
-                            Assessment
-                          </th>
-                          <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-indigo-100">
-                            Section
-                          </th>
-                          <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-indigo-100">
-                            Question
-                          </th>
-                          <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-indigo-100">
-                            Group
-                          </th>
-                          <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-indigo-100">
-                            Marks
-                          </th>
-                          <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-indigo-100">
-                            Actions
-                          </th>
-                        </tr>
-                      </thead>
-
-                      <tbody>
-                        {assessmentQuestions.map((item, index) => (
-                          <tr
-                            key={item._id}
-                            className="border-b border-white/10 transition last:border-0 hover:bg-white/5"
-                          >
-                            <td className="px-5 py-4 text-sm font-semibold text-white">
-                              {item.order || index + 1}
-                            </td>
-
-                            <td className="px-5 py-4">
-                              <p className="max-w-[180px] truncate text-sm font-semibold text-white">
-                                {getAssessmentName(item)}
-                              </p>
-                            </td>
-
-                            <td className="px-5 py-4">
-                              <p className="max-w-[160px] truncate text-sm text-white/80">
-                                {getSectionName(item)}
-                              </p>
-                            </td>
-
-                            <td className="px-5 py-4">
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  navigate(`/assessment-questions/${item._id}`)
-                                }
-                                className="max-w-[240px] truncate text-left text-sm font-medium text-cyan-200 underline decoration-cyan-300/40 underline-offset-4 transition hover:text-cyan-100 hover:decoration-cyan-100"
-                                title="View question details"
-                              >
-                                {getQuestionName(item)}
-                              </button>
-                            </td>
-
-                            <td className="px-5 py-4">
-                              <div className="flex flex-col gap-1">
-                                <span className="w-fit rounded-full bg-purple-400/10 px-2.5 py-1 text-xs font-medium text-purple-200">
-                                  {getQuestionGroupName(item)}
-                                </span>
-
-                                {item.choiceGroup && (
-                                  <span className="w-fit rounded-full bg-cyan-400/10 px-2.5 py-1 text-xs font-medium text-cyan-200">
-                                    {getChoiceGroupName(item)}
-                                  </span>
-                                )}
-                              </div>
-                            </td>
-
-                            <td className="px-5 py-4">
-                              <p className="text-sm font-semibold text-white">
-                                {item.marks}
-                              </p>
-
-                              {Number(item.negativeMarks) > 0 && (
-                                <p className="text-xs text-red-300">
-                                  -{item.negativeMarks}
-                                </p>
-                              )}
-                            </td>
-
-                            <td className="px-5 py-4">
-                              <div className="flex items-center gap-2">
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    navigate(
-                                      `/assessment-questions/${item._id}`,
-                                    )
-                                  }
-                                  className="rounded-lg border border-cyan-300/20 bg-cyan-400/10 px-3 py-2 text-xs font-semibold text-cyan-100 transition hover:bg-cyan-400/20"
-                                >
-                                  View
-                                </button>
-                              </div>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-
-                <div className="space-y-4 lg:hidden">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
                   {assessmentQuestions.map((item, index) => (
-                    <div
+                    <article
                       key={item._id}
-                      className="rounded-2xl border border-white/10 bg-white/5 p-4 shadow-lg"
+                      className="min-w-0 rounded-xl border border-white/10 bg-white/5 p-3 shadow-md"
                     >
-                      <div className="mb-4 flex items-start justify-between gap-3">
-                        <div>
-                          <span className="inline-flex rounded-full bg-cyan-400/10 px-2.5 py-1 text-xs font-semibold text-cyan-200">
-                            Question #{item.order || index + 1}
+                      <div className="flex min-w-0 items-start justify-between gap-2">
+                        <div className="min-w-0 flex-1">
+                          <span className="inline-flex rounded-full bg-cyan-400/10 px-2 py-0.5 text-[10px] font-semibold text-cyan-200">
+                            #{item.order || index + 1}
                           </span>
-
                           <button
                             type="button"
-                            onClick={() =>
-                              navigate(`/assessment-questions/${item._id}`)
-                            }
-                            className="mt-2 block text-left text-lg font-semibold text-cyan-200 underline decoration-cyan-300/40 underline-offset-4 hover:text-cyan-100"
+                            onClick={() => navigate(`/assessment-questions/${item._id}`)}
+                            className="mt-1 block w-full break-words text-left text-sm font-semibold leading-5 text-cyan-100 underline decoration-cyan-300/40 underline-offset-2 hover:text-white"
+                            title="View question details"
                           >
                             {getQuestionName(item)}
                           </button>
                         </div>
-
-                        <div className="rounded-xl bg-white/10 px-3 py-2 text-center">
-                          <p className="text-xs text-white/50">Marks</p>
-                          <p className="font-bold text-white">{item.marks}</p>
+                        <div className="shrink-0 rounded-lg bg-white/10 px-2.5 py-1.5 text-center">
+                          <p className="text-[10px] text-white/60">Marks</p>
+                          <p className="text-sm font-bold text-white">{item.marks ?? "—"}</p>
+                          {Number(item.negativeMarks) > 0 && (
+                            <p className="text-[10px] text-red-300">-{item.negativeMarks}</p>
+                          )}
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <div className="rounded-xl bg-white/5 p-3">
-                          <p className="text-xs uppercase tracking-wide text-white/40">
-                            Assessment
-                          </p>
-                          <p className="mt-1 text-sm font-medium text-white">
-                            {getAssessmentName(item)}
-                          </p>
+                      <div className="mt-2 grid grid-cols-2 gap-2">
+                        <div className="min-w-0 rounded-lg bg-white/5 p-2">
+                          <p className="text-[10px] font-semibold uppercase tracking-wide text-white/50">Assessment</p>
+                          <p className="break-words text-xs leading-4 text-white">{getAssessmentName(item)}</p>
                         </div>
-
-                        <div className="rounded-xl bg-white/5 p-3">
-                          <p className="text-xs uppercase tracking-wide text-white/40">
-                            Section
-                          </p>
-                          <p className="mt-1 text-sm font-medium text-white">
-                            {getSectionName(item)}
-                          </p>
+                        <div className="min-w-0 rounded-lg bg-white/5 p-2">
+                          <p className="text-[10px] font-semibold uppercase tracking-wide text-white/50">Section</p>
+                          <p className="break-words text-xs leading-4 text-white">{getSectionName(item)}</p>
                         </div>
-
-                        <div className="rounded-xl bg-white/5 p-3">
-                          <p className="text-xs uppercase tracking-wide text-white/40">
-                            Question Group
-                          </p>
-                          <p className="mt-1 text-sm font-medium text-white">
-                            {getQuestionGroupName(item)}
-                          </p>
+                        <div className="min-w-0 rounded-lg bg-white/5 p-2">
+                          <p className="text-[10px] font-semibold uppercase tracking-wide text-white/50">Question Group</p>
+                          <p className="break-words text-xs leading-4 text-white">{getQuestionGroupName(item)}</p>
                         </div>
-
-                        <div className="rounded-xl bg-white/5 p-3">
-                          <p className="text-xs uppercase tracking-wide text-white/40">
-                            Choice Group
-                          </p>
-                          <p className="mt-1 text-sm font-medium text-white">
-                            {getChoiceGroupName(item)}
-                          </p>
+                        <div className="min-w-0 rounded-lg bg-white/5 p-2">
+                          <p className="text-[10px] font-semibold uppercase tracking-wide text-white/50">Choice Group</p>
+                          <p className="break-words text-xs leading-4 text-white">{getChoiceGroupName(item)}</p>
                         </div>
                       </div>
 
-                      {Number(item.negativeMarks) > 0 && (
-                        <div className="mt-3 rounded-xl border border-red-300/10 bg-red-400/10 px-3 py-2 text-sm text-red-200">
-                          Negative marks: -{item.negativeMarks}
-                        </div>
-                      )}
-
-                      <div className="mt-4 grid grid-cols-3 gap-2">
+                      <div className="mt-2 flex justify-end">
                         <button
                           type="button"
-                          onClick={() =>
-                            navigate(`/assessment-questions/${item._id}`)
-                          }
-                          className="rounded-xl border border-cyan-300/20 bg-cyan-400/10 py-2.5 text-sm font-semibold text-cyan-100 transition hover:bg-cyan-400/20"
+                          onClick={() => navigate(`/assessment-questions/${item._id}`)}
+                          className="rounded-lg border border-cyan-300/20 bg-cyan-400/10 px-3 py-1.5 text-xs font-semibold text-cyan-100 transition hover:bg-cyan-400/20"
                         >
-                          View
+                          View Details
                         </button>
                       </div>
-                    </div>
+                    </article>
                   ))}
                 </div>
               </>

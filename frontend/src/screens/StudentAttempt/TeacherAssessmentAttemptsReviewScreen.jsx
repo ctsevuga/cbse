@@ -238,13 +238,13 @@ const TeacherAssessmentAttemptsReviewScreen = () => {
     : assessmentsLoading;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 px-4 py-6 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="min-h-screen overflow-x-hidden bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 px-2 py-3 sm:px-4 sm:py-4 lg:px-6">
+      <div className="mx-auto w-full max-w-7xl min-w-0">
+        <div className="mb-3 flex flex-row items-center justify-between gap-2 sm:mb-4 sm:gap-3">
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="flex w-fit items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-medium text-white hover:bg-white/20"
+            className="flex min-h-9 items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-xs font-medium text-white hover:bg-white/20 sm:text-sm"
           >
             <ArrowLeft size={18} />
             Back
@@ -254,7 +254,7 @@ const TeacherAssessmentAttemptsReviewScreen = () => {
             type="button"
             onClick={handleRefresh}
             disabled={refreshing}
-            className="flex w-fit items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-medium text-white disabled:opacity-50"
+            className="flex min-h-9 items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-xs font-medium text-white disabled:opacity-50 sm:text-sm"
           >
             <RefreshCw
               size={17}
@@ -264,32 +264,32 @@ const TeacherAssessmentAttemptsReviewScreen = () => {
           </button>
         </div>
 
-        <div className="overflow-hidden rounded-3xl border border-white/20 bg-white/10 shadow-2xl backdrop-blur-xl">
-          <div className="border-b border-white/10 px-5 py-7 sm:px-8">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 text-white">
-                  <History size={28} />
+        <div className="min-w-0 overflow-hidden rounded-xl border border-white/20 bg-white/10 shadow-xl backdrop-blur-xl sm:rounded-2xl">
+          <div className="border-b border-white/10 px-3 py-3 sm:px-5 sm:py-4 lg:px-6">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white sm:h-12 sm:w-12">
+                  <History size={22} />
                 </div>
 
                 <div>
-                  <h1 className="text-2xl font-bold text-white sm:text-3xl">
+                  <h1 className="break-words text-lg font-bold leading-tight text-white sm:text-2xl">
                     Teacher Assessment Review
                   </h1>
-                  <p className="mt-1 text-sm text-white/70">
+                  <p className="mt-1 text-xs leading-snug text-white/70 sm:text-sm">
                     Select an assessment to review student attempts.
                   </p>
                 </div>
               </div>
 
               {assessmentId && !isLoading && !error && (
-                <div className="flex items-center gap-3 rounded-2xl border border-white/20 bg-white/10 px-5 py-3 text-white">
-                  <Users size={21} />
+                <div className="flex shrink-0 items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-white">
+                  <Users size={18} />
                   <div>
                     <p className="text-xs text-white/60">
                       Attempts Available
                     </p>
-                    <p className="text-xl font-bold">
+                    <p className="text-lg font-bold">
                       {attempts.length}
                     </p>
                   </div>
@@ -298,10 +298,10 @@ const TeacherAssessmentAttemptsReviewScreen = () => {
             </div>
           </div>
 
-          <div className="border-b border-white/10 bg-white/5 px-5 py-5 sm:px-8">
+          <div className="border-b border-white/10 bg-white/5 px-3 py-3 sm:px-5 sm:py-4 lg:px-6">
             <label
               htmlFor="teacher-review-assessment"
-              className="mb-2 flex items-center gap-2 text-sm font-semibold text-white"
+              className="mb-1.5 flex items-center gap-2 text-xs font-semibold text-white sm:text-sm"
             >
               <FileText size={17} />
               Select Your Assessment
@@ -312,7 +312,7 @@ const TeacherAssessmentAttemptsReviewScreen = () => {
               value={assessmentId}
               onChange={(event) => setAssessmentId(event.target.value)}
               disabled={assessmentsLoading || assessmentsError}
-              className="h-12 w-full rounded-xl border border-white/30 bg-white px-4 text-sm text-gray-800 outline-none focus:ring-2 focus:ring-cyan-200"
+              className="h-10 w-full min-w-0 rounded-lg border border-white/30 bg-white px-3 text-sm text-gray-800 outline-none focus:ring-2 focus:ring-cyan-200 sm:h-11"
             >
               <option value="">
                 {assessmentsLoading
@@ -336,13 +336,13 @@ const TeacherAssessmentAttemptsReviewScreen = () => {
             </select>
 
             {selectedAssessment && (
-              <p className="mt-2 text-sm text-white/75">
+              <p className="mt-1.5 break-words text-xs text-white/75 sm:text-sm">
                 Selected: {getAssessmentName(selectedAssessment)}
               </p>
             )}
 
             {assessmentsError && (
-              <p className="mt-3 text-sm text-white">
+              <p className="mt-2 text-xs text-white sm:text-sm">
                 {assessmentsErrorDetails?.data?.message ||
                   "Unable to load assessments."}
                 <button
@@ -355,12 +355,12 @@ const TeacherAssessmentAttemptsReviewScreen = () => {
               </p>
             )}
 
-            <div className="mt-4 flex justify-end">
+            <div className="mt-2 flex justify-end">
               <button
                 type="button"
                 onClick={handleClearSelection}
                 disabled={!assessmentId}
-                className="flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+                className="flex min-h-9 items-center gap-1.5 rounded-lg border border-white/30 bg-white/10 px-3 py-2 text-xs font-semibold text-white disabled:opacity-50 sm:text-sm"
               >
                 <Filter size={16} />
                 Clear Selection
@@ -369,27 +369,27 @@ const TeacherAssessmentAttemptsReviewScreen = () => {
           </div>
 
           {!assessmentId ? (
-            <div className="px-5 py-20 text-center text-white">
+            <div className="px-3 py-10 text-center text-white sm:py-12">
               <Filter size={34} className="mx-auto" />
-              <h2 className="mt-6 text-xl font-bold">
+              <h2 className="mt-3 text-lg font-bold">
                 Select an Assessment
               </h2>
-              <p className="mt-2 text-sm text-white/70">
+              <p className="mt-1.5 text-xs text-white/70 sm:text-sm">
                 Choose one of your assessments to view student attempts.
               </p>
             </div>
           ) : isLoading ? (
-            <div className="flex min-h-[300px] items-center justify-center gap-3 text-white">
+            <div className="flex min-h-[180px] items-center justify-center gap-2 text-sm text-white sm:min-h-[220px]">
               <Loader2 size={32} className="animate-spin" />
               Loading student attempts...
             </div>
           ) : error ? (
-            <div className="px-5 py-20 text-center text-white">
+            <div className="px-3 py-10 text-center text-white sm:py-12">
               <XCircle size={34} className="mx-auto" />
-              <h2 className="mt-5 text-xl font-bold">
+              <h2 className="mt-3 text-lg font-bold">
                 Unable to Load Attempts
               </h2>
-              <p className="mt-2 text-sm text-white/70">
+              <p className="mt-1.5 text-xs text-white/70 sm:text-sm">
                 {error?.data?.message ||
                   error?.error ||
                   "Please try again."}
@@ -397,23 +397,23 @@ const TeacherAssessmentAttemptsReviewScreen = () => {
               <button
                 type="button"
                 onClick={() => refetch()}
-                className="mt-5 rounded-xl bg-white px-5 py-2.5 font-semibold text-indigo-700"
+                className="mt-3 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-indigo-700"
               >
                 Try Again
               </button>
             </div>
           ) : attempts.length === 0 ? (
-            <div className="px-5 py-20 text-center text-white">
+            <div className="px-3 py-10 text-center text-white sm:py-12">
               <CheckCircle2 size={34} className="mx-auto" />
-              <h2 className="mt-6 text-xl font-bold">
+              <h2 className="mt-3 text-lg font-bold">
                 No Attempts Found
               </h2>
-              <p className="mt-2 text-sm text-white/70">
+              <p className="mt-1.5 text-xs text-white/70 sm:text-sm">
                 No student attempts were returned for this assessment.
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-5 p-5 sm:p-8 xl:grid-cols-2">
+            <div className="grid min-w-0 grid-cols-1 gap-3 p-2.5 sm:grid-cols-2 sm:gap-4 sm:p-4 xl:grid-cols-2">
               {attempts.map((attempt) => {
                 const attemptId = getAttemptId(attempt);
                 const student =
@@ -435,19 +435,19 @@ const TeacherAssessmentAttemptsReviewScreen = () => {
                 return (
                   <div
                     key={attemptId}
-                    className="overflow-hidden rounded-2xl border border-white/20 bg-white shadow-xl"
+                    className="min-w-0 overflow-hidden rounded-xl border border-white/20 bg-white shadow-lg"
                   >
-                    <div className="border-b border-gray-100 bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 p-5">
-                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="border-b border-gray-100 bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 p-3 sm:p-4">
+                      <div className="flex items-start justify-between gap-2">
                         <div>
-                          <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase text-indigo-600">
+                          <p className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase text-indigo-600 sm:text-xs">
                             <FileText size={15} />
                             Student Attempt
                           </p>
-                          <h2 className="break-words text-lg font-bold text-gray-800">
+                          <h2 className="break-words text-base font-bold leading-tight text-gray-800 sm:text-lg">
                             {getStudentName(student)}
                           </h2>
-                          <p className="mt-2 text-sm text-gray-500">
+                          <p className="mt-1 break-words text-xs text-gray-500 sm:text-sm">
                             {getAssessmentName(assessment)}
                           </p>
                         </div>
@@ -460,88 +460,88 @@ const TeacherAssessmentAttemptsReviewScreen = () => {
                       </div>
                     </div>
 
-                    <div className="p-5">
-                      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                        <div className="rounded-xl bg-indigo-50 p-3">
+                    <div className="p-3 sm:p-4">
+                      <div className="grid grid-cols-3 gap-2">
+                        <div className="min-w-0 rounded-lg bg-indigo-50 p-2">
                           <Target size={16} className="text-indigo-500" />
-                          <p className="mt-1 text-xs text-indigo-600">
+                          <p className="mt-1 text-[10px] leading-tight text-indigo-600 sm:text-xs">
                             Attempt
                           </p>
-                          <p className="font-bold text-gray-800">
+                          <p className="break-words text-sm font-bold leading-tight text-gray-800 sm:text-base">
                             #{attempt.attemptNumber ?? "-"}
                           </p>
                         </div>
 
-                        <div className="rounded-xl bg-purple-50 p-3">
+                        <div className="min-w-0 rounded-lg bg-purple-50 p-2">
                           <FileText size={16} className="text-purple-500" />
-                          <p className="mt-1 text-xs text-purple-600">
+                          <p className="mt-1 text-[10px] leading-tight text-purple-600 sm:text-xs">
                             Questions
                           </p>
-                          <p className="font-bold text-gray-800">
+                          <p className="break-words text-sm font-bold leading-tight text-gray-800 sm:text-base">
                             {getQuestionCount(attempt)}
                           </p>
                         </div>
 
-                        <div className="rounded-xl bg-sky-50 p-3">
+                        <div className="min-w-0 rounded-lg bg-sky-50 p-2">
                           <Timer size={16} className="text-sky-500" />
-                          <p className="mt-1 text-xs text-sky-600">
+                          <p className="mt-1 text-[10px] leading-tight text-sky-600 sm:text-xs">
                             Time Spent
                           </p>
-                          <p className="font-bold text-gray-800">
+                          <p className="break-words text-sm font-bold leading-tight text-gray-800 sm:text-base">
                             {formatTimeSpent(attempt.timeSpent)}
                           </p>
                         </div>
                       </div>
 
-                      <div className="mt-4 grid grid-cols-2 gap-3">
-                        <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-4">
-                          <p className="text-xs text-emerald-700">
+                      <div className="mt-2 grid grid-cols-2 gap-2">
+                        <div className="rounded-lg border border-emerald-100 bg-emerald-50 p-2.5">
+                          <p className="text-[10px] text-emerald-700 sm:text-xs">
                             Marks Awarded
                           </p>
-                          <p className="mt-1 text-xl font-bold text-emerald-800">
+                          <p className="mt-0.5 text-lg font-bold text-emerald-800 sm:text-xl">
                             {awardedMarks ?? "-"}
                           </p>
                         </div>
 
-                        <div className="rounded-xl border border-blue-100 bg-blue-50 p-4">
-                          <p className="text-xs text-blue-700">
+                        <div className="rounded-lg border border-blue-100 bg-blue-50 p-2.5">
+                          <p className="text-[10px] text-blue-700 sm:text-xs">
                             Maximum Marks
                           </p>
-                          <p className="mt-1 text-xl font-bold text-blue-800">
+                          <p className="mt-0.5 text-lg font-bold text-blue-800 sm:text-xl">
                             {maximumMarks ?? "-"}
                           </p>
                         </div>
                       </div>
 
-                      <div className="mt-5 space-y-3 border-t border-gray-100 pt-4">
-                        <div className="flex items-center justify-between gap-4 text-sm">
-                          <span className="flex items-center gap-2 text-gray-500">
+                      <div className="mt-3 space-y-2 border-t border-gray-100 pt-3">
+                        <div className="flex items-start justify-between gap-2 text-xs sm:text-sm">
+                          <span className="flex shrink-0 items-center gap-1.5 text-gray-500">
                             <CalendarDays size={16} />
                             Started
                           </span>
-                          <span className="text-right text-gray-700">
+                          <span className="min-w-0 break-words text-right text-gray-700">
                             {formatDateTime(attempt.startedAt)}
                           </span>
                         </div>
 
                         {attempt.submittedAt && (
-                          <div className="flex items-center justify-between gap-4 text-sm">
-                            <span className="flex items-center gap-2 text-gray-500">
+                          <div className="flex items-start justify-between gap-2 text-xs sm:text-sm">
+                            <span className="flex shrink-0 items-center gap-1.5 text-gray-500">
                               <CheckCircle2 size={16} />
                               Submitted
                             </span>
-                            <span className="text-right text-gray-700">
+                            <span className="min-w-0 break-words text-right text-gray-700">
                               {formatDateTime(attempt.submittedAt)}
                             </span>
                           </div>
                         )}
 
                         {(attempt.evaluatedAt || attempt.completedAt) && (
-                          <div className="flex items-center justify-between gap-4 text-sm">
+                          <div className="flex items-start justify-between gap-2 text-xs sm:text-sm">
                             <span className="text-gray-500">
                               Evaluated
                             </span>
-                            <span className="text-right text-gray-700">
+                            <span className="min-w-0 break-words text-right text-gray-700">
                               {formatDateTime(
                                 attempt.evaluatedAt || attempt.completedAt
                               )}
@@ -549,11 +549,11 @@ const TeacherAssessmentAttemptsReviewScreen = () => {
                           </div>
                         )}
 
-                        <div className="flex items-center justify-between text-sm">
+                        <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
                           <span className="text-gray-500">
                             Evaluated Questions
                           </span>
-                          <span className="font-semibold text-gray-700">
+                          <span className="text-right font-semibold text-gray-700">
                             {getEvaluatedQuestionCount(attempt)}
                           </span>
                         </div>
@@ -563,7 +563,7 @@ const TeacherAssessmentAttemptsReviewScreen = () => {
                         type="button"
                         onClick={() => handleReviewAttempt(attempt)}
                         disabled={!attemptId}
-                        className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-3 text-sm font-semibold text-white shadow-md hover:from-indigo-700 hover:to-purple-700 disabled:opacity-50"
+                        className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 px-3 text-sm font-semibold text-white shadow-md hover:from-indigo-700 hover:to-purple-700 disabled:opacity-50"
                       >
                         <Pencil size={16} />
                         Review

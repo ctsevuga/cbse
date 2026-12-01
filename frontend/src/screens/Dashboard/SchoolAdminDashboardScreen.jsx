@@ -151,7 +151,7 @@ const MetricCard = ({
   };
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg px-3 py-2.5 shadow-sm min-w-0">
+    <div className="min-w-0 rounded-lg border border-gray-200 bg-white px-2.5 py-2 shadow-sm sm:px-3 sm:py-2.5">
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-medium text-gray-500 truncate">
           {title}
@@ -167,7 +167,7 @@ const MetricCard = ({
       </div>
 
       <div className="mt-1">
-        <h3 className="text-xl font-bold text-gray-900">
+        <h3 className="text-lg font-bold text-gray-900 sm:text-xl">
           {value}
         </h3>
 
@@ -186,9 +186,9 @@ const SectionHeading = ({
   subtitle,
   action,
 }) => (
-  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+  <div className="mb-2 flex flex-wrap items-center justify-between gap-2 sm:mb-3">
     <div>
-      <h2 className="text-sm md:text-base font-bold text-gray-800">
+      <h2 className="text-sm font-bold text-gray-800 sm:text-base">
         {title}
       </h2>
 
@@ -686,7 +686,7 @@ const SchoolAdminDashboardScreen = () => {
       <div className="p-3 md:p-5 space-y-4">
         <div className="h-14 bg-gray-200 rounded-lg animate-pulse" />
 
-        <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-8 gap-2">
+        <div className="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-8">
           {Array.from({ length: 8 }).map((_, index) => (
             <LoadingCard key={index} />
           ))}
@@ -735,15 +735,15 @@ const SchoolAdminDashboardScreen = () => {
 
 
   return (
-    <div className="min-h-screen bg-gray-50 p-3 md:p-4 space-y-4">
+    <div className="min-h-screen w-full min-w-0 overflow-x-hidden bg-gray-50 p-2 space-y-3 sm:p-3 lg:p-4 lg:space-y-4">
 
       {/* ==========================================
           DASHBOARD HEADER AND FILTERS
       ========================================== */}
 
-      <div className="bg-gradient-to-r from-indigo-700 to-blue-600 rounded-xl px-4 py-3 text-white shadow-sm">
+      <div className="min-w-0 bg-gradient-to-r from-indigo-700 to-blue-600 rounded-xl p-3 text-white shadow-sm sm:px-4 sm:py-3">
 
-        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+        <div className="flex min-w-0 flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
 
           <div>
             <p className="text-xs text-indigo-200">
@@ -759,7 +759,7 @@ const SchoolAdminDashboardScreen = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
 
             <span className="px-3 py-1.5 bg-white/15 rounded-full text-xs font-semibold">
               {userRole === "HM"
@@ -780,7 +780,7 @@ const SchoolAdminDashboardScreen = () => {
 
         {/* FILTERS */}
 
-        <div className="mt-4 pt-3 border-t border-white/20">
+        <div className="mt-3 pt-2 border-t border-white/20 sm:mt-4 sm:pt-3">
 
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
 
@@ -799,7 +799,7 @@ const SchoolAdminDashboardScreen = () => {
 
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+          <div className="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-4">
 
             {/* STREAM */}
 
@@ -929,7 +929,7 @@ const SchoolAdminDashboardScreen = () => {
       ========================================== */}
 
       <section>
-        <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-8 gap-2">
+        <div className="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-8">
 
           <MetricCard
             title="Students"
@@ -1002,7 +1002,7 @@ const SchoolAdminDashboardScreen = () => {
           PERFORMANCE HIGHLIGHTS
       ========================================== */}
 
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <section className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
 
         {/* STRONGEST SUBJECT */}
 
@@ -1077,7 +1077,7 @@ const SchoolAdminDashboardScreen = () => {
           SUBJECT-WISE PERFORMANCE
       ========================================== */}
 
-      <section className="grid grid-cols-1 xl:grid-cols-2 gap-3">
+      <section className="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2">
 
         <ChartCard
           title="Subject-wise Average Performance"
@@ -1117,7 +1117,7 @@ const SchoolAdminDashboardScreen = () => {
                 <YAxis
                   type="category"
                   dataKey="subjectName"
-                  width={105}
+                  width={82}
                   fontSize={10}
                 />
 
@@ -1183,7 +1183,7 @@ const SchoolAdminDashboardScreen = () => {
                 <YAxis
                   type="category"
                   dataKey="subjectName"
-                  width={105}
+                  width={82}
                   fontSize={10}
                 />
 
@@ -1233,9 +1233,26 @@ const SchoolAdminDashboardScreen = () => {
         >
           {subjectPerformanceData.length ? (
 
-            <div className="overflow-x-auto">
+            <>
+            <div className="space-y-2 md:hidden">
+              {subjectPerformanceData.map((item) => (
+                <div key={item.subjectId} className="rounded-lg border border-gray-200 bg-gray-50 p-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="min-w-0 break-words text-sm font-semibold text-gray-800">{item.subjectName}</p>
+                    <PercentageBadge value={item.averagePercentage} available={item.totalResults > 0} />
+                  </div>
+                  <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
+                    <div><span className="text-gray-500">Assessments</span><p className="font-semibold">{formatNumber(item.totalAssessments)}</p></div>
+                    <div><span className="text-gray-500">Students</span><p className="font-semibold">{formatNumber(item.totalStudents)}</p></div>
+                    <div><span className="text-gray-500">Results</span><p className="font-semibold">{formatNumber(item.totalResults)}</p></div>
+                    <div><span className="text-gray-500">Pass / Fail</span><p className="font-semibold"><span className="text-emerald-700">{item.totalResults ? formatPercentage(item.passPercentage) : "N/A"}</span> / <span className="text-red-600">{item.totalResults ? formatPercentage(item.failPercentage) : "N/A"}</span></p></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="hidden overflow-x-auto md:block">
 
-              <table className="w-full text-xs text-left">
+<table className="w-full text-xs text-left">
 
                 <thead>
                   <tr className="bg-gray-50 text-gray-600 border-b">
@@ -1322,6 +1339,7 @@ const SchoolAdminDashboardScreen = () => {
               </table>
 
             </div>
+            </>
 
           ) : (
             <EmptyChart message="No subject performance data available." />
@@ -1343,20 +1361,12 @@ const SchoolAdminDashboardScreen = () => {
           {visibleAssessmentData.length ? (
 
             <>
-              <div className="overflow-x-auto">
-
-                <div
-                  style={{
-                    minWidth: Math.max(
-                      650,
-                      visibleAssessmentData.length * 75
-                    ),
-                  }}
-                >
+              <div className="w-full min-w-0 overflow-hidden">
+                <div className="w-full min-w-0">
 
                   <ResponsiveContainer
                     width="100%"
-                    height={270}
+                    height={230}
                   >
                     <BarChart
                       data={visibleAssessmentData}
@@ -1364,7 +1374,7 @@ const SchoolAdminDashboardScreen = () => {
                         top: 10,
                         right: 15,
                         left: 0,
-                        bottom: 65,
+                        bottom: 48,
                       }}
                     >
                       <CartesianGrid
@@ -1374,10 +1384,10 @@ const SchoolAdminDashboardScreen = () => {
 
                       <XAxis
                         dataKey="title"
-                        angle={-30}
+                        angle={-25}
                         textAnchor="end"
-                        interval={0}
-                        height={80}
+                        interval="preserveStartEnd"
+                        height={58}
                         fontSize={10}
                       />
 
@@ -1480,7 +1490,7 @@ const SchoolAdminDashboardScreen = () => {
                   <YAxis
                     type="category"
                     dataKey="teacherName"
-                    width={125}
+                    width={96}
                     fontSize={10}
                   />
 
@@ -1504,9 +1514,25 @@ const SchoolAdminDashboardScreen = () => {
 
               {/* TEACHER PERFORMANCE TABLE */}
 
-              <div className="mt-4 overflow-x-auto">
+              <div className="mt-3 space-y-2 md:hidden">
+                {visibleTeacherData.map((item) => (
+                  <div key={item.teacherId} className="rounded-lg border border-gray-200 bg-gray-50 p-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="min-w-0 break-words text-sm font-semibold text-gray-800">{item.teacherName}</p>
+                      <PercentageBadge value={item.averagePercentage} available={item.totalResults > 0} />
+                    </div>
+                    <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
+                      <div><span className="text-gray-500">Assessments</span><p className="font-semibold">{formatNumber(item.totalAssessments)}</p></div>
+                      <div><span className="text-gray-500">Students</span><p className="font-semibold">{formatNumber(item.totalStudents)}</p></div>
+                      <div><span className="text-gray-500">Results</span><p className="font-semibold">{formatNumber(item.totalResults)}</p></div>
+                      <div><span className="text-gray-500">Passed / Failed</span><p className="font-semibold"><span className="text-emerald-700">{formatNumber(item.passCount)}</span> / <span className="text-red-600">{formatNumber(item.failCount)}</span></p></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 hidden overflow-x-auto md:block">
 
-                <table className="w-full text-xs text-left">
+<table className="w-full text-xs text-left">
 
                   <thead>
                     <tr className="bg-gray-50 border-b text-gray-600">
@@ -1663,7 +1689,7 @@ const SchoolAdminDashboardScreen = () => {
           STUDENT PERFORMANCE DISTRIBUTION
       ========================================== */}
 
-      <section className="grid grid-cols-1 xl:grid-cols-2 gap-3">
+      <section className="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2">
 
         <ChartCard
           title="Student Performance Distribution"
@@ -1674,7 +1700,7 @@ const SchoolAdminDashboardScreen = () => {
 
             <ResponsiveContainer
               width="100%"
-              height={250}
+              height={210}
             >
               <BarChart data={distributionData}>
 
@@ -1739,7 +1765,7 @@ const SchoolAdminDashboardScreen = () => {
 
               <ResponsiveContainer
                 width="100%"
-                height={250}
+                height={210}
               >
                 <PieChart>
 
@@ -1814,7 +1840,7 @@ const SchoolAdminDashboardScreen = () => {
 
             <ResponsiveContainer
               width="100%"
-              height={260}
+              height={220}
             >
               <AreaChart data={trendData}>
 
@@ -1893,7 +1919,7 @@ const SchoolAdminDashboardScreen = () => {
           subtitle="Current status of assessment results"
         >
 
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
 
             {[
               {
@@ -1958,7 +1984,7 @@ const SchoolAdminDashboardScreen = () => {
           subtitle="Overall assessment participation"
         >
 
-          <div className="grid grid-cols-2 md:grid-cols-6 gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
 
             {[
               {
@@ -2031,9 +2057,29 @@ const SchoolAdminDashboardScreen = () => {
 
             <>
 
-              <div className="overflow-x-auto">
+              <div className="space-y-2 md:hidden">
+                {visibleRecentResults.map((result) => (
+                  <div key={result._id} className="rounded-lg border border-gray-200 bg-gray-50 p-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="break-words text-sm font-semibold text-gray-800">{result.student?.user?.name || "-"}</p>
+                        <p className="text-[11px] text-gray-500">{result.student?.admissionNumber || "-"}</p>
+                      </div>
+                      <PercentageBadge value={result.percentage} />
+                    </div>
+                    <p className="mt-2 break-words text-xs text-gray-700">{result.assessment?.title || "-"} · {result.assessment?.subject?.name || "-"}</p>
+                    <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
+                      <div><span className="text-gray-500">Stream / Class</span><p className="font-medium">{result.assessment?.stream?.name || "-"} / {result.assessment?.class?.name || "-"}</p></div>
+                      <div><span className="text-gray-500">Section</span><p className="font-medium">{result.assessment?.section?.name || "-"}</p></div>
+                      <div><span className="text-gray-500">Marks</span><p className="font-semibold">{result.obtainedMarks} / {result.totalMarks}</p></div>
+                      <div><span className="text-gray-500">Published</span><p className="font-medium">{formatDate(result.publishedAt)}</p></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="hidden overflow-x-auto md:block">
 
-                <table className="w-full text-xs text-left">
+<table className="w-full text-xs text-left">
 
                   <thead>
 

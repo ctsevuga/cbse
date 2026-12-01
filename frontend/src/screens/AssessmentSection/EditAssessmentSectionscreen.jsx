@@ -269,139 +269,100 @@ const EditAssessmentSectionScreen = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/30 to-slate-100 px-4 py-6 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() =>
-                navigate(`/assessment-sections/${id}`)
-              }
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-600"
-            >
-              <ArrowLeft className="h-5 w-5" />
-            </button>
-
-            <div>
-              <div className="flex items-center gap-2">
-                <Sparkles className="h-5 w-5 text-indigo-600" />
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-                  Edit Assessment Section
-                </h1>
-              </div>
-
-              <p className="mt-1 text-sm text-slate-500">
-                Update the structure and scoring of this
-                assessment section.
-              </p>
+    <div className="min-h-screen bg-slate-50 px-3 py-3 sm:px-5 sm:py-5">
+      <div className="mx-auto max-w-5xl space-y-3 sm:space-y-4">
+        {/* Compact page heading */}
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => navigate(`/assessment-sections/${id}`)}
+            aria-label="Back to section"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 shadow-sm hover:bg-slate-50"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </button>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-1.5">
+              <Sparkles className="h-4 w-4 shrink-0 text-indigo-600" />
+              <h1 className="text-lg font-bold leading-tight text-slate-900 sm:text-xl">
+                Edit Assessment Section
+              </h1>
             </div>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Update section details and scoring.
+            </p>
           </div>
-
           <Link
             to={`/assessment-sections/${id}`}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
+            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:px-3"
           >
-            <FileText className="h-4 w-4" />
-            View Section
+            <FileText className="h-3.5 w-3.5" />
+            <span className="hidden xs:inline">View</span>
+            <span className="xs:hidden">View</span>
           </Link>
         </div>
 
         {assessment && (
-          <div className="mb-6 overflow-hidden rounded-2xl border border-indigo-100 bg-white shadow-sm">
-            <div className="bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-4 text-white">
+          <section className="overflow-hidden rounded-xl border border-indigo-100 bg-white shadow-sm">
+            <div className="bg-gradient-to-r from-indigo-600 to-violet-600 px-3 py-2.5 text-white sm:px-4">
               <div className="flex items-center gap-2">
-                <ClipboardList className="h-5 w-5" />
-                <span className="text-sm font-semibold uppercase tracking-wider">
-                  Assessment
-                </span>
+                <ClipboardList className="h-4 w-4" />
+                <span className="text-[10px] font-semibold uppercase tracking-wider">Assessment</span>
               </div>
-
-              <h2 className="mt-1 text-xl font-bold">
+              <h2 className="mt-0.5 break-words text-sm font-bold sm:text-base">
                 {assessment.title}
               </h2>
             </div>
-
-            <div className="grid grid-cols-2 gap-4 p-5 sm:grid-cols-4">
-              <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
-                  Subject
-                </p>
-                <p className="mt-1 font-semibold text-slate-800">
-                  {assessment.subject?.name || "—"}
-                </p>
+            <div className="grid grid-cols-2 gap-x-3 gap-y-2 px-3 py-2.5 sm:grid-cols-4 sm:px-4">
+              <div className="min-w-0">
+                <p className="text-[9px] font-semibold uppercase tracking-wide text-slate-400">Subject</p>
+                <p className="mt-0.5 break-words text-xs font-semibold text-slate-700">{assessment.subject?.name || "—"}</p>
               </div>
-
-              <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
-                  Class
-                </p>
-                <p className="mt-1 font-semibold text-slate-800">
-                  {assessment.class?.name || "—"}
-                </p>
+              <div className="min-w-0">
+                <p className="text-[9px] font-semibold uppercase tracking-wide text-slate-400">Class</p>
+                <p className="mt-0.5 break-words text-xs font-semibold text-slate-700">{assessment.class?.name || "—"}</p>
               </div>
-
-              <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
-                  Academic Year
-                </p>
-                <p className="mt-1 font-semibold text-slate-800">
-                  {assessment.academicYear?.name || "—"}
-                </p>
+              <div className="min-w-0">
+                <p className="text-[9px] font-semibold uppercase tracking-wide text-slate-400">Academic Year</p>
+                <p className="mt-0.5 break-words text-xs font-semibold text-slate-700">{assessment.academicYear?.name || "—"}</p>
               </div>
-
-              <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
-                  Status
-                </p>
-                <span className="mt-1 inline-flex rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+              <div className="min-w-0">
+                <p className="text-[9px] font-semibold uppercase tracking-wide text-slate-400">Status</p>
+                <span className="mt-0.5 inline-flex max-w-full break-words rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700">
                   {assessment.status || "—"}
                 </span>
               </div>
             </div>
-          </div>
+          </section>
         )}
 
-        <form onSubmit={handleSubmit}>
-          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/50">
-            <div className="border-b border-slate-100 bg-gradient-to-r from-white to-indigo-50/50 px-6 py-5 sm:px-8">
-              <div className="flex items-center gap-3">
-                <div className="rounded-xl bg-indigo-100 p-2.5 text-indigo-600">
-                  <BookOpen className="h-5 w-5" />
-                </div>
-
-                <div>
-                  <h2 className="font-bold text-slate-900">
-                    Section Details
-                  </h2>
-                  <p className="text-sm text-slate-500">
-                    Define how this section appears in the
-                    assessment.
-                  </p>
-                </div>
+        <form onSubmit={handleSubmit} className="pb-16">
+          <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div className="flex items-center gap-2 border-b border-slate-100 px-3 py-2.5 sm:px-4">
+              <div className="rounded-lg bg-indigo-50 p-2 text-indigo-600">
+                <BookOpen className="h-4 w-4" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-sm font-bold text-slate-900">Section Details</h2>
+                <p className="text-[11px] text-slate-500">All fields can be edited below.</p>
               </div>
             </div>
 
-            <div className="space-y-8 p-6 sm:p-8">
+            <div className="space-y-3 p-3 sm:p-4">
               {formError && (
-                <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-                  <span className="mt-0.5 font-bold">!</span>
+                <div className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+                  <span className="font-bold">!</span>
                   <span>{formError}</span>
                 </div>
               )}
 
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="sectionCode"
-                    className="mb-2 block text-sm font-semibold text-slate-700"
-                  >
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                <div className="min-w-0">
+                  <label htmlFor="sectionCode" className="mb-1 block text-xs font-semibold text-slate-700">
                     Section Code
                   </label>
-
                   <div className="relative">
-                    <Hash className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
-
+                    <Hash className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                     <input
                       id="sectionCode"
                       name="sectionCode"
@@ -409,19 +370,14 @@ const EditAssessmentSectionScreen = () => {
                       value={formData.sectionCode}
                       onChange={handleChange}
                       placeholder="e.g. A"
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-4 text-sm font-medium uppercase text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                      className="h-10 w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 py-2 pl-8 pr-2 text-sm font-medium uppercase text-slate-900 outline-none focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100"
                     />
                   </div>
                 </div>
-
-                <div>
-                  <label
-                    htmlFor="order"
-                    className="mb-2 block text-sm font-semibold text-slate-700"
-                  >
+                <div className="min-w-0">
+                  <label htmlFor="order" className="mb-1 block text-xs font-semibold text-slate-700">
                     Display Order
                   </label>
-
                   <input
                     id="order"
                     name="order"
@@ -431,19 +387,15 @@ const EditAssessmentSectionScreen = () => {
                     value={formData.order}
                     onChange={handleChange}
                     placeholder="1"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                    className="h-10 w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 outline-none focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100"
                   />
                 </div>
               </div>
 
               <div>
-                <label
-                  htmlFor="title"
-                  className="mb-2 block text-sm font-semibold text-slate-700"
-                >
+                <label htmlFor="title" className="mb-1 block text-xs font-semibold text-slate-700">
                   Section Title
                 </label>
-
                 <input
                   id="title"
                   name="title"
@@ -451,63 +403,44 @@ const EditAssessmentSectionScreen = () => {
                   value={formData.title}
                   onChange={handleChange}
                   placeholder="e.g. Multiple Choice Questions"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                  className="h-10 w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 outline-none focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100"
                 />
               </div>
 
               <div>
-                <label
-                  htmlFor="questionType"
-                  className="mb-2 block text-sm font-semibold text-slate-700"
-                >
+                <label htmlFor="questionType" className="mb-1 block text-xs font-semibold text-slate-700">
                   Question Type
                 </label>
-
                 <select
                   id="questionType"
                   name="questionType"
                   value={formData.questionType}
                   onChange={handleChange}
-                  className="w-full appearance-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                  className="h-10 w-full min-w-0 appearance-none rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 outline-none focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100"
                 >
-                  <option value="">
-                    Select question type
-                  </option>
-
+                  <option value="">Select question type</option>
                   {QUESTION_TYPES.map((type) => (
-                    <option key={type} value={type}>
-                      {formatLabel(type)}
-                    </option>
+                    <option key={type} value={type}>{formatLabel(type)}</option>
                   ))}
                 </select>
               </div>
 
-              <div className="rounded-2xl border border-indigo-100 bg-indigo-50/50 p-5">
-                <div className="mb-5 flex items-center gap-3">
-                  <div className="rounded-xl bg-white p-2 text-indigo-600 shadow-sm">
-                    <CheckCircle2 className="h-5 w-5" />
+              {/* Scoring fields are editable and arranged in a compact grid */}
+              <div className="rounded-lg border border-indigo-100 bg-indigo-50/60 p-3">
+                <div className="mb-2 flex items-center gap-2">
+                  <div className="rounded-md bg-white p-1.5 text-indigo-600 shadow-sm">
+                    <CheckCircle2 className="h-4 w-4" />
                   </div>
-
-                  <div>
-                    <h3 className="font-bold text-slate-900">
-                      Scoring Configuration
-                    </h3>
-                    <p className="text-sm text-slate-500">
-                      Total marks are calculated from the
-                      question count and marks per question.
-                    </p>
+                  <div className="min-w-0">
+                    <h3 className="text-xs font-bold text-slate-900">Scoring Configuration</h3>
+                    <p className="text-[10px] leading-4 text-slate-500">Set marks and question count.</p>
                   </div>
                 </div>
-
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-                  <div>
-                    <label
-                      htmlFor="marksPerQuestion"
-                      className="mb-2 block text-sm font-semibold text-slate-700"
-                    >
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  <div className="min-w-0">
+                    <label htmlFor="marksPerQuestion" className="mb-1 block text-[11px] font-semibold text-slate-700">
                       Marks / Question
                     </label>
-
                     <input
                       id="marksPerQuestion"
                       name="marksPerQuestion"
@@ -517,18 +450,13 @@ const EditAssessmentSectionScreen = () => {
                       value={formData.marksPerQuestion}
                       onChange={handleChange}
                       placeholder="1"
-                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                      className="h-10 w-full min-w-0 rounded-lg border border-slate-200 bg-white px-2.5 text-sm font-medium text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                     />
                   </div>
-
-                  <div>
-                    <label
-                      htmlFor="numberOfQuestions"
-                      className="mb-2 block text-sm font-semibold text-slate-700"
-                    >
-                      Number of Questions
+                  <div className="min-w-0">
+                    <label htmlFor="numberOfQuestions" className="mb-1 block text-[11px] font-semibold text-slate-700">
+                      No. of Questions
                     </label>
-
                     <input
                       id="numberOfQuestions"
                       name="numberOfQuestions"
@@ -538,18 +466,13 @@ const EditAssessmentSectionScreen = () => {
                       value={formData.numberOfQuestions}
                       onChange={handleChange}
                       placeholder="10"
-                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                      className="h-10 w-full min-w-0 rounded-lg border border-slate-200 bg-white px-2.5 text-sm font-medium text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                     />
                   </div>
-
-                  <div>
-                    <label
-                      htmlFor="totalMarks"
-                      className="mb-2 block text-sm font-semibold text-slate-700"
-                    >
+                  <div className="col-span-2 min-w-0 sm:col-span-1">
+                    <label htmlFor="totalMarks" className="mb-1 block text-[11px] font-semibold text-slate-700">
                       Total Marks
                     </label>
-
                     <input
                       id="totalMarks"
                       name="totalMarks"
@@ -559,66 +482,51 @@ const EditAssessmentSectionScreen = () => {
                       value={formData.totalMarks}
                       onChange={handleChange}
                       placeholder="10"
-                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                      className="h-10 w-full min-w-0 rounded-lg border border-slate-200 bg-white px-2.5 text-sm font-medium text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                     />
                   </div>
                 </div>
-
-                <div className="mt-4 flex items-center justify-between rounded-xl bg-white px-4 py-3 shadow-sm">
-                  <span className="text-sm text-slate-500">
-                    Calculated total
-                  </span>
-
-                  <span className="text-lg font-bold text-indigo-600">
-                    {calculatedMarks} marks
-                  </span>
+                <div className="mt-2 flex items-center justify-between gap-2 rounded-lg bg-white px-3 py-2">
+                  <span className="text-[11px] text-slate-500">Calculated total</span>
+                  <span className="text-sm font-bold tabular-nums text-indigo-600">{calculatedMarks} marks</span>
                 </div>
               </div>
 
               <div>
-                <label
-                  htmlFor="instructions"
-                  className="mb-2 block text-sm font-semibold text-slate-700"
-                >
-                  Instructions
-                  <span className="ml-2 font-normal text-slate-400">
-                    Optional
-                  </span>
+                <label htmlFor="instructions" className="mb-1 block text-xs font-semibold text-slate-700">
+                  Instructions <span className="font-normal text-slate-400">(Optional)</span>
                 </label>
-
                 <textarea
                   id="instructions"
                   name="instructions"
-                  rows="5"
+                  rows="3"
                   value={formData.instructions}
                   onChange={handleChange}
                   placeholder="Enter instructions that students should follow for this section..."
-                  className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                  className="w-full min-w-0 resize-y rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100"
                 />
               </div>
             </div>
 
-            <div className="flex flex-col-reverse gap-3 border-t border-slate-100 bg-slate-50/70 px-6 py-5 sm:flex-row sm:justify-end sm:px-8">
+            {/* Compact sticky actions remain reachable on small screens */}
+            <div className="sticky bottom-0 z-10 flex gap-2 border-t border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur sm:justify-end sm:px-4">
               <button
                 type="button"
-                onClick={() =>
-                  navigate(`/assessment-sections/${id}`)
-                }
+                onClick={() => navigate(`/assessment-sections/${id}`)}
                 disabled={isUpdating}
-                className="rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+                className="min-h-10 flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 sm:flex-none sm:px-5"
               >
                 Cancel
               </button>
-
               <button
                 type="submit"
                 disabled={isUpdating}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-200 transition hover:from-indigo-700 hover:to-violet-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none sm:px-5"
               >
                 {isUpdating ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    Saving Changes...
+                    Saving...
                   </>
                 ) : (
                   <>
@@ -628,7 +536,7 @@ const EditAssessmentSectionScreen = () => {
                 )}
               </button>
             </div>
-          </div>
+          </section>
         </form>
       </div>
     </div>

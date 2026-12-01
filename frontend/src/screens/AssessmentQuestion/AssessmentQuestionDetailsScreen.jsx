@@ -106,12 +106,12 @@ const AssessmentQuestionDetailsScreen = () => {
 
  
 return (
-  <div className="min-h-screen bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 px-2 py-3 sm:px-4">
+  <div className="min-h-screen bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 px-2 py-2 sm:px-3 sm:py-3">
     <div className="mx-auto w-full max-w-7xl">
-      <div className="overflow-hidden rounded-2xl border border-white/20 bg-white/10 shadow-xl backdrop-blur-xl">
+      <div className="min-w-0 overflow-hidden rounded-xl border border-white/20 bg-white/10 shadow-xl backdrop-blur-xl">
 
         {/* Compact Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-3 py-3 sm:px-4">
+        <div className="flex min-w-0 flex-col items-stretch gap-2 border-b border-white/10 px-3 py-2 sm:flex-row sm:items-center sm:justify-between sm:px-4">
           <div className="min-w-0">
             <button
               type="button"
@@ -121,11 +121,11 @@ return (
               ← Back to Assessment Questions
             </button>
 
-            <h1 className="text-lg font-bold text-white sm:text-xl">
+            <h1 className="text-base font-bold text-white sm:text-lg">
               Assessment Question Details
             </h1>
 
-            <p className="text-xs text-white/60">
+            <p className="break-words text-xs text-white/60">
               Question #{assessmentQuestion.order} · {assessmentName}
             </p>
           </div>
@@ -133,16 +133,16 @@ return (
           <button
             type="button"
             onClick={() => navigate(`/assessment-questions/${id}/edit`)}
-            className="rounded-lg bg-gradient-to-r from-cyan-500 to-blue-700 px-4 py-2 text-sm font-semibold text-white shadow hover:opacity-90"
+            className="w-full rounded-lg bg-gradient-to-r from-cyan-500 to-blue-700 px-4 py-2 text-sm font-semibold text-white shadow hover:opacity-90 sm:w-auto"
           >
             Edit Question
           </button>
         </div>
 
-        <div className="space-y-3 p-3">
+        <div className="min-w-0 space-y-2 p-2 sm:p-3">
 
           {/* Summary Horizontal Bar */}
-          <div className="grid grid-cols-2 gap-2 rounded-xl border border-white/10 bg-white/5 p-3 sm:grid-cols-4">
+          <div className="grid min-w-0 grid-cols-2 gap-2 rounded-xl border border-white/10 bg-white/5 p-2 sm:grid-cols-4 sm:p-3">
 
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-wide text-cyan-200">
@@ -182,18 +182,18 @@ return (
           </div>
 
           {/* Assessment Information - Horizontal */}
-          <div className="rounded-xl border border-white/10 bg-white/5 p-3">
-            <h2 className="mb-2 text-sm font-bold text-white">
+          <div className="min-w-0 rounded-xl border border-white/10 bg-white/5 p-2 sm:p-3">
+            <h2 className="mb-1.5 text-sm font-bold text-white">
               Assessment Information
             </h2>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-2 lg:grid-cols-4">
 
               <div className="min-w-0">
                 <p className="text-[10px] uppercase text-white/50">
                   Assessment
                 </p>
-                <p className="truncate text-sm font-semibold text-white">
+                <p className="break-words text-sm font-semibold text-white">
                   {assessmentName}
                 </p>
               </div>
@@ -202,7 +202,7 @@ return (
                 <p className="text-[10px] uppercase text-white/50">
                   Section
                 </p>
-                <p className="truncate text-sm font-semibold text-white">
+                <p className="break-words text-sm font-semibold text-white">
                   {sectionName}
                 </p>
               </div>
@@ -211,7 +211,7 @@ return (
                 <p className="text-[10px] uppercase text-white/50">
                   Question Group
                 </p>
-                <p className="truncate text-sm font-semibold text-white">
+                <p className="break-words text-sm font-semibold text-white">
                   {questionGroupName}
                 </p>
               </div>
@@ -220,7 +220,7 @@ return (
                 <p className="text-[10px] uppercase text-white/50">
                   Choice Group
                 </p>
-                <p className="truncate text-sm font-semibold text-white">
+                <p className="break-words text-sm font-semibold text-white">
                   {choiceGroupName}
                 </p>
               </div>
@@ -228,7 +228,7 @@ return (
           </div>
 
           {/* Question Preview */}
-          <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+          <div className="min-w-0 rounded-xl border border-white/10 bg-white/5 p-2 sm:p-3">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-bold text-white">
                 Question Preview
@@ -246,7 +246,7 @@ return (
             </div>
 
             {assessmentQuestion.question ? (
-              <div className="rounded-lg bg-white p-3 sm:p-4">
+              <div className="min-w-0 overflow-x-auto rounded-lg bg-white p-2 sm:p-3">
                 <TeacherQuestionPreview
                   question={assessmentQuestion.question}
                 />
@@ -264,7 +264,7 @@ return (
                   Correct Answer:{" "}
                 </span>
 
-                <span className="text-sm font-medium text-white">
+                <span className="break-words text-sm font-medium text-white">
                   {typeof assessmentQuestion.question.correctAnswer === "string"
                     ? assessmentQuestion.question.correctAnswer
                     : JSON.stringify(
@@ -276,25 +276,25 @@ return (
           </div>
 
           {/* Configuration and Marking - Horizontal */}
-          <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+          <div className="grid min-w-0 grid-cols-1 gap-2 sm:gap-3 lg:grid-cols-2">
 
             {/* Editor Configuration */}
-            <div className="rounded-xl border border-white/10 bg-white/5 p-3">
-              <h2 className="mb-2 text-sm font-bold text-white">
+            <div className="min-w-0 rounded-xl border border-white/10 bg-white/5 p-2 sm:p-3">
+              <h2 className="mb-1.5 text-sm font-bold text-white">
                 Editor Configuration
               </h2>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid min-w-0 grid-cols-2 gap-2">
                 <div>
                   <p className="text-[10px] text-white/50">Configuration</p>
-                  <p className="text-sm font-medium text-white">
+                  <p className="break-words text-sm font-medium text-white">
                     {assessmentQuestion.question?.answerEditorConfiguration?.name || "Not configured"}
                   </p>
                 </div>
 
                 <div>
                   <p className="text-[10px] text-white/50">Configuration Code</p>
-                  <p className="text-sm font-medium text-white">
+                  <p className="break-words text-sm font-medium text-white">
                     {assessmentQuestion.question?.answerEditorConfiguration?.code || "—"}
                   </p>
                 </div>
@@ -302,12 +302,12 @@ return (
             </div>
 
             {/* Marking and Record Details */}
-            <div className="rounded-xl border border-white/10 bg-white/5 p-3">
-              <h2 className="mb-2 text-sm font-bold text-white">
+            <div className="min-w-0 rounded-xl border border-white/10 bg-white/5 p-2 sm:p-3">
+              <h2 className="mb-1.5 text-sm font-bold text-white">
                 Marking & Record Details
               </h2>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid min-w-0 grid-cols-2 gap-2">
                 <div>
                   <p className="text-[10px] text-white/50">Positive Marks</p>
                   <p className="text-sm font-semibold text-emerald-300">
@@ -324,14 +324,14 @@ return (
 
                 <div>
                   <p className="text-[10px] text-white/50">Created</p>
-                  <p className="text-xs text-white/80">
+                  <p className="break-words text-xs text-white/80">
                     {formatDate(assessmentQuestion.createdAt)}
                   </p>
                 </div>
 
                 <div>
                   <p className="text-[10px] text-white/50">Last Updated</p>
-                  <p className="text-xs text-white/80">
+                  <p className="break-words text-xs text-white/80">
                     {formatDate(assessmentQuestion.updatedAt)}
                   </p>
                 </div>
@@ -340,11 +340,11 @@ return (
           </div>
 
           {/* Footer */}
-          <div className="flex justify-end gap-2 border-t border-white/10 pt-3">
+          <div className="flex flex-col-reverse gap-2 border-t border-white/10 pt-2 sm:flex-row sm:justify-end sm:pt-3">
             <button
               type="button"
               onClick={() => navigate("/assessment-questions")}
-              className="rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/20"
+              className="w-full rounded-lg border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/20 sm:w-auto"
             >
               Back
             </button>
@@ -352,7 +352,7 @@ return (
             <button
               type="button"
               onClick={() => navigate(`/assessment-questions/${id}/edit`)}
-              className="rounded-lg bg-gradient-to-r from-cyan-500 to-blue-700 px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
+              className="w-full rounded-lg bg-gradient-to-r from-cyan-500 to-blue-700 px-4 py-2.5 text-xs font-semibold text-white hover:opacity-90 sm:w-auto"
             >
               Edit Question
             </button>

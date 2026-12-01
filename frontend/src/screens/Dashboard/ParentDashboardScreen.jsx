@@ -171,7 +171,7 @@ const MetricCard = ({
   };
 
   return (
-    <div className="min-w-0 rounded-xl border border-gray-200 bg-white p-3 shadow-sm">
+    <div className="min-w-0 rounded-xl border border-gray-200 bg-white p-2.5 shadow-sm sm:p-3">
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-medium text-gray-500">
           {title}
@@ -187,7 +187,7 @@ const MetricCard = ({
       </div>
 
       <div className="mt-2">
-        <h3 className="text-xl font-bold text-gray-900">
+        <h3 className="text-lg font-bold text-gray-900 sm:text-xl">
           {value}
         </h3>
 
@@ -226,7 +226,7 @@ const ChartCard = ({
   className = "",
 }) => (
   <div
-    className={`min-w-0 rounded-xl border border-gray-200 bg-white p-3 shadow-sm md:p-4 ${className}`}
+    className={`min-w-0 rounded-xl border border-gray-200 bg-white p-2.5 shadow-sm sm:p-3 md:p-4 ${className}`}
   >
     <SectionHeading
       title={title}
@@ -278,7 +278,7 @@ const ParentDashboardLoading = () => (
       ))}
     </div>
 
-    <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
       <LoadingCard />
       <LoadingCard />
     </div>
@@ -615,15 +615,15 @@ const ParentDashboardScreen = () => {
   // ================================================
 
   return (
-    <div className="min-h-screen space-y-4 bg-gray-50 p-3 md:p-5">
+    <div className="min-h-screen w-full min-w-0 space-y-3 overflow-x-hidden bg-gray-50 p-2 sm:p-3 lg:space-y-4 lg:p-5">
 
       {/* =========================================
           PARENT HEADER AND CHILD SELECTOR
       ========================================= */}
 
-      <div className="rounded-xl bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-600 p-4 text-white shadow-md">
+      <div className="rounded-xl bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-600 p-3 text-white shadow-md sm:p-4">
 
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+        <div className="flex min-w-0 flex-col justify-between gap-3 lg:flex-row lg:items-center">
 
           <div className="min-w-0">
 
@@ -701,7 +701,7 @@ const ParentDashboardScreen = () => {
 
         {/* SELECTED CHILD INFORMATION */}
 
-        <div className="mt-4 border-t border-white/20 pt-3">
+        <div className="mt-3 border-t border-white/20 pt-2 sm:mt-4 sm:pt-3">
 
           <div className="mb-3 flex flex-wrap items-center gap-2">
 
@@ -715,7 +715,7 @@ const ParentDashboardScreen = () => {
 
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-4">
 
             <div>
               <p className="text-xs text-indigo-200">
@@ -783,7 +783,7 @@ const ParentDashboardScreen = () => {
           subtitle={`Assessment activities and performance of ${studentName}`}
         />
 
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
 
           <MetricCard
             title="Assessments"
@@ -863,7 +863,7 @@ const ParentDashboardScreen = () => {
           subtitle="Current assessment schedule and progress"
         />
 
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
 
           <MetricCard
             title="Upcoming"
@@ -906,7 +906,7 @@ const ParentDashboardScreen = () => {
 
       <section>
 
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
 
           {/* SUBJECT PERFORMANCE */}
 
@@ -917,7 +917,7 @@ const ParentDashboardScreen = () => {
 
             {subjectPerformanceData.length ? (
 
-              <ResponsiveContainer width="100%" height={280}>
+              <ResponsiveContainer width="100%" height={220}>
 
                 <BarChart
                   data={subjectPerformanceData}
@@ -945,7 +945,7 @@ const ParentDashboardScreen = () => {
                   <YAxis
                     type="category"
                     dataKey="subjectName"
-                    width={95}
+                    width={76}
                     fontSize={10}
                   />
 
@@ -961,7 +961,7 @@ const ParentDashboardScreen = () => {
                     name="Average Percentage"
                     fill={COLORS.primary}
                     radius={[0, 6, 6, 0]}
-                    barSize={20}
+                    barSize={16}
                   />
 
                 </BarChart>
@@ -985,7 +985,7 @@ const ParentDashboardScreen = () => {
 
             {trendData.length ? (
 
-              <ResponsiveContainer width="100%" height={280}>
+              <ResponsiveContainer width="100%" height={220}>
 
                 <AreaChart
                   data={trendData}
@@ -1072,7 +1072,7 @@ const ParentDashboardScreen = () => {
 
       <section>
 
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
 
           {/* PERFORMANCE DISTRIBUTION */}
 
@@ -1083,7 +1083,7 @@ const ParentDashboardScreen = () => {
 
             {publishedResults > 0 ? (
 
-              <ResponsiveContainer width="100%" height={270}>
+              <ResponsiveContainer width="100%" height={220}>
 
                 <BarChart data={distributionData}>
 
@@ -1158,7 +1158,7 @@ const ParentDashboardScreen = () => {
 
                 <div className="relative">
 
-                  <ResponsiveContainer width="100%" height={230}>
+                  <ResponsiveContainer width="100%" height={190}>
 
                     <PieChart>
 
@@ -1168,8 +1168,8 @@ const ParentDashboardScreen = () => {
                         nameKey="name"
                         cx="50%"
                         cy="50%"
-                        innerRadius={55}
-                        outerRadius={82}
+                        innerRadius={45}
+                        outerRadius={68}
                         paddingAngle={4}
                       >
 
@@ -1294,7 +1294,25 @@ const ParentDashboardScreen = () => {
 
           {upcomingAssessments.length ? (
 
-            <div className="overflow-x-auto">
+            <>
+              <div className="space-y-2 md:hidden">
+                {upcomingAssessments.map((assessment) => (
+                  <div key={assessment._id} className="rounded-lg border border-gray-200 bg-gray-50 p-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="min-w-0 break-words text-sm font-semibold text-gray-800">{assessment.title}</p>
+                      <StatusBadge status={assessment.status} getStyle={getAssessmentStatusStyle} />
+                    </div>
+                    <p className="mt-1 text-xs text-gray-600">{assessment.subject?.name || "-"} · {assessment.assessmentType?.replace(/_/g, " ") || "-"}</p>
+                    <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
+                      <div><span className="text-gray-500">Questions</span><p className="font-semibold">{assessment.totalQuestions ?? "-"}</p></div>
+                      <div><span className="text-gray-500">Marks</span><p className="font-semibold">{assessment.totalMarks ?? "-"}</p></div>
+                      <div><span className="text-gray-500">Starts</span><p className="font-medium">{formatDateTime(assessment.startDate)}</p></div>
+                      <div><span className="text-gray-500">Ends</span><p className="font-medium">{formatDateTime(assessment.endDate)}</p></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            <div className="hidden overflow-x-auto md:block">
 
               <table className="w-full text-left text-xs">
 
@@ -1387,6 +1405,7 @@ const ParentDashboardScreen = () => {
               </table>
 
             </div>
+            </>
 
           ) : (
 
@@ -1411,7 +1430,7 @@ const ParentDashboardScreen = () => {
 
           {activeAssessments.length ? (
 
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
 
               {activeAssessments.map((assessment) => {
 
@@ -1535,7 +1554,22 @@ const ParentDashboardScreen = () => {
 
           {recentAttempts.length ? (
 
-            <div className="overflow-x-auto">
+            <>
+              <div className="space-y-2 md:hidden">
+                {recentAttempts.map((attempt) => (
+                  <div key={attempt._id} className="rounded-lg border border-gray-200 bg-gray-50 p-3">
+                    <p className="break-words text-sm font-semibold text-gray-800">{attempt.assessment?.title || "Assessment"}</p>
+                    <p className="mt-1 text-xs text-gray-600">{attempt.assessment?.subject?.name || "-"}</p>
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span>Attempt: <strong>{attempt.attemptNumber ?? "-"}</strong></span>
+                      <span>Answered: <strong>{attempt.attemptedQuestions ?? 0} / {attempt.totalQuestions ?? 0}</strong></span>
+                      <StatusBadge status={attempt.status} getStyle={getAttemptStatusStyle} />
+                    </div>
+                    <p className="mt-2 text-xs text-gray-500">Submitted: {formatDateTime(attempt.submittedAt)}</p>
+                  </div>
+                ))}
+              </div>
+            <div className="hidden overflow-x-auto md:block">
 
               <table className="w-full text-left text-xs">
 
@@ -1620,6 +1654,7 @@ const ParentDashboardScreen = () => {
               </table>
 
             </div>
+            </>
 
           ) : (
 
@@ -1644,7 +1679,24 @@ const ParentDashboardScreen = () => {
 
           {recentResults.length ? (
 
-            <div className="overflow-x-auto">
+            <>
+              <div className="space-y-2 md:hidden">
+                {recentResults.map((result) => (
+                  <div key={result._id} className="rounded-lg border border-gray-200 bg-gray-50 p-3">
+                    <p className="break-words text-sm font-semibold text-gray-800">{result.assessment?.title || "Assessment"}</p>
+                    <p className="mt-1 text-xs text-gray-600">{result.assessment?.subject?.name || "-"} · {result.assessment?.assessmentType?.replace(/_/g, " ") || ""}</p>
+                    <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
+                      <div><span className="text-gray-500">Marks</span><p className="font-semibold">{result.obtainedMarks ?? 0} / {result.totalMarks ?? 0}</p></div>
+                      <div><span className="text-gray-500">Percentage</span><p className={`font-bold ${getPercentageColor(Number(result.percentage || 0))}`}>{formatPercentage(result.percentage)}</p></div>
+                      <div className="col-span-2"><span className="text-gray-500">Published</span><p>{formatDate(result.publishedAt || result.updatedAt)}</p></div>
+                    </div>
+                    {result.status === "PUBLISHED" && (
+                      <Link to={`/result-details/result/${result._id}`} className="mt-2 inline-flex min-h-9 items-center justify-center rounded-lg bg-green-600 px-3 py-2 text-xs font-semibold text-white hover:bg-green-700">View Result</Link>
+                    )}
+                  </div>
+                ))}
+              </div>
+            <div className="hidden overflow-x-auto md:block">
 
               <table className="w-full text-left text-xs">
 
@@ -1754,6 +1806,7 @@ const ParentDashboardScreen = () => {
               </table>
 
             </div>
+            </>
 
           ) : (
 

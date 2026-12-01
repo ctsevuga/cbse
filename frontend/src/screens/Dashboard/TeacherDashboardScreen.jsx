@@ -107,7 +107,7 @@ const MetricCard = ({
   };
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl p-2.5 shadow-sm min-w-0">
+    <div className="min-w-0 rounded-xl border border-gray-200 bg-white p-2 sm:p-2.5 shadow-sm">
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs text-gray-500 font-medium">
           {title}
@@ -162,7 +162,7 @@ const ChartCard = ({
   className = "",
 }) => (
   <div
-    className={`bg-white border border-gray-200 rounded-xl p-4 shadow-sm min-w-0 ${className}`}
+    className={`min-w-0 rounded-xl border border-gray-200 bg-white p-3 shadow-sm ${className}`}
   >
     <SectionHeading title={title} subtitle={subtitle} />
     {children}
@@ -447,8 +447,8 @@ const TeacherDashboardScreen = () => {
     !assignments.length
   ) {
     return (
-      <div className="min-h-screen bg-gray-50 p-4 md:p-6">
-        <div className="bg-white border border-gray-200 rounded-xl p-8 text-center max-w-2xl mx-auto">
+      <div className="min-h-screen bg-gray-50 p-3 sm:p-4">
+        <div className="mx-auto max-w-2xl rounded-xl border border-gray-200 bg-white p-5 text-center sm:p-6">
           <div className="text-4xl mb-3">📚</div>
 
           <h2 className="text-lg font-bold text-gray-800">
@@ -493,12 +493,12 @@ const TeacherDashboardScreen = () => {
   // ================================================
 
   return (
-    <div className="min-h-screen bg-gray-50 p-3 md:p-4 space-y-3">
+    <div className="min-h-screen w-full min-w-0 overflow-x-hidden bg-gray-50 p-2 sm:p-3 space-y-2.5">
 
       {/* DASHBOARD HEADER */}
 
-      <div className="bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-600 rounded-xl p-4 md:p-5 text-white shadow-md">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div className="min-w-0 rounded-xl bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-600 p-3 sm:p-4 text-white shadow-md">
+        <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="text-indigo-200 text-xs font-medium">
               Academic Performance Analytics
@@ -563,7 +563,7 @@ const TeacherDashboardScreen = () => {
           </div>
         </div>
 
-        <div className="mt-4 pt-3 border-t border-white/20 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="mt-3 grid grid-cols-1 gap-2 border-t border-white/20 pt-3 sm:grid-cols-3">
           <div>
             <p className="text-xs text-indigo-200">
               Assigned Classes
@@ -609,14 +609,14 @@ const TeacherDashboardScreen = () => {
       </div>
 
       {/* COMPACT DASHBOARD CONTENT */}
-      <section className="grid grid-cols-1 xl:grid-cols-12 gap-3">
+      <section className="grid min-w-0 grid-cols-1 gap-2.5 xl:grid-cols-12">
         {/* Teaching assignments: compact horizontal chips */}
-        <div className="xl:col-span-5 bg-white border border-gray-200 rounded-xl p-3 shadow-sm min-w-0">
+        <div className="min-w-0 rounded-xl border border-gray-200 bg-white p-3 shadow-sm xl:col-span-5">
           <SectionHeading
             title="My Teaching Assignments"
             subtitle={`${assignments.length} assigned teaching scope${assignments.length !== 1 ? "s" : ""}`}
           />
-          <div className="flex flex-wrap gap-2 max-h-28 overflow-y-auto pr-1">
+          <div className="flex flex-wrap gap-1.5 pr-1">
             {assignments.map((assignment, index) => (
               <div
                 key={`${assignment.academicYear?._id}-${assignment.class?._id}-${assignment.section?._id}-${index}`}
@@ -644,7 +644,7 @@ const TeacherDashboardScreen = () => {
         </div>
 
         {/* Result lifecycle */}
-        <div className="xl:col-span-7 bg-white border border-gray-200 rounded-xl p-3 shadow-sm min-w-0">
+        <div className="min-w-0 rounded-xl border border-gray-200 bg-white p-3 shadow-sm xl:col-span-7">
           <SectionHeading title="Result Processing" subtitle="Current result lifecycle status" />
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
             {[
@@ -681,7 +681,7 @@ const TeacherDashboardScreen = () => {
       {/* KPI STRIP */}
       <section>
         <SectionHeading title="Performance Overview" subtitle="Key teaching and assessment indicators" />
-        <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-2">
+        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-4 xl:grid-cols-8">
           <MetricCard title="Students" value={totalStudents.toLocaleString("en-IN")} icon="👨‍🎓" color="indigo" />
           <MetricCard title="Assessments" value={totalAssessments.toLocaleString("en-IN")} icon="📝" color="blue" />
           <MetricCard title="Attempts" value={totalAttempts.toLocaleString("en-IN")} icon="📋" color="purple" />
@@ -694,10 +694,10 @@ const TeacherDashboardScreen = () => {
       </section>
 
       {/* CHART ROW 1 */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <ChartCard title="Subject-wise Performance" subtitle="Average published percentage by subject" className="p-3">
+      <section className="grid min-w-0 grid-cols-1 gap-2.5 md:grid-cols-2">
+        <ChartCard title="Subject-wise Performance" subtitle="Average published percentage by subject" className="p-2.5 sm:p-3">
           {subjectPerformanceData.length ? (
-            <ResponsiveContainer width="100%" height={190}>
+            <ResponsiveContainer width="100%" height={160}>
               <BarChart data={subjectPerformanceData} layout="vertical" margin={{ top: 2, right: 20, left: 0, bottom: 2 }}>
                 <CartesianGrid strokeDasharray="3 3" horizontal={false} />
                 <XAxis type="number" domain={[0, 100]} tickFormatter={(v) => `${v}%`} fontSize={9} />
@@ -709,11 +709,11 @@ const TeacherDashboardScreen = () => {
           ) : <EmptyChart message="No published subject results available." />}
         </ChartCard>
 
-        <ChartCard title="Pass / Fail Analysis" subtitle="Published results · pass threshold 33%" className="p-3">
+        <ChartCard title="Pass / Fail Analysis" subtitle="Published results · pass threshold 33%" className="p-2.5 sm:p-3">
           {publishedResults > 0 ? (
-            <div className="grid grid-cols-2 items-center gap-2">
-              <div className="relative">
-                <ResponsiveContainer width="100%" height={190}>
+            <div className="grid min-w-0 grid-cols-1 items-center gap-1 sm:grid-cols-2">
+              <div className="relative min-w-0">
+                <ResponsiveContainer width="100%" height={160}>
                   <PieChart>
                     <Pie data={passFailData} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={48} outerRadius={72} paddingAngle={3}>
                       {passFailData.map((entry, index) => (
@@ -728,7 +728,7 @@ const TeacherDashboardScreen = () => {
                   <span className="text-[10px] text-gray-500">Results</span>
                 </div>
               </div>
-              <div className="space-y-3">
+              <div className="min-w-0 space-y-2">
                 {passFailData.map((item, index) => (
                   <div key={item.name} className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -751,10 +751,10 @@ const TeacherDashboardScreen = () => {
       </section>
 
       {/* CHART ROW 2 */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <ChartCard title="Performance Distribution" subtitle="Published results by percentage range" className="p-3">
+      <section className="grid min-w-0 grid-cols-1 gap-2.5 md:grid-cols-2">
+        <ChartCard title="Performance Distribution" subtitle="Published results by percentage range" className="p-2.5 sm:p-3">
           {publishedResults > 0 ? (
-            <ResponsiveContainer width="100%" height={190}>
+            <ResponsiveContainer width="100%" height={160}>
               <BarChart data={distributionData} margin={{ top: 5, right: 8, left: -18, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="label" fontSize={8} interval={0} />
@@ -774,9 +774,9 @@ const TeacherDashboardScreen = () => {
           </div>
         </ChartCard>
 
-        <ChartCard title="Monthly Performance Trend" subtitle="Average published percentage over time" className="p-3">
+        <ChartCard title="Monthly Performance Trend" subtitle="Average published percentage over time" className="p-2.5 sm:p-3">
           {trendData.length ? (
-            <ResponsiveContainer width="100%" height={190}>
+            <ResponsiveContainer width="100%" height={160}>
               <AreaChart data={trendData} margin={{ top: 5, right: 8, left: -18, bottom: 0 }}>
                 <defs>
                   <linearGradient id="performanceGradient" x1="0" y1="0" x2="0" y2="1">
@@ -796,10 +796,10 @@ const TeacherDashboardScreen = () => {
       </section>
 
       {/* CHART ROW 3 */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <ChartCard title="Section & Subject Performance" subtitle="Average and pass percentage across assigned scopes" className="p-3">
+      <section className="grid min-w-0 grid-cols-1 gap-2.5 md:grid-cols-2">
+        <ChartCard title="Section & Subject Performance" subtitle="Average and pass percentage across assigned scopes" className="p-2.5 sm:p-3">
           {sectionSubjectPerformanceData.length ? (
-            <ResponsiveContainer width="100%" height={220}>
+            <ResponsiveContainer width="100%" height={180}>
               <BarChart
                 data={sectionSubjectPerformanceData.map((item) => ({
                   ...item,
@@ -821,9 +821,9 @@ const TeacherDashboardScreen = () => {
           ) : <EmptyChart message="Section-wise performance will appear after results are published." />}
         </ChartCard>
 
-        <ChartCard title="Assessment-wise Performance" subtitle="Average performance across assessments" className="p-3">
+        <ChartCard title="Assessment-wise Performance" subtitle="Average performance across assessments" className="p-2.5 sm:p-3">
           {assessmentPerformanceData.length ? (
-            <ResponsiveContainer width="100%" height={220}>
+            <ResponsiveContainer width="100%" height={180}>
               <BarChart data={assessmentPerformanceData} margin={{ top: 5, right: 8, left: -18, bottom: 45 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="title" angle={-25} textAnchor="end" interval="preserveStartEnd" height={55} fontSize={8} />
@@ -838,69 +838,89 @@ const TeacherDashboardScreen = () => {
 
       {/* REPORT TABLES: side-by-side on wide screens */}
       <section className="grid grid-cols-1 2xl:grid-cols-2 gap-3">
-        <ChartCard title="Section-wise Performance Report" subtitle="Published-result summary by assigned section and subject" className="p-3">
+        <ChartCard title="Section-wise Performance Report" subtitle="Published-result summary by assigned section and subject" className="p-2.5 sm:p-3">
           {sectionSubjectPerformanceData.length ? (
-            <div className="overflow-x-auto max-h-64 overflow-y-auto">
-              <table className="w-full text-xs text-left whitespace-nowrap">
-                <thead className="sticky top-0 bg-gray-50 text-gray-600">
-                  <tr>
-                    {["Class", "Section", "Subject", "Students", "Average", "Pass %", "Fail %", "Results"].map((heading) => (
-                      <th key={heading} className="px-2 py-2 font-semibold">{heading}</th>
+            <>
+              <div className="space-y-2 md:hidden">
+                {sectionSubjectPerformanceData.map((item, index) => (
+                  <div key={`mobile-section-${item.academicYearId}-${item.classId}-${item.sectionId}-${item.subjectId}-${index}`} className="rounded-lg border border-gray-100 bg-gray-50 p-2.5">
+                    <div className="flex flex-wrap items-start justify-between gap-1">
+                      <p className="min-w-0 text-xs font-semibold text-gray-800">{item.className || "-"} · {item.sectionName || "-"}</p>
+                      <span className={`text-xs font-bold ${getPercentageColor(Number(item.averagePercentage || 0))}`}>{formatPercentage(item.averagePercentage)}</span>
+                    </div>
+                    <p className="mt-0.5 break-words text-xs text-indigo-700">{item.subjectName || "-"}</p>
+                    <div className="mt-2 grid grid-cols-3 gap-2 text-[10px]">
+                      <div><p className="text-gray-500">Students</p><p className="font-semibold text-gray-800">{Number(item.studentCount || 0).toLocaleString("en-IN")}</p></div>
+                      <div><p className="text-gray-500">Pass</p><p className="font-semibold text-emerald-700">{formatPercentage(item.passPercentage)}</p></div>
+                      <div><p className="text-gray-500">Fail / Results</p><p className="font-semibold text-gray-700">{formatPercentage(item.failPercentage)} · {Number(item.totalResults || 0).toLocaleString("en-IN")}</p></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="hidden overflow-x-auto md:block">
+                <table className="w-full text-xs text-left">
+                  <thead className="sticky top-0 bg-gray-50 text-gray-600"><tr>
+                    {["Class", "Section", "Subject", "Students", "Average", "Pass %", "Fail %", "Results"].map((heading) => <th key={heading} className="px-2 py-2 font-semibold">{heading}</th>)}
+                  </tr></thead>
+                  <tbody>
+                    {sectionSubjectPerformanceData.map((item, index) => (
+                      <tr key={`${item.academicYearId}-${item.classId}-${item.sectionId}-${item.subjectId}-${index}`} className="border-b border-gray-100 hover:bg-gray-50">
+                        <td className="px-2 py-2">{item.className || "-"}</td><td className="px-2 py-2">{item.sectionName || "-"}</td><td className="px-2 py-2 font-medium">{item.subjectName || "-"}</td><td className="px-2 py-2 text-center">{Number(item.studentCount || 0).toLocaleString("en-IN")}</td>
+                        <td className={`px-2 py-2 text-center font-bold ${getPercentageColor(Number(item.averagePercentage || 0))}`}>{formatPercentage(item.averagePercentage)}</td><td className="px-2 py-2 text-center text-emerald-700">{formatPercentage(item.passPercentage)}</td><td className="px-2 py-2 text-center text-red-600">{formatPercentage(item.failPercentage)}</td><td className="px-2 py-2 text-center">{Number(item.totalResults || 0).toLocaleString("en-IN")}</td>
+                      </tr>
                     ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {sectionSubjectPerformanceData.map((item, index) => (
-                    <tr key={`${item.academicYearId}-${item.classId}-${item.sectionId}-${item.subjectId}-${index}`} className="border-b border-gray-100 hover:bg-gray-50">
-                      <td className="px-2 py-2">{item.className || "-"}</td>
-                      <td className="px-2 py-2">{item.sectionName || "-"}</td>
-                      <td className="px-2 py-2 font-medium">{item.subjectName || "-"}</td>
-                      <td className="px-2 py-2 text-center">{Number(item.studentCount || 0).toLocaleString("en-IN")}</td>
-                      <td className={`px-2 py-2 text-center font-bold ${getPercentageColor(Number(item.averagePercentage || 0))}`}>{formatPercentage(item.averagePercentage)}</td>
-                      <td className="px-2 py-2 text-center text-emerald-700">{formatPercentage(item.passPercentage)}</td>
-                      <td className="px-2 py-2 text-center text-red-600">{formatPercentage(item.failPercentage)}</td>
-                      <td className="px-2 py-2 text-center">{Number(item.totalResults || 0).toLocaleString("en-IN")}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </tbody>
+                </table>
+              </div>
+            </>
           ) : <EmptyChart message="No section-wise report is available yet." />}
         </ChartCard>
 
-        <ChartCard title="Recent Published Results" subtitle="Latest student results for your assigned subjects" className="p-3">
+        <ChartCard title="Recent Published Results" subtitle="Latest student results for your assigned subjects" className="p-2.5 sm:p-3">
           {recentResults.length ? (
-            <div className="overflow-x-auto max-h-64 overflow-y-auto">
-              <table className="w-full text-xs text-left whitespace-nowrap">
-                <thead className="sticky top-0 bg-gray-50 text-gray-600">
-                  <tr>
-                    {["Student", "Class", "Section", "Assessment", "Subject", "Marks", "Percentage", "Published"].map((heading) => (
-                      <th key={heading} className="px-2 py-2 font-semibold">{heading}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {recentResults.map((result) => {
-                    const percentage = Number(result.percentage || 0);
-                    return (
-                      <tr key={result._id} className="border-b border-gray-100 hover:bg-gray-50">
-                        <td className="px-2 py-2">
-                          <p className="font-semibold text-gray-800">{result.student?.user?.name || "Unknown Student"}</p>
+            <>
+              <div className="space-y-2 md:hidden">
+                {recentResults.map((result) => {
+                  const percentage = Number(result.percentage || 0);
+                  return (
+                    <div key={result._id} className="rounded-lg border border-gray-100 bg-gray-50 p-2.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="break-words text-xs font-semibold text-gray-800">{result.student?.user?.name || "Unknown Student"}</p>
                           <p className="text-[10px] text-gray-500">{result.student?.admissionNumber || "-"}</p>
-                        </td>
-                        <td className="px-2 py-2">{result.assessment?.class?.name || "-"}</td>
-                        <td className="px-2 py-2">{result.assessment?.section?.name || "-"}</td>
-                        <td className="px-2 py-2 max-w-36 truncate">{result.assessment?.title || "-"}</td>
-                        <td className="px-2 py-2">{result.assessment?.subject?.name || "-"}</td>
-                        <td className="px-2 py-2 text-center">{result.obtainedMarks ?? 0}/{result.totalMarks ?? 0}</td>
-                        <td className={`px-2 py-2 text-center font-bold ${getPercentageColor(percentage)}`}>{formatPercentage(percentage)}</td>
-                        <td className="px-2 py-2">{formatDate(result.publishedAt || result.updatedAt)}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+                        </div>
+                        <p className={`shrink-0 text-xs font-bold ${getPercentageColor(percentage)}`}>{formatPercentage(percentage)}</p>
+                      </div>
+                      <p className="mt-1 break-words text-xs text-indigo-700">{result.assessment?.title || "-"}</p>
+                      <p className="text-[10px] text-gray-600">{result.assessment?.class?.name || "-"} · {result.assessment?.section?.name || "-"} · {result.assessment?.subject?.name || "-"}</p>
+                      <div className="mt-2 flex flex-wrap justify-between gap-1 border-t border-gray-200 pt-1.5 text-[10px] text-gray-600">
+                        <span>Marks: {result.obtainedMarks ?? 0}/{result.totalMarks ?? 0}</span>
+                        <span>Published: {formatDate(result.publishedAt || result.updatedAt)}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="hidden overflow-x-auto md:block">
+                <table className="w-full text-xs text-left">
+                  <thead className="sticky top-0 bg-gray-50 text-gray-600"><tr>
+                    {["Student", "Class", "Section", "Assessment", "Subject", "Marks", "Percentage", "Published"].map((heading) => <th key={heading} className="px-2 py-2 font-semibold">{heading}</th>)}
+                  </tr></thead>
+                  <tbody>
+                    {recentResults.map((result) => {
+                      const percentage = Number(result.percentage || 0);
+                      return (
+                        <tr key={result._id} className="border-b border-gray-100 hover:bg-gray-50">
+                          <td className="px-2 py-2"><p className="font-semibold text-gray-800">{result.student?.user?.name || "Unknown Student"}</p><p className="text-[10px] text-gray-500">{result.student?.admissionNumber || "-"}</p></td>
+                          <td className="px-2 py-2">{result.assessment?.class?.name || "-"}</td><td className="px-2 py-2">{result.assessment?.section?.name || "-"}</td><td className="max-w-36 truncate px-2 py-2">{result.assessment?.title || "-"}</td><td className="px-2 py-2">{result.assessment?.subject?.name || "-"}</td>
+                          <td className="px-2 py-2 text-center">{result.obtainedMarks ?? 0}/{result.totalMarks ?? 0}</td><td className={`px-2 py-2 text-center font-bold ${getPercentageColor(percentage)}`}>{formatPercentage(percentage)}</td><td className="px-2 py-2">{formatDate(result.publishedAt || result.updatedAt)}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </>
           ) : <EmptyChart message="No published results available." />}
         </ChartCard>
       </section>

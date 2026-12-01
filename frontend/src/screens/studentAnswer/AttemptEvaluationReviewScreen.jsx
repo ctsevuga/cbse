@@ -399,41 +399,41 @@ const AttemptEvaluationReviewScreen = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 px-4 py-6 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-6 rounded-3xl border border-white/50 bg-white/90 p-5 shadow-xl backdrop-blur-lg sm:p-7">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 px-2 py-3 sm:px-4 sm:py-4 lg:px-6">
+      <div className="mx-auto w-full max-w-7xl min-w-0">
+        <div className="mb-3 rounded-2xl border border-white/50 bg-white/90 p-3 shadow-lg backdrop-blur-lg sm:mb-4 sm:p-4">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <button
                 type="button"
                 onClick={() => navigate(-1)}
-                className="mb-4 inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
+                className="mb-2 inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Back
               </button>
 
-              <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-indigo-100 px-4 py-1.5 text-sm font-semibold text-indigo-700">
+              <div className="mb-1 inline-flex items-center gap-2 rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-700">
                 <ClipboardCheck className="h-4 w-4" />
                 Evaluation Review
               </div>
 
-              <h1 className="text-2xl font-bold text-gray-800 sm:text-3xl">
+              <h1 className="text-xl font-bold text-gray-800 sm:text-2xl">
                 Review and Correct Marks
               </h1>
 
-              <p className="mt-2 flex items-center gap-2 text-sm text-gray-500">
+              <p className="mt-1 flex items-center gap-2 text-sm text-gray-500">
                 <UserRound className="h-4 w-4" />
                 {studentName}
               </p>
 
-              <p className="mt-1 break-all text-xs text-gray-400">
+              <p className="mt-1 break-all text-[11px] text-gray-400">
                 Attempt ID: {attemptId}
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:min-w-[340px]">
-              <div className="rounded-2xl bg-indigo-50 p-4">
+            <div className="grid grid-cols-2 gap-2 sm:min-w-[280px]">
+              <div className="rounded-xl bg-indigo-50 p-3">
                 <p className="text-xs font-semibold text-indigo-600">
                   Questions Evaluated
                 </p>
@@ -442,7 +442,7 @@ const AttemptEvaluationReviewScreen = () => {
                 </p>
               </div>
 
-              <div className="rounded-2xl bg-emerald-50 p-4">
+              <div className="rounded-xl bg-emerald-50 p-3">
                 <p className="text-xs font-semibold text-emerald-600">
                   Revised Total
                 </p>
@@ -456,7 +456,7 @@ const AttemptEvaluationReviewScreen = () => {
             </div>
           </div>
 
-          <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:flex-row sm:items-start">
+          <div className="mt-3 flex flex-col gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 sm:flex-row sm:items-start">
             <ShieldCheck className="h-5 w-5 shrink-0 text-amber-600" />
             <div className="flex-1">
               <p className="text-sm font-bold text-amber-800">
@@ -473,7 +473,7 @@ const AttemptEvaluationReviewScreen = () => {
           </div>
         </div>
 
-        <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-white/50 bg-white p-4 shadow-md sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-3 flex flex-col gap-2 rounded-xl border border-white/50 bg-white p-3 shadow-md sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="font-bold text-gray-800">
               Question-wise Evaluation
@@ -495,7 +495,7 @@ const AttemptEvaluationReviewScreen = () => {
               isUpdatingEvaluation ||
               !evaluations.length
             }
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {savingAll || isRevisingAttempt ? (
               <>
@@ -512,7 +512,7 @@ const AttemptEvaluationReviewScreen = () => {
         </div>
 
         {!evaluations.length ? (
-          <div className="rounded-2xl border border-white/50 bg-white p-10 text-center shadow-lg">
+          <div className="rounded-xl border border-white/50 bg-white p-6 text-center shadow-lg">
             <ClipboardCheck className="mx-auto h-12 w-12 text-gray-300" />
             <h2 className="mt-4 text-lg font-bold text-gray-700">
               No answer evaluations found
@@ -522,7 +522,7 @@ const AttemptEvaluationReviewScreen = () => {
             </p>
           </div>
         ) : (
-          <div className="space-y-5">
+          <div className="space-y-3">
             {evaluations.map((evaluation, index) => {
               const evaluationId = getId(evaluation);
               const edit = edits[evaluationId] || {
@@ -541,9 +541,9 @@ const AttemptEvaluationReviewScreen = () => {
               return (
                 <article
                   key={evaluationId || index}
-                  className="overflow-hidden rounded-2xl border border-white/60 bg-white shadow-lg"
+                  className="min-w-0 overflow-hidden rounded-xl border border-white/60 bg-white shadow-md"
                 >
-                  <div className="flex flex-col gap-3 border-b border-gray-100 bg-gradient-to-r from-slate-50 to-indigo-50 p-5 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="flex flex-col gap-3 border-b border-gray-100 bg-gradient-to-r from-slate-50 to-indigo-50 p-3 sm:flex-row sm:items-start sm:justify-between">
                     <div className="flex gap-3">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow">
                         {index + 1}
@@ -564,7 +564,7 @@ const AttemptEvaluationReviewScreen = () => {
                           )}
                         </div>
 
-                        <h3 className="text-base font-bold leading-relaxed text-gray-800">
+                        <h3 className="min-w-0 break-words text-sm font-bold leading-relaxed text-gray-800 sm:text-base">
                           {questionText}
                         </h3>
                       </div>
@@ -576,8 +576,8 @@ const AttemptEvaluationReviewScreen = () => {
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-5 p-5 lg:grid-cols-12">
-                    <div className="lg:col-span-5">
+                  <div className="grid grid-cols-1 gap-3 p-3 sm:p-4 lg:grid-cols-12">
+                    <div className="min-w-0 lg:col-span-5">
                       <label className="mb-2 block text-sm font-bold text-gray-700">
                         Marks Awarded
                       </label>
@@ -597,7 +597,7 @@ const AttemptEvaluationReviewScreen = () => {
                               event.target.value,
                             )
                           }
-                          className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-lg font-bold text-gray-800 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 disabled:bg-gray-100"
+                          className="w-full min-w-0 rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-base font-bold text-gray-800 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 disabled:bg-gray-100"
                         />
 
                         <span className="shrink-0 text-sm font-medium text-gray-500">
@@ -622,7 +622,7 @@ const AttemptEvaluationReviewScreen = () => {
                           isUpdatingEvaluation ||
                           isSavingThis
                         }
-                        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-3 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {isSavingThis ? (
                           <>
@@ -637,18 +637,18 @@ const AttemptEvaluationReviewScreen = () => {
                         )}
                       </button>
 
-                      <p className="mt-2 text-xs leading-relaxed text-gray-500">
+                      <p className="mt-1 text-xs leading-snug text-gray-500">
                         Saves this answer evaluation only. Use Save All Revisions to synchronize the final result totals.
                       </p>
                     </div>
 
-                    <div className="lg:col-span-7">
+                    <div className="min-w-0 lg:col-span-7">
                       <label className="mb-2 block text-sm font-bold text-gray-700">
                         Teacher Feedback
                       </label>
 
                       <textarea
-                        rows={5}
+                        rows={3}
                         value={edit.feedback}
                         disabled={published || savingAll}
                         onChange={(event) =>
@@ -659,7 +659,7 @@ const AttemptEvaluationReviewScreen = () => {
                           )
                         }
                         placeholder="Enter feedback for the student..."
-                        className="w-full resize-y rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm leading-relaxed text-gray-700 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 disabled:bg-gray-100"
+                        className="w-full min-h-[88px] resize-y rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm leading-relaxed text-gray-700 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 disabled:bg-gray-100"
                       />
                     </div>
                   </div>
@@ -670,7 +670,7 @@ const AttemptEvaluationReviewScreen = () => {
         )}
 
         {evaluations.length > 0 && (
-          <div className="sticky bottom-3 mt-6 rounded-2xl border border-white/60 bg-white/95 p-4 shadow-2xl backdrop-blur-lg sm:p-5">
+          <div className="sticky bottom-2 mt-3 rounded-xl border border-white/60 bg-white/95 p-3 shadow-xl backdrop-blur-lg sm:p-4">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-sm font-bold text-gray-800">
@@ -693,7 +693,7 @@ const AttemptEvaluationReviewScreen = () => {
                   isUpdatingEvaluation ||
                   !evaluations.length
                 }
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {savingAll || isRevisingAttempt ? (
                   <>

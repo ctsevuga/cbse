@@ -153,11 +153,11 @@ const TeacherAssessmentResultsPage = ({
       {/* Header */}
 
       <header>
-        <h1 className="text-xl font-bold tracking-tight text-gray-900 sm:text-2xl">
+        <h1 className="text-lg font-bold tracking-tight text-gray-900 sm:text-xl">
           Assessment Results
         </h1>
 
-        <p className="mt-1 text-sm text-gray-500">
+        <p className="mt-0.5 text-xs text-gray-500 sm:text-sm">
           Select an assessment to view the results
           of your students.
         </p>
@@ -165,11 +165,11 @@ const TeacherAssessmentResultsPage = ({
 
       {/* Assessment Dropdown */}
 
-      <section className="rounded-xl border bg-white p-4 shadow-sm">
+      <section className="rounded-xl border bg-white p-3 shadow-sm sm:p-4">
 
         <label
           htmlFor="assessment"
-          className="mb-2 block text-sm font-semibold text-gray-700"
+          className="mb-1.5 block text-xs font-semibold text-gray-700 sm:text-sm"
         >
           Select Assessment
         </label>
@@ -178,7 +178,7 @@ const TeacherAssessmentResultsPage = ({
           id="assessment"
           value={selectedAssessmentId}
           onChange={handleAssessmentChange}
-          className="w-full max-w-xl rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+          className="w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:max-w-2xl"
         >
           <option value="">
             -- Select Assessment --
@@ -229,18 +229,18 @@ const TeacherAssessmentResultsPage = ({
           onAction={refetch}
         />
       ) : (
-        <section className="overflow-hidden rounded-xl border bg-white shadow-sm">
+        <section className="min-w-0 overflow-hidden rounded-xl border bg-white shadow-sm">
 
           {/* Results Header */}
 
-          <div className="flex flex-col gap-2 border-b px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="flex flex-col gap-2 border-b px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
 
             <div>
-              <h2 className="text-base font-semibold text-gray-900">
+              <h2 className="text-sm font-semibold text-gray-900">
                 Student Results
               </h2>
 
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-0.5 text-[11px] text-gray-500">
                 {totalItems} result record(s) found
               </p>
             </div>
@@ -299,13 +299,13 @@ const PageShell = ({
 }) => (
   <main
     className={[
-      "min-h-screen bg-gray-50",
+      "min-h-screen min-w-0 overflow-x-hidden bg-gray-50",
       className,
     ]
       .filter(Boolean)
       .join(" ")}
   >
-    <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-7xl min-w-0 space-y-3 px-3 py-3 sm:space-y-4 sm:px-5 sm:py-4 lg:px-6">
       {children}
     </div>
   </main>
@@ -319,119 +319,69 @@ const AssessmentResultTable = ({
   results,
   onView,
 }) => (
-  <div className="overflow-x-auto">
+  <div className="grid min-w-0 grid-cols-1 gap-2 p-3 sm:grid-cols-2 lg:grid-cols-3">
+    {results.map((result, index) => {
+      const studentUser = result.student?.user || result.user;
+      const resultId = getId(result);
 
-    <table className="min-w-full divide-y divide-gray-200">
+      return (
+        <article
+          key={resultId || index}
+          className="min-w-0 rounded-lg border border-gray-200 bg-white p-3 shadow-sm transition hover:border-blue-200 hover:shadow"
+        >
+          <div className="flex min-w-0 items-start justify-between gap-2">
+            <div className="min-w-0 flex-1">
+              <h3 className="break-words text-sm font-semibold text-gray-900">
+                {getDisplayName(studentUser)}
+              </h3>
+              {result.student?.admissionNumber && (
+                <p className="mt-0.5 break-words text-xs text-gray-500">
+                  Admission No: {result.student.admissionNumber}
+                </p>
+              )}
+            </div>
+            <ResultStatusBadge status={result.status} />
+          </div>
 
-      <thead className="bg-gray-50">
-        <tr>
-          <TableHeader>Student</TableHeader>
-          <TableHeader>Obtained Marks</TableHeader>
-          <TableHeader>Percentage</TableHeader>
-          <TableHeader>Status</TableHeader>
-          <TableHeader>Published Date</TableHeader>
-          <TableHeader align="right">Action</TableHeader>
-        </tr>
-      </thead>
-
-      <tbody className="divide-y divide-gray-100 bg-white">
-
-        {results.map((result, index) => {
-          const studentUser =
-  result.student?.user || result.user;
-
-          const resultId = getId(result);
-
-          return (
-            <tr
-              key={resultId || index}
-              className="transition hover:bg-gray-50"
-            >
-
-              {/* Student */}
-
-              <td className="whitespace-nowrap px-4 py-3">
-  <div className="text-sm font-medium text-gray-800">
-    {getDisplayName(studentUser)}
-  </div>
-
-  {result.student?.admissionNumber && (
-    <div className="mt-0.5 text-xs text-gray-400">
-      Admission No: {result.student.admissionNumber}
-    </div>
-  )}
-</td>
-
-              {/* Obtained Marks */}
-
-              <td className="whitespace-nowrap px-4 py-3 text-sm text-gray-700">
-                <span className="font-semibold">
-                  {formatNumber(result.obtainedMarks)}
-                </span>
-
-                <span className="text-gray-400">
-                  {" / "}
-                  {formatNumber(result.totalMarks)}
-                </span>
-              </td>
-
-              {/* Percentage */}
-
-              <td className="whitespace-nowrap px-4 py-3 text-sm font-medium text-gray-700">
+          <div className="mt-3 grid grid-cols-2 gap-2 rounded-md bg-gray-50 p-2">
+            <div className="min-w-0">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-500">
+                Obtained Marks
+              </p>
+              <p className="mt-0.5 break-words text-sm font-semibold text-gray-800">
+                {formatNumber(result.obtainedMarks)} / {formatNumber(result.totalMarks)}
+              </p>
+            </div>
+            <div className="min-w-0">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-500">
+                Percentage
+              </p>
+              <p className="mt-0.5 text-sm font-semibold text-gray-800">
                 {formatNumber(result.percentage)}%
-              </td>
-
-              {/* Status */}
-
-              <td className="whitespace-nowrap px-4 py-3">
-                <ResultStatusBadge status={result.status} />
-              </td>
-
-              {/* Published Date */}
-
-              <td className="whitespace-nowrap px-4 py-3 text-xs text-gray-500">
+              </p>
+            </div>
+            <div className="col-span-2 min-w-0 border-t border-gray-200 pt-2">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-500">
+                Published Date
+              </p>
+              <p className="mt-0.5 break-words text-xs text-gray-600">
                 {formatDate(result.publishedAt)}
-              </td>
+              </p>
+            </div>
+          </div>
 
-              {/* View Action */}
-
-              <td className="whitespace-nowrap px-4 py-3 text-right">
-
-                <button
-                  type="button"
-                  disabled={!resultId}
-                  onClick={() => onView(resultId)}
-                  className="inline-flex items-center rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  View
-                </button>
-
-              </td>
-
-            </tr>
-          );
-        })}
-
-      </tbody>
-
-    </table>
-
+          <button
+            type="button"
+            disabled={!resultId}
+            onClick={() => onView(resultId)}
+            className="mt-3 min-h-9 w-full rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            View Result
+          </button>
+        </article>
+      );
+    })}
   </div>
-);
-
-// ==================================================
-// Table Header
-// ==================================================
-
-const TableHeader = ({
-  children,
-  align = "left",
-}) => (
-  <th
-    className={`whitespace-nowrap px-4 py-3 text-${align} text-xs font-semibold uppercase tracking-wide text-gray-500`}
-  >
-    {children}
-  </th>
 );
 
 // ==================================================

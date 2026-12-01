@@ -180,708 +180,296 @@ const AssessmentSectionListScreen = () => {
     questionTypeFilter;
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-6 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-6 overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-700 p-6 shadow-lg">
-          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-            <div>
-              <div className="mb-2 flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-white backdrop-blur">
-                  <FiFileText
-                    size={22}
-                  />
-                </div>
-
-                <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-indigo-100">
-                  Assessment Management
-                </span>
-              </div>
-
-              <h1 className="text-2xl font-bold text-white sm:text-3xl">
+    <div className="min-h-screen bg-slate-50 px-3 py-3 sm:px-5 sm:py-5">
+      <div className="mx-auto max-w-7xl space-y-3 sm:space-y-4">
+        {/* Compact heading */}
+        <div className="rounded-xl bg-gradient-to-r from-indigo-600 to-violet-700 p-4 text-white shadow-sm sm:flex sm:items-center sm:justify-between sm:gap-4">
+          <div className="flex min-w-0 items-start gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/15">
+              <FiFileText size={19} />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-indigo-100">
+                Assessment Management
+              </p>
+              <h1 className="mt-0.5 text-xl font-bold leading-tight sm:text-2xl">
                 Assessment Sections
               </h1>
-
-              <p className="mt-1 max-w-2xl text-sm text-indigo-100">
-                Manage question sections, marks,
-                question types, and instructions
-                for your assessments.
+              <p className="mt-1 text-xs text-indigo-100">
+                Manage question sections, marks, types and instructions.
               </p>
             </div>
-
-            <button
-              type="button"
-              onClick={() =>
-                navigate(
-                  "/assessment-sections/create",
-                )
-              }
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-indigo-700 shadow-md transition hover:bg-indigo-50 active:scale-[0.98]"
-            >
-              <span className="text-lg">
-                +
-              </span>
-              Add Section
-            </button>
           </div>
+          <button
+            type="button"
+            onClick={() => navigate("/assessment-sections/create")}
+            className="mt-3 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-indigo-700 shadow-sm hover:bg-indigo-50 sm:mt-0 sm:w-auto"
+          >
+            <span className="text-lg leading-none">+</span>
+            Add Section
+          </button>
         </div>
 
-        <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <div className="flex items-center gap-2">
-                <FiFilter
-                  className="text-indigo-600"
-                  size={18}
-                />
-
-                <h2 className="text-base font-bold text-slate-800">
-                  Filter Sections
-                </h2>
-              </div>
-
-              <p className="mt-1 text-xs text-slate-500">
-                Narrow the list by assessment or
-                question type.
-              </p>
+        {/* Filters */}
+        <section className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <FiFilter className="text-indigo-600" size={16} />
+              <h2 className="text-sm font-bold text-slate-800">Filter Sections</h2>
             </div>
-
             {hasFilters && (
               <button
                 type="button"
                 onClick={handleClearFilters}
-                className="text-sm font-medium text-indigo-600 transition hover:text-indigo-800"
+                className="text-xs font-semibold text-indigo-600 hover:text-indigo-800"
               >
                 Clear filters
               </button>
             )}
           </div>
-
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div>
-              <label
-                htmlFor="assessment-filter"
-                className="mb-2 block text-sm font-semibold text-slate-700"
-              >
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div className="min-w-0">
+              <label htmlFor="assessment-filter" className="mb-1 block text-xs font-semibold text-slate-600">
                 Assessment
               </label>
-
               <div className="relative">
-                <FiBookOpen
-                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
-                  size={17}
-                />
-
+                <FiBookOpen className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={15} />
                 <select
                   id="assessment-filter"
                   value={assessmentFilter}
-                  onChange={(e) =>
-                    setAssessmentFilter(
-                      e.target.value,
-                    )
-                  }
-                  disabled={
-                    assessmentsLoading
-                  }
-                  className="w-full appearance-none rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-10 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:opacity-60"
+                  onChange={(e) => setAssessmentFilter(e.target.value)}
+                  disabled={assessmentsLoading}
+                  className="h-10 w-full min-w-0 appearance-none rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-8 text-sm text-slate-700 outline-none focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  <option value="">
-                    All Assessments
-                  </option>
-
-                  {assessments.map(
-                    (assessment) => (
-                      <option
-                        key={
-                          assessment._id
-                        }
-                        value={
-                          assessment._id
-                        }
-                      >
-                        {getAssessmentName(
-                          assessment,
-                        )}
-                      </option>
-                    ),
-                  )}
+                  <option value="">All Assessments</option>
+                  {assessments.map((assessment) => (
+                    <option key={assessment._id} value={assessment._id}>
+                      {getAssessmentName(assessment)}
+                    </option>
+                  ))}
                 </select>
-
-                <FiChevronDown
-                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
-                  size={17}
-                />
+                <FiChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" size={15} />
               </div>
             </div>
-
-            <div>
-              <label
-                htmlFor="question-type-filter"
-                className="mb-2 block text-sm font-semibold text-slate-700"
-              >
+            <div className="min-w-0">
+              <label htmlFor="question-type-filter" className="mb-1 block text-xs font-semibold text-slate-600">
                 Question Type
               </label>
-
               <div className="relative">
-                <FiFileText
-                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
-                  size={17}
-                />
-
+                <FiFileText className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={15} />
                 <select
                   id="question-type-filter"
-                  value={
-                    questionTypeFilter
-                  }
-                  onChange={(e) =>
-                    setQuestionTypeFilter(
-                      e.target.value,
-                    )
-                  }
-                  className="w-full appearance-none rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-10 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                  value={questionTypeFilter}
+                  onChange={(e) => setQuestionTypeFilter(e.target.value)}
+                  className="h-10 w-full min-w-0 appearance-none rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-8 text-sm text-slate-700 outline-none focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100"
                 >
-                  <option value="">
-                    All Question Types
-                  </option>
-
-                  {QUESTION_TYPES.map(
-                    (type) => (
-                      <option
-                        key={type}
-                        value={type}
-                      >
-                        {formatLabel(type)}
-                      </option>
-                    ),
-                  )}
+                  <option value="">All Question Types</option>
+                  {QUESTION_TYPES.map((type) => (
+                    <option key={type} value={type}>{formatLabel(type)}</option>
+                  ))}
                 </select>
-
-                <FiChevronDown
-                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
-                  size={17}
-                />
+                <FiChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" size={15} />
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
         {error && (
-          <div className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-            {error?.data?.message ||
-              "Unable to load assessment sections. Please try again."}
+          <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+            {error?.data?.message || "Unable to load assessment sections. Please try again."}
           </div>
         )}
 
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className="flex flex-col gap-3 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="font-bold text-slate-800">
-                Section List
-              </h2>
-
-              <p className="mt-1 text-xs text-slate-500">
+        {/* One responsive card layout replaces the wide table and duplicate mobile list */}
+        <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+          <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-3 py-3 sm:px-4">
+            <div className="min-w-0">
+              <h2 className="text-sm font-bold text-slate-800">Section List</h2>
+              <p className="mt-0.5 text-xs text-slate-500">
                 {isLoading
                   ? "Loading sections..."
-                  : `${filteredSections.length} section${
-                      filteredSections.length !==
-                      1
-                        ? "s"
-                        : ""
-                    } found`}
+                  : `${filteredSections.length} section${filteredSections.length !== 1 ? "s" : ""} found`}
               </p>
             </div>
-
             <button
               type="button"
               onClick={refetch}
-              disabled={
-                isFetching
-              }
-              className="inline-flex items-center justify-center gap-2 self-start rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 sm:self-auto"
+              disabled={isFetching}
+              className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-50"
             >
-              <FiRefreshCw
-                className={
-                  isFetching
-                    ? "animate-spin"
-                    : ""
-                }
-                size={16}
-              />
+              <FiRefreshCw className={isFetching ? "animate-spin" : ""} size={14} />
               Refresh
             </button>
           </div>
 
           {isLoading ? (
-            <div className="space-y-4 p-5">
-              {[1, 2, 3, 4].map(
-                (item) => (
-                  <div
-                    key={item}
-                    className="animate-pulse rounded-xl border border-slate-100 p-4"
-                  >
-                    <div className="flex gap-4">
-                      <div className="h-12 w-12 rounded-lg bg-slate-200" />
-
-                      <div className="flex-1 space-y-3">
-                        <div className="h-4 w-1/3 rounded bg-slate-200" />
-                        <div className="h-3 w-2/3 rounded bg-slate-200" />
-                        <div className="h-3 w-1/2 rounded bg-slate-200" />
-                      </div>
-                    </div>
-                  </div>
-                ),
-              )}
+            <div className="grid grid-cols-1 gap-2 p-3 sm:grid-cols-2 xl:grid-cols-3">
+              {[1, 2, 3, 4].map((item) => (
+                <div key={item} className="animate-pulse rounded-lg border border-slate-100 p-3">
+                  <div className="h-4 w-2/5 rounded bg-slate-200" />
+                  <div className="mt-3 h-3 w-4/5 rounded bg-slate-200" />
+                  <div className="mt-2 h-3 w-3/5 rounded bg-slate-200" />
+                </div>
+              ))}
             </div>
-          ) : filteredSections.length ===
-            0 ? (
-            <div className="px-6 py-16 text-center">
-              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-500">
-                <FiFileText
-                  size={28}
-                />
+          ) : filteredSections.length === 0 ? (
+            <div className="px-4 py-10 text-center sm:py-12">
+              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-indigo-500">
+                <FiFileText size={23} />
               </div>
-
-              <h3 className="text-lg font-bold text-slate-800">
-                No assessment sections found
-              </h3>
-
-              <p className="mx-auto mt-2 max-w-md text-sm text-slate-500">
+              <h3 className="text-base font-bold text-slate-800">No assessment sections found</h3>
+              <p className="mx-auto mt-1 max-w-md text-xs text-slate-500">
                 {hasFilters
                   ? "Try changing or clearing your filters to see more sections."
                   : "Create your first assessment section to start organizing questions."}
               </p>
-
-              {hasFilters ? (
-                <button
-                  type="button"
-                  onClick={
-                    handleClearFilters
-                  }
-                  className="mt-5 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
-                >
-                  Clear Filters
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() =>
-                    navigate(
-                      "/assessment-sections/create",
-                    )
-                  }
-                  className="mt-5 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
-                >
-                  Create Section
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={hasFilters ? handleClearFilters : () => navigate("/assessment-sections/create")}
+                className="mt-4 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+              >
+                {hasFilters ? "Clear Filters" : "Create Section"}
+              </button>
             </div>
           ) : (
-            <>
-              <div className="hidden overflow-x-auto md:block">
-                <table className="w-full min-w-[950px]">
-                  <thead>
-                    <tr className="border-b border-slate-200 bg-slate-50">
-                      <th className="px-5 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Section
-                      </th>
+            <div className="grid grid-cols-1 gap-2 p-2 sm:grid-cols-2 sm:gap-3 sm:p-3 xl:grid-cols-3">
+              {filteredSections.map((item) => {
+                const assessment = item.assessment;
+                const assessmentMeta = [
+                  getSubjectName(assessment),
+                  getClassName(assessment),
+                  getSectionName(assessment),
+                ].filter(Boolean);
 
-                      <th className="px-5 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Assessment
-                      </th>
-
-                      <th className="px-5 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Question Type
-                      </th>
-
-                      <th className="px-5 py-3 text-center text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Questions
-                      </th>
-
-                      <th className="px-5 py-3 text-center text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Marks
-                      </th>
-
-                      <th className="px-5 py-3 text-center text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Order
-                      </th>
-
-                      <th className="px-5 py-3 text-right text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Actions
-                      </th>
-                    </tr>
-                  </thead>
-
-                  <tbody className="divide-y divide-slate-100">
-                    {filteredSections.map(
-                      (item) => {
-                        const assessment =
-                          item.assessment;
-
-                        return (
-                          <tr
-                            key={
-                              item._id
-                            }
-                            className="transition hover:bg-indigo-50/40"
-                          >
-                            <td className="px-5 py-4">
-                              <div className="flex items-center gap-3">
-                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-sm font-bold text-indigo-700">
-                                  {
-                                    item.sectionCode
-                                  }
-                                </div>
-
-                                <div>
-                                  <p className="font-semibold text-slate-800">
-                                    {
-                                      item.title
-                                    }
-                                  </p>
-
-                                  {item.instructions && (
-                                    <p className="mt-1 max-w-xs truncate text-xs text-slate-400">
-                                      {
-                                        item.instructions
-                                      }
-                                    </p>
-                                  )}
-                                </div>
-                              </div>
-                            </td>
-
-                            <td className="px-5 py-4">
-                              <p className="max-w-[220px] truncate text-sm font-semibold text-slate-700">
-                                {getAssessmentName(
-                                  assessment,
-                                )}
-                              </p>
-
-                              <div className="mt-1 flex flex-wrap gap-1.5 text-xs text-slate-400">
-                                {getSubjectName(
-                                  assessment,
-                                ) && (
-                                  <span>
-                                    {getSubjectName(
-                                      assessment,
-                                    )}
-                                  </span>
-                                )}
-
-                                {getClassName(
-                                  assessment,
-                                ) && (
-                                  <span>
-                                    •{" "}
-                                    {getClassName(
-                                      assessment,
-                                    )}
-                                  </span>
-                                )}
-
-                                {getSectionName(
-                                  assessment,
-                                ) && (
-                                  <span>
-                                    •{" "}
-                                    {getSectionName(
-                                      assessment,
-                                    )}
-                                  </span>
-                                )}
-                              </div>
-                            </td>
-
-                            <td className="px-5 py-4">
-                              <span className="inline-flex rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700">
-                                {formatLabel(
-                                  item.questionType,
-                                )}
-                              </span>
-                            </td>
-
-                            <td className="px-5 py-4 text-center">
-                              <span className="font-semibold text-slate-700">
-                                {
-                                  item.numberOfQuestions
-                                }
-                              </span>
-                            </td>
-
-                            <td className="px-5 py-4 text-center">
-                              <div>
-                                <span className="font-bold text-slate-800">
-                                  {
-                                    item.totalMarks
-                                  }
-                                </span>
-
-                                <p className="text-xs text-slate-400">
-                                  {
-                                    item.marksPerQuestion
-                                  }{" "}
-                                  / question
-                                </p>
-                              </div>
-                            </td>
-
-                            <td className="px-5 py-4 text-center">
-                              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-sm font-bold text-slate-600">
-                                {
-                                  item.order
-                                }
-                              </span>
-                            </td>
-
-                            <td className="px-5 py-4">
-                              <div className="flex justify-end gap-2">
-                                <button
-                                  type="button"
-                                  title="View"
-                                  onClick={() =>
-                                    handleView(
-                                      item._id,
-                                    )
-                                  }
-                                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600 transition hover:bg-blue-100"
-                                >
-                                  <FiEye
-                                    size={17}
-                                  />
-                                </button>
-
-                                <button
-                                  type="button"
-                                  title="Edit"
-                                  onClick={() =>
-                                    handleEdit(
-                                      item._id,
-                                    )
-                                  }
-                                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-600 transition hover:bg-amber-100"
-                                >
-                                  <FiEdit2
-                                    size={16}
-                                  />
-                                </button>
-
-                                <button
-                                  type="button"
-                                  title="Delete"
-                                  onClick={() =>
-                                    setDeleteTarget(
-                                      item,
-                                    )
-                                  }
-                                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-50 text-red-600 transition hover:bg-red-100"
-                                >
-                                  <FiTrash2
-                                    size={16}
-                                  />
-                                </button>
-                              </div>
-                            </td>
-                          </tr>
-                        );
-                      },
-                    )}
-                  </tbody>
-                </table>
-              </div>
-
-              <div className="divide-y divide-slate-100 md:hidden">
-                {filteredSections.map(
-                  (item) => {
-                    const assessment =
-                      item.assessment;
-
-                    return (
-                      <div
-                        key={
-                          item._id
-                        }
-                        className="p-4"
-                      >
-                        <div className="flex gap-3">
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-sm font-bold text-indigo-700">
-                            {
-                              item.sectionCode
-                            }
-                          </div>
-
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-start justify-between gap-2">
-                              <div>
-                                <h3 className="font-bold text-slate-800">
-                                  {
-                                    item.title
-                                  }
-                                </h3>
-
-                                <p className="mt-1 truncate text-xs text-slate-500">
-                                  {getAssessmentName(
-                                    assessment,
-                                  )}
-                                </p>
-                              </div>
-
-                              <span className="shrink-0 rounded-full bg-violet-50 px-2.5 py-1 text-[11px] font-semibold text-violet-700">
-                                {formatLabel(
-                                  item.questionType,
-                                )}
-                              </span>
-                            </div>
-
-                            <div className="mt-3 grid grid-cols-3 gap-2">
-                              <div className="rounded-lg bg-slate-50 p-2.5">
-                                <p className="text-[10px] uppercase tracking-wide text-slate-400">
-                                  Questions
-                                </p>
-                                <p className="mt-1 font-bold text-slate-700">
-                                  {
-                                    item.numberOfQuestions
-                                  }
-                                </p>
-                              </div>
-
-                              <div className="rounded-lg bg-slate-50 p-2.5">
-                                <p className="text-[10px] uppercase tracking-wide text-slate-400">
-                                  Total Marks
-                                </p>
-                                <p className="mt-1 font-bold text-slate-700">
-                                  {
-                                    item.totalMarks
-                                  }
-                                </p>
-                              </div>
-
-                              <div className="rounded-lg bg-slate-50 p-2.5">
-                                <p className="text-[10px] uppercase tracking-wide text-slate-400">
-                                  Order
-                                </p>
-                                <p className="mt-1 font-bold text-slate-700">
-                                  {
-                                    item.order
-                                  }
-                                </p>
-                              </div>
-                            </div>
-
-                            <div className="mt-3 flex items-center justify-between">
-                              <div className="text-xs text-slate-400">
-                                {
-                                  item.marksPerQuestion
-                                }{" "}
-                                mark / question
-                              </div>
-
-                              <div className="flex gap-2">
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    handleView(
-                                      item._id,
-                                    )
-                                  }
-                                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600"
-                                >
-                                  <FiEye
-                                    size={16}
-                                  />
-                                </button>
-
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    handleEdit(
-                                      item._id,
-                                    )
-                                  }
-                                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-600"
-                                >
-                                  <FiEdit2
-                                    size={16}
-                                  />
-                                </button>
-
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setDeleteTarget(
-                                      item,
-                                    )
-                                  }
-                                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-50 text-red-600"
-                                >
-                                  <FiTrash2
-                                    size={16}
-                                  />
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
+                return (
+                  <article
+                    key={item._id}
+                    className="min-w-0 rounded-lg border border-slate-200 bg-white p-3 transition hover:border-indigo-200 hover:bg-indigo-50/20"
+                  >
+                    <div className="flex min-w-0 items-start gap-2.5">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-100 px-1 text-xs font-bold text-indigo-700">
+                        {item.sectionCode || "—"}
                       </div>
-                    );
-                  },
-                )}
-              </div>
-            </>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex min-w-0 flex-wrap items-start justify-between gap-1.5">
+                          <h3 className="min-w-0 flex-1 break-words text-sm font-bold leading-5 text-slate-800">
+                            {item.title}
+                          </h3>
+                          <span className="max-w-full rounded-full bg-violet-50 px-2 py-1 text-[10px] font-semibold leading-4 text-violet-700">
+                            {formatLabel(item.questionType)}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 break-words text-xs text-slate-500">
+                          {getAssessmentName(assessment)}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-2 grid grid-cols-3 gap-1.5">
+                      <div className="rounded-md bg-slate-50 px-2 py-1.5">
+                        <p className="text-[9px] font-medium uppercase tracking-wide text-slate-400">Questions</p>
+                        <p className="mt-0.5 text-sm font-bold tabular-nums text-slate-700">{item.numberOfQuestions ?? "—"}</p>
+                      </div>
+                      <div className="rounded-md bg-slate-50 px-2 py-1.5">
+                        <p className="text-[9px] font-medium uppercase tracking-wide text-slate-400">Total Marks</p>
+                        <p className="mt-0.5 text-sm font-bold tabular-nums text-slate-700">{item.totalMarks ?? "—"}</p>
+                      </div>
+                      <div className="rounded-md bg-slate-50 px-2 py-1.5">
+                        <p className="text-[9px] font-medium uppercase tracking-wide text-slate-400">Order</p>
+                        <p className="mt-0.5 text-sm font-bold tabular-nums text-slate-700">{item.order ?? "—"}</p>
+                      </div>
+                    </div>
+
+                    <div className="mt-2 flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                      <p className="text-[11px] text-slate-500">
+                        {item.marksPerQuestion ?? "—"} mark{Number(item.marksPerQuestion) === 1 ? "" : "s"} / question
+                      </p>
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        <button
+                          type="button"
+                          title="View section"
+                          aria-label={`View ${item.title}`}
+                          onClick={() => handleView(item._id)}
+                          className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100"
+                        >
+                          <FiEye size={16} />
+                        </button>
+                        <button
+                          type="button"
+                          title="Edit section"
+                          aria-label={`Edit ${item.title}`}
+                          onClick={() => handleEdit(item._id)}
+                          className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-100"
+                        >
+                          <FiEdit2 size={16} />
+                        </button>
+                        <button
+                          type="button"
+                          title="Delete section"
+                          aria-label={`Delete ${item.title}`}
+                          onClick={() => setDeleteTarget(item)}
+                          className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-50 text-red-600 hover:bg-red-100"
+                        >
+                          <FiTrash2 size={16} />
+                        </button>
+                      </div>
+                    </div>
+
+                    {item.instructions && (
+                      <p className="mt-2 break-words border-t border-slate-100 pt-2 text-[11px] leading-4 text-slate-500">
+                        <span className="font-semibold text-slate-600">Instructions: </span>
+                        {item.instructions}
+                      </p>
+                    )}
+                    {assessmentMeta.length > 0 && (
+                      <p className="mt-1 break-words text-[10px] text-slate-400">
+                        {assessmentMeta.join(" • ")}
+                      </p>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
           )}
-        </div>
+        </section>
       </div>
 
       {deleteTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 px-4 backdrop-blur-sm">
-          <div className="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl">
-            <div className="p-6">
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-100 text-red-600">
-                <FiTrash2
-                  size={24}
-                />
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 px-3 py-4 backdrop-blur-sm">
+          <div className="w-full max-w-sm overflow-hidden rounded-xl bg-white shadow-2xl">
+            <div className="p-4 sm:p-5">
+              <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-red-100 text-red-600">
+                <FiTrash2 size={20} />
               </div>
-
-              <h2 className="text-center text-xl font-bold text-slate-800">
+              <h2 className="text-center text-base font-bold text-slate-800">
                 Delete Assessment Section?
               </h2>
-
-              <p className="mt-2 text-center text-sm leading-6 text-slate-500">
+              <p className="mt-2 break-words text-center text-xs leading-5 text-slate-500">
                 You are about to delete{" "}
                 <span className="font-semibold text-slate-700">
-                  {deleteTarget.sectionCode}{" "}
-                  —{" "}
-                  {deleteTarget.title}
+                  {deleteTarget.sectionCode} — {deleteTarget.title}
                 </span>
-                . This action cannot be
-                undone.
+                . This action cannot be undone.
               </p>
-
-              <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row">
+              <div className="mt-4 grid grid-cols-2 gap-2">
                 <button
                   type="button"
-                  onClick={() =>
-                    setDeleteTarget(
-                      null,
-                    )
-                  }
+                  onClick={() => setDeleteTarget(null)}
                   disabled={isDeleting}
-                  className="flex-1 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50"
+                  className="min-h-10 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-50"
                 >
                   Cancel
                 </button>
-
                 <button
                   type="button"
                   onClick={handleDelete}
                   disabled={isDeleting}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-red-600 px-3 py-2 text-xs font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isDeleting && (
-                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                    <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
                   )}
-
-                  {isDeleting
-                    ? "Deleting..."
-                    : "Delete Section"}
+                  {isDeleting ? "Deleting..." : "Delete Section"}
                 </button>
               </div>
             </div>
